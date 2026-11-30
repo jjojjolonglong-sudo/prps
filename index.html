@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;border-radius:0}
 
 /* 오른쪽 플롯 설계(plot.html) */
 #plot{width:clamp(480px,50vw,980px);flex:none;border-left:1px solid var(--edge);background:#fff;overflow:auto;overscroll-behavior:none;
-  --soft:#e3e8ed;--soft2:#cfd6dd;--hov:#f3f6f9;--lkc:#93abc5;--ecols:30px minmax(0,1fr) 34px minmax(70px,24%) 60px}
+  --soft:#e3e8ed;--soft2:#cfd6dd;--hov:#f3f6f9;--lkc:#93abc5;--ecols:30px minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.75fr) 52px}
 .sk-poster #plot{background:var(--card) var(--grain);--soft:rgba(42,96,198,.2);--soft2:rgba(42,96,198,.45);--hov:rgba(255,255,255,.5);--lkc:var(--coral)}
 #pl{padding:18px 20px 72px;font-size:13px;line-height:20px}
 #pl button{font:inherit;cursor:pointer}
@@ -101,7 +101,11 @@ button{font:inherit;color:inherit;border-radius:0}
 .px{border:0;background:none;color:var(--muted);padding:0;opacity:.5}.px:hover{opacity:1;color:var(--warn)}
 .padd{display:block;width:100%;margin:6px 0 0;padding:4px 8px;border:1px dashed var(--soft2);background:none;color:var(--muted);font-size:12px;text-align:left}
 .padd:hover{border-style:solid;border-color:var(--accent);color:var(--accent)}
-.ehd,.er{display:grid;grid-template-columns:var(--ecols);column-gap:10px;align-items:center}
+.ehd,.er,.ed{display:grid;grid-template-columns:var(--ecols);column-gap:12px;align-items:center}
+.ehd i{font-style:normal;margin-left:4px;opacity:.75}
+.cv{display:flex;align-items:center;gap:5px;min-width:0}
+.cv em{font-style:normal;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv .dt{flex:none;font-size:12px;line-height:1}
 .ehd{position:sticky;top:-18px;z-index:1;background:inherit;padding:6px 0 4px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line)}
 #plot .ehd{background:#fff}.sk-poster #plot .ehd{background:var(--card)}
 .ehd span:first-child{text-align:center}
@@ -114,27 +118,25 @@ button{font:inherit;color:inherit;border-radius:0}
 .no{align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .tt{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tt small{font-weight:400;font-size:11px;color:var(--muted);margin-left:8px}
-.dts{display:flex;gap:3px;font-size:12px;line-height:1}
 .dt.none{color:var(--soft2)}
 .sg{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sg.cont{color:var(--soft2)}
 .lk{display:flex;flex-wrap:wrap;gap:2px}
-.ed{padding:10px 0 16px 40px;border-bottom:1px solid var(--line)}
-.ed-top{display:flex;align-items:center;gap:4px}
-.ed-top .ti{flex:1;font-size:14px;font-weight:700;border-bottom:1px solid var(--soft)!important;margin-right:6px}
+.ed{align-items:start;padding:8px 0 14px;border-bottom:1px solid var(--line);background:var(--hov)}
+.ed .ec{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ed .ec-p{grid-column:5/7;padding-right:8px}
+.ed .ti{font-weight:700;border-bottom:1px solid var(--soft)!important;padding:2px 0!important}
+.ed .ops{display:flex;gap:4px;margin-top:2px}
 .ic{width:26px;height:26px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--soft2);background:none;color:var(--muted)}
 .ic:hover{border-color:var(--accent);color:var(--accent)}.ic.del:hover{border-color:var(--warn);color:var(--warn)}
-#pl .tg,#pl .bk{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-#pl .tg button,#pl .bk button,#pl .sc button{padding:1px 8px;border:1px solid var(--soft2);background:none;color:var(--muted);font-size:12px}
+#pl .tg,#pl .bk{display:flex;flex-wrap:wrap;gap:4px}
+#pl .tg button,#pl .bk button,#pl .sc button{padding:0 6px;line-height:20px;border:1px solid var(--soft2);background:none;color:var(--muted);font-size:12px}
 #pl .tg button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
-#pl .bk{margin-top:3px}.bk button.on{border-color:var(--warn);color:var(--warn);text-decoration:line-through}
+.bk button.on{border-color:var(--warn);color:var(--warn);text-decoration:line-through}
 .bk .na{font-size:11.5px;color:var(--muted)}
-.ecols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px;margin-top:12px}
-.ecol h4{margin:0;font-size:11.5px;color:var(--accent);letter-spacing:.08em;border-bottom:1px solid var(--soft);padding-bottom:3px}
-.ecol label{display:block;margin-top:8px;font-size:11px;color:var(--muted)}
 .ed textarea,.ed input[data-f=stage]{display:block;width:100%;margin:0;padding:2px 0;border:0;border-bottom:1px solid var(--soft);outline:0;background:transparent;font:inherit;color:inherit;resize:none;overflow:hidden;line-height:20px;min-height:24px}
 .ed textarea:focus,.ed input:focus{border-bottom-color:var(--accent)}
-.sc{display:flex;gap:3px;margin-top:3px}
-.sc button{display:flex;align-items:baseline;gap:2px;padding:1px 5px}
+.sc{display:flex;flex-wrap:wrap;gap:1px}
+.sc button{display:flex;align-items:baseline;gap:1px;padding:0 4px!important;border-color:transparent!important}
 .sc button small{font-size:10px;color:var(--muted)}
 .sc button.on{border-color:currentColor;outline:1px solid currentColor;outline-offset:-2px}
 .sb.on{border-color:var(--accent);color:var(--accent);font-weight:600}
@@ -514,20 +516,21 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   const stColor = r => r < 0 ? 'transparent' : poster() ? `hsl(355,${60 + Math.min(r,6)*4}%,${88 - Math.min(r,6)*6}%)` : `hsl(212,${24 + Math.min(r,6)*4}%,${86 - Math.min(r,6)*7}%)`;
   const ICON_DEL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
 
+  /* 펼친 칸: 접힌 줄의 칸(제목 | 사건 | 체험 | 인물)과 같은 자리에. 항목 이름 없이 (자리 표시)를 눌러 바로 입력 */
   function detail(e, avail){
-    const T = (f, ph = '') => `<textarea data-f="${f}" rows="1" placeholder="${ph}" spellcheck="false">${esc(e[f] || '')}</textarea>`;
-    const sc = (f, ch) => `<div class="sc">${[0,1,2,3,4,5].map(v => `<button type="button" data-sc="${f}" data-v="${v}" class="${e[f] === v ? 'on' : ''}" style="color:${scColor(v)}">${ch}<small>${v}</small></button>`).join('')}</div>`;
+    const T = (f, ph, list) => `<textarea data-f="${f}"${list ? ' data-list' : ''} rows="1" placeholder="(${ph})" spellcheck="false">${esc(e[f] || '')}</textarea>`;
+    const sc = (f, ch, ph) => `<div class="sc" title="${ph}">${[0,1,2,3,4,5].map(v => `<button type="button" data-sc="${f}" data-v="${v}" class="${e[f] === v ? 'on' : ''}" style="color:${scColor(v)}">${ch}<small>${v}</small></button>`).join('')}</div>`;
     return `<div class="ed">
-      <div class="ed-top"><input class="pin ti" data-f="title" value="${esc(e.title || '')}" placeholder="에피소드 제목" spellcheck="false">
-        <button type="button" class="ic" data-mv="-1" title="위로">↑</button><button type="button" class="ic" data-mv="1" title="아래로">↓</button><button type="button" class="ic del" data-del title="에피소드 삭제">${ICON_DEL}</button></div>
-      <div class="tg">${ROLE.map(r => `<button type="button" data-role="${r}" class="${(e.roles || []).includes(r) ? 'on' : ''}">${r}</button>`).join('')}</div>
-      <div class="ecols">
-        <div class="ecol"><h4>사건</h4><label>내용</label>${T('event')}<label>세부</label>${T('detail')}<label>진척 정도</label>${sc('prog', '●')}</div>
-        <div class="ecol"><h4>감정</h4><label>감각·감정</label>${T('sense')}<label>감정 밀도</label>${sc('dens', '♥')}</div>
-        <div class="ecol"><h4>인물</h4><label>인물 단계</label><input data-f="stage" value="${esc(e.stage || '')}" placeholder="이 에피소드의 주인공" spellcheck="false">
-          <label>무너진 방어선</label><div class="bk">${avail.length ? avail.map(l => `<button type="button" data-brk="${l.id}" class="${(e.broke || []).includes(l.id) ? 'on' : ''}">${esc(l.name || '(이름 없음)')}</button>`).join('') : '<span class="na">남은 방어선이 없어요</span>'}</div>
-          <label>작은 변화</label>${T('crack')}</div>
-      </div></div>`;
+      <span></span>
+      <div class="ec"><input class="pin ti" data-f="title" value="${esc(e.title || '')}" placeholder="(에피소드 제목)" spellcheck="false">
+        <div class="tg">${ROLE.map(r => `<button type="button" data-role="${r}" class="${(e.roles || []).includes(r) ? 'on' : ''}">${r}</button>`).join('')}</div>
+        <div class="ops"><button type="button" class="ic" data-mv="-1" title="위로">↑</button><button type="button" class="ic" data-mv="1" title="아래로">↓</button><button type="button" class="ic del" data-del title="에피소드 삭제">${ICON_DEL}</button></div></div>
+      <div class="ec">${T('event', '사건 제목')}${T('detail', '사건 세부', 1)}${sc('prog', '●', '사건 진척 정도')}</div>
+      <div class="ec">${T('sense', '체험')}${sc('dens', '♥', '체험 밀도')}</div>
+      <div class="ec ec-p"><input data-f="stage" value="${esc(e.stage || '')}" placeholder="(인물 단계)" spellcheck="false">
+        <div class="bk" title="무너진 방어선 — 누르면 체크">${avail.length ? avail.map(l => `<button type="button" data-brk="${l.id}" class="${(e.broke || []).includes(l.id) ? 'on' : ''}">${esc(l.name || '(이름 없음)')}</button>`).join('') : '<span class="na">(남은 방어선 없음)</span>'}</div>
+        ${T('crack', '작은 변화', 1)}</div>
+    </div>`;
   }
   function renderPlot(){
     $('#bPlot').classList.toggle('on', plotOn());
@@ -537,10 +540,10 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     let h = `<section class="dl"><div class="sh2">방어선<span>주인공이 지키는 선. 무너지면 그 아래 줄부터 네모가 빠져요</span></div>
       ${p.lines.map(l => `<div class="dlr" data-l="${l.id}"><i class="${l.id in at ? 'x' : ''}"></i><input class="pin" data-lf="name" value="${esc(l.name || '')}" placeholder="방어선" spellcheck="false"><span class="wh">${l.id in at ? 'EP' + String(at[l.id] + 1).padStart(2, '0') : ''}</span><button type="button" class="px" data-ldel title="삭제">✕</button></div>`).join('')}
       <button type="button" class="padd" data-ladd>+ 방어선</button></section>
-      <div class="ehd"><span>EP</span><span>에피소드 · 역할</span><span title="● 사건 진척  ♥ 감정 밀도">●♥</span><span>인물 단계</span><span>방어선</span></div>`;
+      <div class="ehd"><span>EP</span><span>에피소드</span><span>사건 <i>● 진척</i></span><span>체험 <i>♥ 밀도</i></span><span>인물 단계</span><span>방어선</span></div>`;
     let n = 0, prev = null, run = -1;
     PARTS.forEach(k => {
-      h += `<div class="pt"><b>${k}</b><textarea class="psyn" data-syn="${k}" rows="1" placeholder="${PN[k]} — 한줄 시놉시스" spellcheck="false">${esc(p.syn[k] || '')}</textarea></div>`;
+      h += `<div class="pt"><b>${k}</b><textarea class="psyn" data-syn="${k}" rows="1" placeholder="(한줄 시놉시스)" spellcheck="false">${esc(p.syn[k] || '')}</textarea></div>`;
       E.filter(e => e.part === k).forEach(e => {
         const i = n++, st = (e.stage || '').trim(), first = st !== prev; prev = st; if (first) run++;
         const live = p.lines.filter(l => !(l.id in at) || at[l.id] >= i), open = openEp === e.id;
@@ -548,7 +551,8 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
           <div class="er" data-tog>
             <span class="no" style="box-shadow:inset 4px 0 0 ${st ? stColor(run) : 'transparent'}">${String(i + 1).padStart(2, '0')}</span>
             <span class="tt">${esc(e.title || '(제목 없음)')}${(e.roles || []).length ? `<small>${e.roles.join(' · ')}</small>` : ''}</span>
-            <span class="dts">${dot('●', e.prog, '사건 진척')}${dot('♥', e.dens, '감정 밀도')}</span>
+            <span class="cv"><em>${esc(e.event || '')}</em>${dot('●', e.prog, '사건 진척')}</span>
+            <span class="cv"><em>${esc(e.sense || '')}</em>${dot('♥', e.dens, '체험 밀도')}</span>
             <span class="sg${first ? '' : ' cont'}">${first ? esc(st) : (st ? '〃' : '')}</span>
             <span class="lk">${live.map(l => `<i class="${at[l.id] === i ? 'x' : ''}" title="${esc(l.name)}${at[l.id] === i ? ' — 여기서 무너짐' : ''}"></i>`).join('')}</span>
           </div>${open ? detail(e, live) : ''}</div>`;
@@ -571,6 +575,15 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     if (f === 'title') t.closest('.ep').querySelector('.tt').firstChild.textContent = t.value || '(제목 없음)';
   });
   $('#pl').addEventListener('change', ev => { if (ev.target.dataset.f === 'stage' || ev.target.dataset.lf) renderPlot(); });
+  const BUL = '• ';
+  $('#pl').addEventListener('focusin', ev => { const t = ev.target; if (t.hasAttribute && t.hasAttribute('data-list') && !t.value) { t.value = BUL; t.selectionStart = t.selectionEnd = BUL.length; } });
+  $('#pl').addEventListener('focusout', ev => { const t = ev.target; if (t.hasAttribute && t.hasAttribute('data-list') && !t.value.replace(/[•\s]/g, '')) { t.value = ''; const e = epOf(t); if (e && e[t.dataset.f]) { e[t.dataset.f] = ''; touch(doc); } grow(t); } });
+  $('#pl').addEventListener('keydown', ev => {
+    const t = ev.target;
+    if (ev.key === 'Enter' && !ev.isComposing && t.hasAttribute('data-list')) {   // 엔터 = 다음 항목
+      ev.preventDefault(); const a = t.selectionStart, b = t.selectionEnd; t.setRangeText('\n' + BUL, a, b, 'end'); t.dispatchEvent(new Event('input', {bubbles:true})); return;
+    }
+  });
   $('#pl').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing && (ev.target.dataset.syn || ev.target.classList.contains('pin'))) { ev.preventDefault(); ev.target.blur(); } });
   $('#pl').addEventListener('click', ev => {
     const t = ev.target, p = P(), b = t.closest('button');
