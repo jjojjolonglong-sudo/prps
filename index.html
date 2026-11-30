@@ -533,7 +533,6 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   function detail(e, avail){
     const T = (f, ph, list) => `<textarea data-f="${f}"${list ? ' data-list' : ''} rows="1" placeholder="(${ph})" spellcheck="false">${esc(e[f] || '')}</textarea>`;
     const sc = (f, ph) => `<div class="sc">${[1,2,3,4,5].map(v => `<button type="button" data-sc="${f}" data-v="${v}" class="${e[f] === v ? 'on' : ''}" title="${LV[v]}">${v}</button>`).join('')}<span class="${e[f] ? '' : 'ph'}">${e[f] ? LV[e[f]] : '(' + ph + ')'}</span></div>`;
-    const mine = new Set(brokeOf(e));
     return `<div class="ed">
       <span></span>
       <div class="ec"><input class="pin ti" data-f="title" value="${esc(e.title || '')}" placeholder="(에피소드 제목)" spellcheck="false">
@@ -542,7 +541,8 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
       <div class="ec">${T('event', '사건 제목')}${T('detail', '사건 세부', 1)}${sc('prog', '진척')}</div>
       <div class="ec">${T('sense', '체험')}${sc('dens', '밀도')}</div>
       <div class="ec ec-p">${e.stages.map((st, si) => {
-          const opts = avail.filter(l => (st.broke || []).includes(l.id) || !mine.has(l.id));   // 같은 에피소드의 다른 단계에서 무너진 선은 빼고
+          const gone = new Set(e.stages.slice(0, si).flatMap(x => x.broke || []));
+          const opts = avail.filter(l => !gone.has(l.id));   // 이 단계 시점에 아직 서 있는 선 = 앞 에피소드·앞 단계에서 안 무너진 선 (뒤 단계에서 무너질 선도 여기선 보임)
           return `<div class="sb2" data-si="${si}"><div class="sbh"><input data-sf="name" value="${esc(st.name || '')}" placeholder="(인물 단계)" spellcheck="false">${e.stages.length > 1 ? '<button type="button" class="px" data-sdel title="이 단계 지우기">✕</button>' : ''}</div>
             <div class="bk" title="이 단계에서 무너진 방어선 — 누르면 체크">${opts.length ? opts.map(l => `<button type="button" data-brk="${l.id}" class="${(st.broke || []).includes(l.id) ? 'on' : ''}">${esc(l.name || '(이름 없음)')}</button>`).join('') : '<span class="na">(남은 방어선 없음)</span>'}</div></div>`; }).join('')}
         <button type="button" class="padd sadd" data-sadd>+ 인물 단계</button>
