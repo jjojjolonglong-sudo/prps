@@ -96,16 +96,16 @@ button{font:inherit;color:inherit;border-radius:0}
 .mbox{width:420px;max-width:100%;max-height:80vh;max-height:80dvh;background:#fff;border:1px solid #c3ccd5;display:flex;flex-direction:column}
 .mhead{display:flex;align-items:baseline;gap:8px;padding:14px 16px 10px;font-weight:600;font-size:14px}
 .mhead span{font-weight:400;font-size:12px;color:var(--muted)}
-#q{margin:0 16px 10px;padding:7px 9px;border:1px solid #cfd6dd;font:inherit;font-size:13px;outline:0;border-radius:0}
-#q:focus{border-color:var(--accent)}
-#list{list-style:none;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;flex:1;border-top:1px solid var(--edge)}
-#list li{padding:9px 16px 9px 13px;border-bottom:1px solid #edf0f3;border-left:3px solid transparent;cursor:pointer}
-#list li:hover{background:#f3f6f9}
-#list li.cur{border-left-color:var(--accent);background:#eef3f8}
-#list .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#list .m{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#list .empty{color:var(--muted);font-size:13px;cursor:default;text-align:center;padding:24px;border-left:0}
-#list .empty:hover{background:none}
+#q,#wq,#wkLogin input{margin:0 16px 10px;padding:7px 9px;border:1px solid #cfd6dd;font:inherit;font-size:13px;outline:0;border-radius:0}
+#q:focus,#wq:focus,#wkLogin input:focus{border-color:var(--accent)}
+#list,#wlist{list-style:none;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;flex:1;border-top:1px solid var(--edge)}
+#list li,#wlist li{padding:9px 16px 9px 13px;border-bottom:1px solid #edf0f3;border-left:3px solid transparent;cursor:pointer}
+#list li:hover,#wlist li:hover{background:#f3f6f9}
+#list li.cur,#wlist li.cur{border-left-color:var(--accent);background:#eef3f8}
+#list .t,#wlist .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .m,#wlist .m{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .empty,#wlist .empty{color:var(--muted);font-size:13px;cursor:default;text-align:center;padding:24px;border-left:0}
+#list .empty:hover,#wlist .empty:hover{background:none}
 .mclose{flex:none;border:0;border-top:1px solid var(--edge);background:var(--side);padding:12px;font-size:13px;cursor:pointer}
 .mclose:hover{color:var(--accent)}
 
@@ -132,12 +132,12 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
 .sk-poster #gate .box,.sk-poster .mbox{background:var(--card) var(--grain);border:2px solid var(--line);box-shadow:6px 6px 0 var(--coral)}
 .sk-poster #gate .gb{background:var(--line);color:var(--card);border:1.5px solid var(--line);font-weight:800;box-shadow:3px 3px 0 var(--coral)}
 .sk-poster #gate .gb.sub{background:transparent;color:var(--line);box-shadow:none}
-.sk-poster #q{background:var(--card);border-color:rgba(42,96,198,.45)}
-.sk-poster #list{border-top:1.5px solid var(--line)}
-.sk-poster #list li{border-bottom-color:rgba(42,96,198,.26)}
-.sk-poster #list li:hover{background:rgba(255,255,255,.42)}
-.sk-poster #list li.cur{border-left-color:var(--coral);background:#f8dcd8}
-.sk-poster #list .m{color:var(--muted)}
+.sk-poster #q,.sk-poster #wq,.sk-poster #wkLogin input{background:var(--card);border-color:rgba(42,96,198,.45)}
+.sk-poster #list,.sk-poster #wlist{border-top:1.5px solid var(--line)}
+.sk-poster #list li,.sk-poster #wlist li{border-bottom-color:rgba(42,96,198,.26)}
+.sk-poster #list li:hover,.sk-poster #wlist li:hover{background:rgba(255,255,255,.42)}
+.sk-poster #list li.cur,.sk-poster #wlist li.cur{border-left-color:var(--coral);background:#f8dcd8}
+.sk-poster #list .m,.sk-poster #wlist .m{color:var(--muted)}
 .sk-poster .mclose{background:transparent;border-top:1.5px solid var(--line);color:var(--line);font-weight:600}
 
 /* 모바일: 위에 정보 한 줄 + 메뉴 버튼 */
@@ -192,6 +192,8 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   .sk-poster .sheet{box-shadow:none}
   .fld::placeholder{color:transparent}
 }
+#wkLogin{display:flex;flex-direction:column;gap:6px;padding:0 16px 12px}#wkLogin input{margin:0}#wkLogin button{padding:8px;border:0;background:var(--ink);color:#fff;cursor:pointer}.sk-poster #wkLogin button{background:var(--line)}#wkMsg{margin:0;font-size:12px;color:var(--warn);min-height:16px}
+#wlist li.none .t{font-weight:400;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -209,12 +211,13 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     <div class="info">
       <div class="brand"><span class="logo">PRPS</span><svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s-7.6-4.6-10-9.4C.3 8.4 2.3 3.8 6.3 3.8c2.3 0 4 1.3 5.7 3.5 1.7-2.2 3.4-3.5 5.7-3.5 4 0 6 4.6 4.3 8C19.6 16.6 12 21.2 12 21.2z" fill="#ef7f86" stroke="#2a60c6" stroke-width="1.1"/></svg></div>
       <div id="docname"></div>
-      <div id="workname" title="연결된 작품 (플롯 설계에서 바꿔요)"></div>
+      <div id="workname" title="연결된 작품 (눌러서 바꾸기)" style="cursor:pointer"></div>
       <div id="status"></div>
     </div>
     <div class="menu">
-      <button class="sb" id="bPlot">플롯 설계</button>
-      <button class="sb" id="bNew">새로 열기</button>
+      <button class="sb" id="bWork">작품연결</button>
+      <button class="sb" id="bPlot">플롯설계</button>
+      <button class="sb" id="bNew">새로열기</button>
       <button class="sb" id="bOpen">불러오기</button>
       <button class="sb" id="bCopy">복제하기</button>
       <button class="sb" id="bPrint">인쇄하기</button>
@@ -240,6 +243,16 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     <input id="q" type="search" placeholder="제목·장르·키워드·작품 검색" autocomplete="off">
     <ul id="list"></ul>
     <button class="mclose" id="bClose">닫기</button>
+  </div>
+</div>
+
+<div class="modal" id="workModal" hidden>
+  <div class="mbox" role="dialog" aria-label="작품 연결">
+    <div class="mhead">작품연결 <span id="wkCount"></span></div>
+    <div id="wkLogin" hidden><input id="wkEm" type="email" placeholder="이메일" autocomplete="username"><input id="wkPw" type="password" placeholder="비밀번호" autocomplete="current-password"><button id="wkGo" type="button">로그인</button><p id="wkMsg"></p></div>
+    <input id="wq" type="search" placeholder="작품 이름 검색 · 없으면 엔터로 새로 만들기" autocomplete="off">
+    <ul id="wlist"></ul>
+    <button class="mclose" id="wClose">닫기</button>
   </div>
 </div>
 
@@ -444,6 +457,64 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   }
   $('#bPlot').onclick = () => { $('#plot').hidden = plotOn(); lsS('plot', plotOn()); plotSync(); };
   $('#plot').hidden = !lsG('plot');
+  /* ── 작품연결: wkwk 작품을 고르거나 새로 만들기. 한 작품에 기획서 여러 개 ── */
+  const wm = $('#workModal'), wl = $('#wlist');
+  let works = null, wScroll = 0;
+  const sesOK = () => { try { return !!(window.Core && Core.ses()); } catch { return false; } };
+  async function loadWorksP(){ works = await Core.rest('wkwk_work?select=id,name&order=created_at.desc'); }
+  function renderWorks(){
+    const on = sesOK(); $('#wkLogin').hidden = on; $('#wq').hidden = !on; wl.hidden = !on;
+    if (!on) { $('#wkCount').textContent = '로그인이 필요해요'; return; }
+    const q = $('#wq').value.trim().toLowerCase(), all = works || [];
+    const rows = all.filter(w => !q || (w.name || '').toLowerCase().includes(q));
+    $('#wkCount').textContent = q ? `${rows.length} / ${all.length}개` : `${all.length}개`;
+    wl.innerHTML = (q ? '' : `<li data-w="" class="none${doc.work_id ? '' : ' cur'}"><div class="t">연결 안 함</div></li>`)
+      + rows.map(w => `<li data-w="${esc(w.id)}" class="${w.id === doc.work_id ? 'cur' : ''}"><div class="t">${esc(w.name || '(제목 없음)')}</div></li>`).join('')
+      + (q && !rows.some(w => (w.name || '').trim().toLowerCase() === q) ? `<li data-new="1"><div class="t">+ '${esc($('#wq').value.trim())}' 새 작품으로 만들기</div><div class="m">엔터를 눌러도 돼요 · wkwk에도 생겨요</div></li>` : '');
+  }
+  async function openWorks(){
+    if (!doc) return;
+    $('#wq').value = ''; wm.hidden = false; renderWorks(); wl.scrollTop = wScroll;
+    if (sesOK() && !works) { $('#wkCount').textContent = '불러오는 중…'; try { await loadWorksP(); } catch (e) { $('#wkCount').textContent = e.message; return; } renderWorks(); }
+    if (sesOK()) $('#wq').focus(); else $('#wkEm').focus();
+  }
+  function closeWorks(){ wScroll = wl.scrollTop; wm.hidden = true; }
+  async function setWork(id, name){
+    const old = doc.work_id;
+    closeWorks();
+    if (old === id) return;
+    try {   // 이 기획서의 플롯 설계도 새 작품으로 옮김
+      if (old && id) await Promise.all(['plpl_stage','plpl_group','plpl_ep','plpl_line'].map(t => Core.rest(`${t}?doc_id=eq.${doc.id}`, {method:'PATCH', body: JSON.stringify({work_id: id})})));
+    } catch (e) { alert('플롯 설계를 옮기지 못했어요.\n' + e.message); return; }
+    doc.work_id = id; doc.work_name = name; showName(); touch(doc); plotSync();
+    note(id ? '작품 연결: ' + name : '작품 연결을 풀었어요');
+  }
+  $('#bWork').onclick = openWorks;
+  $('#workname').onclick = openWorks;
+  $('#wClose').onclick = closeWorks;
+  wm.addEventListener('click', e => { if (e.target === wm) closeWorks(); });
+  $('#wq').addEventListener('input', () => { renderWorks(); wl.scrollTop = 0; });
+  async function newWork(){
+    const name = $('#wq').value.trim(); if (!name) return;
+    const hit = (works || []).find(w => (w.name || '').trim().toLowerCase() === name.toLowerCase());
+    if (hit) return setWork(hit.id, hit.name);
+    try { const r = await Core.rest('wkwk_work', {method:'POST', headers:{Prefer:'return=representation'}, body: JSON.stringify({user_id: Core.ses().user.id, name})}); works.unshift(r[0]); setWork(r[0].id, r[0].name); }
+    catch (e) { alert('작품을 만들지 못했어요.\n' + e.message); }
+  }
+  $('#wq').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); newWork(); } });
+  wl.addEventListener('click', e => {
+    const li = e.target.closest('li'); if (!li) return;
+    if (li.dataset.new) return newWork();
+    const w = (works || []).find(x => x.id === li.dataset.w);
+    setWork(w ? w.id : '', w ? w.name : '');
+  });
+  $('#wkGo').onclick = async () => {
+    $('#wkMsg').textContent = '';
+    try { await Core.login($('#wkEm').value.trim(), $('#wkPw').value); works = null; await openWorks(); const f = $('#plotf'); if (f.src) f.src = f.src; }
+    catch (e) { $('#wkMsg').textContent = e.message; }
+  };
+  $('#wkPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#wkGo').click(); });
+
   addEventListener('message', e => {
     if (e.origin !== location.origin || !e.data || !e.data.prps || !doc) return;
     if (e.data.t === 'work') {   // 플롯 설계에서 작품을 고르면 이 기획서 파일에도 적어 둠
@@ -486,7 +557,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   });
 
   /* ── 메뉴 ── (불러오기 전에 눌러도 오류 안 나게) */
-  ['#bNew','#bCopy','#bDel','#bPrint','#bExport','#bImport','#bOpen'].forEach(id => $(id).addEventListener('click', e => { if (!doc) { e.stopImmediatePropagation(); note('아직 불러오는 중이에요'); } }, true));
+  ['#bNew','#bCopy','#bDel','#bPrint','#bExport','#bImport','#bOpen','#bWork'].forEach(id => $(id).addEventListener('click', e => { if (!doc) { e.stopImmediatePropagation(); note('아직 불러오는 중이에요'); } }, true));
   $('#bNew').onclick = () => {
     if (isEmpty(doc)) { ed.title.focus(); note('빈 기획서가 이미 열려 있어요'); return; }
     if (!doc._file) docs = docs.filter(x => x !== doc);
@@ -571,6 +642,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !modal.hidden) closeList();
+    if (e.key === 'Escape' && !wm.hidden) closeWorks();
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); push(); }
   });
 
@@ -636,6 +708,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     SKINS.forEach(x => document.body.classList.toggle('sk-' + x[0], x[0] === k));
     lsS('skin', k);
     document.querySelector('meta[name=theme-color]').content = k === 'poster' ? '#e9e6cf' : '#f6f8fa';
+    try { const f = document.getElementById('plotf'); f && f.contentWindow && f.contentWindow.postMessage({prps:1, t:'skin', k}, location.origin); } catch {}
     return k;
   }
   setSkin(lsG('skin') || 'basic');
