@@ -97,7 +97,10 @@ button{font:inherit;color:inherit;border-radius:0}
 .sh2{display:flex;align-items:baseline;gap:10px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:4px}
 .sh2 span{font-weight:400;font-size:11.5px;color:var(--muted)}
 .dl{margin-bottom:22px}
-.dlr{display:grid;grid-template-columns:10px minmax(0,1fr) auto 20px;gap:10px;align-items:center;border-bottom:1px solid var(--soft)}
+.dlr{display:grid;grid-template-columns:12px 10px minmax(0,1fr) auto 20px;gap:8px;align-items:center;border-bottom:1px solid var(--soft)}
+.dlr .hd{cursor:grab;color:var(--muted);opacity:.45;font-size:12px;line-height:1;user-select:none;text-align:center}
+.dlr:hover .hd{opacity:1}.dlr.drag{opacity:.4}
+.dlr.dt-a{box-shadow:inset 0 2px 0 var(--accent)}.dlr.dt-b{box-shadow:inset 0 -2px 0 var(--accent)}
 .dlr i,.lk i{width:9px;height:9px;background:var(--lkc)}
 .dlr i.x,.lk i.x{background:none;outline:1px solid var(--lkc);outline-offset:-1px}
 .dlr .wh{font-size:11px;color:var(--muted)}
@@ -514,7 +517,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   const PARTS = ['기','승','전','결'], PN = {기:'시작', 승:'전개', 전:'위기·전환', 결:'결말'}, ROLE = ['설정','발견','심화','반전'];
   const LV = ['', '매우적음', '적음', '보통', '많음', '매우많음'];   // 사건 진척·체험 밀도: 고르기는 숫자, 표시는 글자
   const plotOn = () => !$('#plot').hidden;
-  let openEp = null;
+  const openEps = new Set();   // 펼친 에피소드(여러 개 가능, 그 줄을 다시 눌러야 접힘)
   function P(){ const p = doc.plot || (doc.plot = {}); p.syn = p.syn || {}; p.lines = p.lines || []; p.eps = p.eps || [];
     p.eps.forEach(e => {
       if (!Array.isArray(e.stages)) { e.stages = [{id: uuid(), name: e.stage || '', broke: e.broke || []}]; delete e.stage; delete e.broke; }
@@ -555,7 +558,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     const box = $('#plot'), y = box.scrollTop, p = P(), E = ordered();
     const at = {}; E.forEach((e, i) => brokeOf(e).forEach(id => { if (!(id in at)) at[id] = i; }));   // 방어선이 무너진 에피소드 순번
     let h = `<section class="dl"><div class="sh2">방어선<span>주인공이 지키는 선. 무너지면 그 아래 줄부터 네모가 빠져요</span></div>
-      ${p.lines.map(l => `<div class="dlr" data-l="${l.id}"><i class="${l.id in at ? 'x' : ''}"></i><input class="pin" data-lf="name" value="${esc(l.name || '')}" placeholder="방어선" spellcheck="false"><span class="wh">${l.id in at ? 'EP' + String(at[l.id] + 1).padStart(2, '0') : ''}</span><button type="button" class="px" data-ldel title="삭제">✕</button></div>`).join('')}
+      ${p.lines.map(l => `<div class="dlr" data-l="${l.id}"><span class="hd" draggable="true" title="끌어서 순서 바꾸기">⠿</span><i class="${l.id in at ? 'x' : ''}"></i><input class="pin" data-lf="name" value="${esc(l.name || '')}" placeholder="방어선" spellcheck="false"><span class="wh">${l.id in at ? 'EP' + String(at[l.id] + 1).padStart(2, '0') : ''}</span><button type="button" class="px" data-ldel title="삭제">✕</button></div>`).join('')}
       <button type="button" class="padd" data-ladd>+ 방어선</button></section>
       <div class="ehd"><span>EP</span><span>에피소드</span><span>사건 <i>· 진척</i></span><span>체험 <i>· 밀도</i></span><span>인물 단계</span><span>방어선</span></div>`;
     let n = 0, prev = null, run = -1;
@@ -563,7 +566,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
       h += `<div class="pt"><b>${k}</b><textarea class="psyn" data-syn="${k}" rows="1" placeholder="(한줄 시놉시스)" spellcheck="false">${esc(p.syn[k] || '')}</textarea></div>`;
       E.filter(e => e.part === k).forEach(e => {
         const i = n++, st = lastSt(e), first = st !== prev; prev = st; if (first) run++;
-        const live = p.lines.filter(l => !(l.id in at) || at[l.id] >= i), open = openEp === e.id;
+        const live = p.lines.filter(l => !(l.id in at) || at[l.id] >= i), open = openEps.has(e.id);
         h += `<div class="ep${open ? ' open' : ''}" data-e="${e.id}">
           <div class="er" data-tog>
             <span class="no" style="box-shadow:inset 4px 0 0 ${st ? stColor(run) : 'transparent'}">${String(i + 1).padStart(2, '0')}</span>
@@ -592,6 +595,17 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     e[f] = t.value; if (t.tagName === 'TEXTAREA') grow(t); touch(doc);
     if (f === 'title') t.closest('.ep').querySelector('.tt').firstChild.textContent = t.value || '(제목 없음)';
   });
+  /* 방어선 순서: 손잡이(⠿)를 끌어 놓기 */
+  let dragL = null;
+  $('#pl').addEventListener('dragstart', ev => { const h = ev.target.closest && ev.target.closest('.hd'); if (!h) return; const r = h.closest('.dlr'); dragL = r.dataset.l; r.classList.add('drag'); ev.dataTransfer.effectAllowed = 'move'; try { ev.dataTransfer.setData('text/plain', dragL); ev.dataTransfer.setDragImage(r, 12, 14); } catch {} });
+  $('#pl').addEventListener('dragover', ev => { if (!dragL) return; const r = ev.target.closest && ev.target.closest('.dlr'); if (!r) return; ev.preventDefault();
+    const below = ev.clientY > r.getBoundingClientRect().top + r.offsetHeight / 2;
+    $('#pl').querySelectorAll('.dlr').forEach(x => x.classList.remove('dt-a', 'dt-b')); if (r.dataset.l !== dragL) r.classList.add(below ? 'dt-b' : 'dt-a'); });
+  $('#pl').addEventListener('drop', ev => { if (!dragL) return; ev.preventDefault(); const r = ev.target.closest && ev.target.closest('.dlr'), p = P();
+    if (r && r.dataset.l !== dragL) { const below = r.classList.contains('dt-b'), l = p.lines.find(x => x.id === dragL);
+      p.lines.splice(p.lines.indexOf(l), 1); const k = p.lines.findIndex(x => x.id === r.dataset.l); p.lines.splice(below ? k + 1 : k, 0, l); touch(doc); }
+    dragL = null; renderPlot(); });
+  $('#pl').addEventListener('dragend', () => { if (dragL) { dragL = null; renderPlot(); } });
   $('#pl').addEventListener('change', ev => { if (ev.target.dataset.sf || ev.target.dataset.lf) renderPlot(); });
   const BUL = '• ';
   $('#pl').addEventListener('focusin', ev => { const t = ev.target; if (t.hasAttribute && t.hasAttribute('data-list') && !t.value) { t.value = BUL; t.selectionStart = t.selectionEnd = BUL.length; } });
@@ -608,14 +622,14 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     if (b && b.dataset.add !== undefined && b.dataset.add) {   // 에피소드 추가: 그 단계 끝에, 인물 단계는 바로 앞 에피소드에서 이어받기
       const k = b.dataset.add, E = ordered(), before = E.filter(e => PARTS.indexOf(e.part) <= PARTS.indexOf(k)).pop();
       const e = {id: uuid(), part: k, title: '', roles: [], event: '', detail: '', prog: null, sense: '', dens: null, stages: [{id: uuid(), name: before ? lastSt(before) : '', broke: []}], crack: ''};
-      p.eps.push(e); openEp = e.id; touch(doc); renderPlot();
+      p.eps.push(e); openEps.add(e.id); touch(doc); renderPlot();
       const ti = $(`#pl .ep[data-e="${e.id}"] .ti`); ti && (ti.scrollIntoView({block:'nearest'}), ti.focus()); return;
     }
     if (b && b.hasAttribute('data-ladd')) { const l = {id: uuid(), name: ''}; p.lines.push(l); touch(doc); renderPlot(); const el = $(`#pl .dlr[data-l="${l.id}"] input`); el && el.focus(); return; }
     if (b && b.hasAttribute('data-ldel')) { const id = b.closest('.dlr').dataset.l, l = p.lines.find(x => x.id === id);
       if ((l.name || '').trim() && !confirm(`방어선 '${l.name}'을 지울까요?`)) return;
       p.lines = p.lines.filter(x => x !== l); p.eps.forEach(e => e.stages.forEach(x => x.broke = (x.broke || []).filter(y => y !== id))); touch(doc); renderPlot(); return; }
-    if (t.closest('[data-tog]')) { const e = epOf(t); openEp = openEp === e.id ? null : e.id; renderPlot(); return; }
+    if (t.closest('[data-tog]')) { const e = epOf(t); if (openEps.has(e.id)) openEps.delete(e.id); else openEps.add(e.id); renderPlot(); return; }
     const e = b && epOf(b); if (!e) return;
     if (b.dataset.role) { const r = b.dataset.role; e.roles = (e.roles || []).includes(r) ? e.roles.filter(x => x !== r) : ROLE.filter(x => x === r || (e.roles || []).includes(x)); }
     else if (b.dataset.sc) { const f = b.dataset.sc, v = +b.dataset.v; e[f] = e[f] === v ? null : v; }   // 같은 숫자 다시 누르면 비움
@@ -629,7 +643,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
       else if (PARTS[pi + d]) { p.eps.splice(p.eps.indexOf(e), 1); e.part = PARTS[pi + d]; if (d < 0) p.eps.push(e); else p.eps.unshift(e); }
       else return;
     }
-    else if (b.hasAttribute('data-del')) { if (!confirm(`EP${String(ordered().indexOf(e) + 1).padStart(2, '0')} '${e.title || '제목 없음'}'을 지울까요?`)) return; p.eps = p.eps.filter(x => x !== e); openEp = null; }
+    else if (b.hasAttribute('data-del')) { if (!confirm(`EP${String(ordered().indexOf(e) + 1).padStart(2, '0')} '${e.title || '제목 없음'}'을 지울까요?`)) return; p.eps = p.eps.filter(x => x !== e); openEps.delete(e.id); }
     else return;
     touch(doc); renderPlot();
   });
@@ -693,7 +707,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     document.title = fname(d.created_at);   // 탭 이름·PDF 파일명 = 기획서를 만든 날짜_시각
     KEYS.forEach(k => ed[k].value = d[k] || '');
     renderSyn();
-    showName(); growAll(); refreshStatus(); lsS('cur', d.id); openEp = null; renderPlot();
+    showName(); growAll(); refreshStatus(); lsS('cur', d.id); openEps.clear(); renderPlot();
     if (!keepScroll) $('#scroll').scrollTop = 0;
   }
   function openStart(){
