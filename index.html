@@ -84,8 +84,59 @@ button{font:inherit;color:inherit;border-radius:0}
 
 
 /* 오른쪽 플롯 설계(plot.html) */
-#plot{width:clamp(460px,48vw,960px);flex:none;border-left:1px solid var(--edge);background:#fff}
-#plot iframe{display:block;width:100%;height:100%;border:0}
+#plot{width:clamp(480px,50vw,980px);flex:none;border-left:1px solid var(--edge);background:#fff;overflow:auto;overscroll-behavior:none;
+  --soft:#e3e8ed;--soft2:#cfd6dd;--hov:#f3f6f9;--lkc:#93abc5;--ecols:30px minmax(0,1fr) 34px minmax(70px,24%) 60px}
+.sk-poster #plot{background:var(--card) var(--grain);--soft:rgba(42,96,198,.2);--soft2:rgba(42,96,198,.45);--hov:rgba(255,255,255,.5);--lkc:var(--coral)}
+#pl{padding:18px 20px 72px;font-size:13px;line-height:20px}
+#pl button{font:inherit;cursor:pointer}
+#pl .pin{display:block;width:100%;border:0;outline:0;background:transparent;font:inherit;color:inherit;padding:4px 0}
+#pl ::placeholder{color:var(--ph);font-style:italic;opacity:1}
+.sh2{display:flex;align-items:baseline;gap:10px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:4px}
+.sh2 span{font-weight:400;font-size:11.5px;color:var(--muted)}
+.dl{margin-bottom:22px}
+.dlr{display:grid;grid-template-columns:10px minmax(0,1fr) auto 20px;gap:10px;align-items:center;border-bottom:1px solid var(--soft)}
+.dlr i,.lk i{width:9px;height:9px;background:var(--lkc)}
+.dlr i.x,.lk i.x{background:none;outline:1px solid var(--lkc);outline-offset:-1px}
+.dlr .wh{font-size:11px;color:var(--muted)}
+.px{border:0;background:none;color:var(--muted);padding:0;opacity:.5}.px:hover{opacity:1;color:var(--warn)}
+.padd{display:block;width:100%;margin:6px 0 0;padding:4px 8px;border:1px dashed var(--soft2);background:none;color:var(--muted);font-size:12px;text-align:left}
+.padd:hover{border-style:solid;border-color:var(--accent);color:var(--accent)}
+.ehd,.er{display:grid;grid-template-columns:var(--ecols);column-gap:10px;align-items:center}
+.ehd{position:sticky;top:-18px;z-index:1;background:inherit;padding:6px 0 4px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line)}
+#plot .ehd{background:#fff}.sk-poster #plot .ehd{background:var(--card)}
+.ehd span:first-child{text-align:center}
+.pt{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:baseline;padding:18px 0 5px;border-bottom:1px solid var(--line)}
+.pt b{font-size:17px;font-weight:800;color:var(--accent);text-align:center}
+.psyn{display:block;width:100%;border:0;outline:0;background:transparent;font:inherit;font-weight:700;color:var(--ink);resize:none;overflow:hidden;height:20px;line-height:20px;padding:0}
+.pt+.padd,.ep+.padd{margin-left:40px;width:calc(100% - 40px)}
+.er{min-height:36px;border-bottom:1px solid var(--soft);cursor:pointer}
+.er:hover,.ep.open>.er{background:var(--hov)}
+.no{align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tt{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt small{font-weight:400;font-size:11px;color:var(--muted);margin-left:8px}
+.dts{display:flex;gap:3px;font-size:12px;line-height:1}
+.dt.none{color:var(--soft2)}
+.sg{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sg.cont{color:var(--soft2)}
+.lk{display:flex;flex-wrap:wrap;gap:2px}
+.ed{padding:10px 0 16px 40px;border-bottom:1px solid var(--line)}
+.ed-top{display:flex;align-items:center;gap:4px}
+.ed-top .ti{flex:1;font-size:14px;font-weight:700;border-bottom:1px solid var(--soft)!important;margin-right:6px}
+.ic{width:26px;height:26px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--soft2);background:none;color:var(--muted)}
+.ic:hover{border-color:var(--accent);color:var(--accent)}.ic.del:hover{border-color:var(--warn);color:var(--warn)}
+#pl .tg,#pl .bk{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#pl .tg button,#pl .bk button,#pl .sc button{padding:1px 8px;border:1px solid var(--soft2);background:none;color:var(--muted);font-size:12px}
+#pl .tg button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+#pl .bk{margin-top:3px}.bk button.on{border-color:var(--warn);color:var(--warn);text-decoration:line-through}
+.bk .na{font-size:11.5px;color:var(--muted)}
+.ecols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px;margin-top:12px}
+.ecol h4{margin:0;font-size:11.5px;color:var(--accent);letter-spacing:.08em;border-bottom:1px solid var(--soft);padding-bottom:3px}
+.ecol label{display:block;margin-top:8px;font-size:11px;color:var(--muted)}
+.ed textarea,.ed input[data-f=stage]{display:block;width:100%;margin:0;padding:2px 0;border:0;border-bottom:1px solid var(--soft);outline:0;background:transparent;font:inherit;color:inherit;resize:none;overflow:hidden;line-height:20px;min-height:24px}
+.ed textarea:focus,.ed input:focus{border-bottom-color:var(--accent)}
+.sc{display:flex;gap:3px;margin-top:3px}
+.sc button{display:flex;align-items:baseline;gap:2px;padding:1px 5px}
+.sc button small{font-size:10px;color:var(--muted)}
+.sc button.on{border-color:currentColor;outline:1px solid currentColor;outline-offset:-2px}
 .sb.on{border-color:var(--accent);color:var(--accent);font-weight:600}
 .sk-poster .sb.on{background:var(--line);color:var(--card)}
 #workname{margin-top:4px;font-size:11.5px;line-height:16px;color:var(--accent);word-break:keep-all;overflow-wrap:anywhere}
@@ -234,7 +285,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     </div>
   </aside>
   <div id="scroll"><div class="paper" id="paper"></div></div>
-  <aside id="plot" hidden><iframe id="plotf" title="플롯 설계"></iframe></aside>
+  <aside id="plot" hidden><div id="pl"></div></aside>
 </div>
 
 <div class="modal" id="listModal" hidden>
@@ -367,13 +418,14 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     d.id = isId(String(x.id || '')) ? String(x.id) : uuid();
     d.created_at = iso(x.created_at ?? x.created); d.updated_at = iso(x.updated_at ?? x.updated);
     d.work_id = isId(String(x.work_id || '')) ? String(x.work_id) : ''; d.work_name = typeof x.work_name === 'string' ? x.work_name : '';
+    d.plot = x.plot && typeof x.plot === 'object' && !Array.isArray(x.plot) ? JSON.parse(JSON.stringify(x.plot)) : {syn:{}, lines:[], eps:[]};
     // 시놉시스 칸들(개수 자유) — {t:제목, v:내용}. 잠깐 쓰인 글자만 있던 판도 읽기
     d.syn = Array.isArray(x.syn) && x.syn.length ? x.syn.map(v => typeof v === 'string' ? {t:'', v} : {t: typeof v?.t === 'string' ? v.t : '', v: typeof v?.v === 'string' ? v.v : ''}) : [{t:'', v:''}];
     return d;
   }
-  const isEmpty = d => KEYS.every(k => !(d[k] || '').trim()) && (d.syn || []).every(x => !(x.t || '').trim() && !(x.v || '').trim());
+  const isEmpty = d => KEYS.every(k => !(d[k] || '').trim()) && (d.syn || []).every(x => !(x.t || '').trim() && !(x.v || '').trim()) && !((d.plot && d.plot.eps || []).length || (d.plot && d.plot.lines || []).length);
   const recent = () => docs.slice().sort((a, b) => T(b.updated_at) - T(a.updated_at));
-  const row = d => { const o = {id: d.id, created_at: d.created_at, updated_at: d.updated_at, work_id: d.work_id || '', work_name: d.work_name || ''}; KEYS.forEach(k => o[k] = d[k] || ''); o.syn = (d.syn && d.syn.length ? d.syn : [{t:'', v:''}]).map(x => ({t: x.t || '', v: x.v || ''})); return o; };
+  const row = d => { const o = {id: d.id, created_at: d.created_at, updated_at: d.updated_at, work_id: d.work_id || '', work_name: d.work_name || '', plot: JSON.parse(JSON.stringify(d.plot || {syn:{}, lines:[], eps:[]}))}; KEYS.forEach(k => o[k] = d[k] || ''); o.syn = (d.syn && d.syn.length ? d.syn : [{t:'', v:''}]).map(x => ({t: x.t || '', v: x.v || ''})); return o; };
 
   /* 폴더(특히 구글 드라이브)가 응답하지 않을 때 끝없이 기다리지 않게: 정해진 시간이 지나면 포기 */
   const limit = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('timeout'), {name:'TimeoutError'})), ms))]);
@@ -447,16 +499,107 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   /* ── 문서 열기 ── */
   function showName(){ const n = $('#docname'), t = (doc.title || '').trim(); n.textContent = t || '(제목 없음)'; n.classList.toggle('none', !t); $('#workname').textContent = doc.work_name ? '작품 · ' + doc.work_name : ''; }
 
-  /* ── 플롯 설계: 버튼으로 오른쪽에 열고 닫기. 기획서마다 따로(기획서 id로 연결) ── */
+  /* ── 플롯설계: 기획서 파일 안(doc.plot)에 저장. 오른쪽 패널, 버튼으로 열고 닫기 ──
+     구조: 기·승·전·결(한줄 시놉시스) → 에피소드(번호 자동). 에피소드는 한 줄로 접혀 있다가 누르면 펼쳐짐 */
+  const PARTS = ['기','승','전','결'], PN = {기:'시작', 승:'전개', 전:'위기·전환', 결:'결말'}, ROLE = ['설정','반전','발견','심화'];
   const plotOn = () => !$('#plot').hidden;
-  function plotSync(){
+  let openEp = null;
+  function P(){ const p = doc.plot || (doc.plot = {}); p.syn = p.syn || {}; p.lines = p.lines || []; p.eps = p.eps || []; return p; }
+  const ordered = () => { const p = P(); return PARTS.flatMap(k => p.eps.filter(e => e.part === k)); };
+  const poster = () => document.body.classList.contains('sk-poster');
+  /* 점수 색: 작을수록 초록(포스터는 파랑) → 클수록 빨강(포스터는 코랄) */
+  const SCB = ['#2f9a63','#71b96f','#efb23a','#ea8a33','#de5a3a','#c3303a'], SCP = ['#2a60c6','#5d7fd8','#9183d0','#c27db4','#e57d8b','#de4a5b'];
+  const scColor = v => v == null ? '' : (poster() ? SCP : SCB)[v];
+  const dot = (ch, v, label) => v == null ? `<span class="dt none" title="${label} 없음">${ch === '●' ? '○' : '♡'}</span>` : `<span class="dt" title="${label} ${v}" style="color:${scColor(v)}">${ch}</span>`;
+  const stColor = r => r < 0 ? 'transparent' : poster() ? `hsl(355,${60 + Math.min(r,6)*4}%,${88 - Math.min(r,6)*6}%)` : `hsl(212,${24 + Math.min(r,6)*4}%,${86 - Math.min(r,6)*7}%)`;
+  const ICON_DEL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+
+  function detail(e, avail){
+    const T = (f, ph = '') => `<textarea data-f="${f}" rows="1" placeholder="${ph}" spellcheck="false">${esc(e[f] || '')}</textarea>`;
+    const sc = (f, ch) => `<div class="sc">${[0,1,2,3,4,5].map(v => `<button type="button" data-sc="${f}" data-v="${v}" class="${e[f] === v ? 'on' : ''}" style="color:${scColor(v)}">${ch}<small>${v}</small></button>`).join('')}</div>`;
+    return `<div class="ed">
+      <div class="ed-top"><input class="pin ti" data-f="title" value="${esc(e.title || '')}" placeholder="에피소드 제목" spellcheck="false">
+        <button type="button" class="ic" data-mv="-1" title="위로">↑</button><button type="button" class="ic" data-mv="1" title="아래로">↓</button><button type="button" class="ic del" data-del title="에피소드 삭제">${ICON_DEL}</button></div>
+      <div class="tg">${ROLE.map(r => `<button type="button" data-role="${r}" class="${(e.roles || []).includes(r) ? 'on' : ''}">${r}</button>`).join('')}</div>
+      <div class="ecols">
+        <div class="ecol"><h4>사건</h4><label>내용</label>${T('event')}<label>세부</label>${T('detail')}<label>진척 정도</label>${sc('prog', '●')}</div>
+        <div class="ecol"><h4>감정</h4><label>감각·감정</label>${T('sense')}<label>감정 밀도</label>${sc('dens', '♥')}</div>
+        <div class="ecol"><h4>인물</h4><label>인물 단계</label><input data-f="stage" value="${esc(e.stage || '')}" placeholder="이 에피소드의 주인공" spellcheck="false">
+          <label>무너진 방어선</label><div class="bk">${avail.length ? avail.map(l => `<button type="button" data-brk="${l.id}" class="${(e.broke || []).includes(l.id) ? 'on' : ''}">${esc(l.name || '(이름 없음)')}</button>`).join('') : '<span class="na">남은 방어선이 없어요</span>'}</div>
+          <label>작은 변화</label>${T('crack')}</div>
+      </div></div>`;
+  }
+  function renderPlot(){
     $('#bPlot').classList.toggle('on', plotOn());
     if (!plotOn() || !doc) return;
-    const src = `plot.html?doc=${encodeURIComponent(doc.id)}&work=${encodeURIComponent(doc.work_id || '')}`, f = $('#plotf');
-    if (f.dataset.src !== src) { f.dataset.src = src; f.src = src; }
+    const box = $('#plot'), y = box.scrollTop, p = P(), E = ordered();
+    const at = {}; E.forEach((e, i) => (e.broke || []).forEach(id => { if (!(id in at)) at[id] = i; }));   // 방어선이 무너진 에피소드 순번
+    let h = `<section class="dl"><div class="sh2">방어선<span>주인공이 지키는 선. 무너지면 그 아래 줄부터 네모가 빠져요</span></div>
+      ${p.lines.map(l => `<div class="dlr" data-l="${l.id}"><i class="${l.id in at ? 'x' : ''}"></i><input class="pin" data-lf="name" value="${esc(l.name || '')}" placeholder="방어선" spellcheck="false"><span class="wh">${l.id in at ? 'EP' + String(at[l.id] + 1).padStart(2, '0') : ''}</span><button type="button" class="px" data-ldel title="삭제">✕</button></div>`).join('')}
+      <button type="button" class="padd" data-ladd>+ 방어선</button></section>
+      <div class="ehd"><span>EP</span><span>에피소드 · 역할</span><span title="● 사건 진척  ♥ 감정 밀도">●♥</span><span>인물 단계</span><span>방어선</span></div>`;
+    let n = 0, prev = null, run = -1;
+    PARTS.forEach(k => {
+      h += `<div class="pt"><b>${k}</b><textarea class="psyn" data-syn="${k}" rows="1" placeholder="${PN[k]} — 한줄 시놉시스" spellcheck="false">${esc(p.syn[k] || '')}</textarea></div>`;
+      E.filter(e => e.part === k).forEach(e => {
+        const i = n++, st = (e.stage || '').trim(), first = st !== prev; prev = st; if (first) run++;
+        const live = p.lines.filter(l => !(l.id in at) || at[l.id] >= i), open = openEp === e.id;
+        h += `<div class="ep${open ? ' open' : ''}" data-e="${e.id}">
+          <div class="er" data-tog>
+            <span class="no" style="box-shadow:inset 4px 0 0 ${st ? stColor(run) : 'transparent'}">${String(i + 1).padStart(2, '0')}</span>
+            <span class="tt">${esc(e.title || '(제목 없음)')}${(e.roles || []).length ? `<small>${e.roles.join(' · ')}</small>` : ''}</span>
+            <span class="dts">${dot('●', e.prog, '사건 진척')}${dot('♥', e.dens, '감정 밀도')}</span>
+            <span class="sg${first ? '' : ' cont'}">${first ? esc(st) : (st ? '〃' : '')}</span>
+            <span class="lk">${live.map(l => `<i class="${at[l.id] === i ? 'x' : ''}" title="${esc(l.name)}${at[l.id] === i ? ' — 여기서 무너짐' : ''}"></i>`).join('')}</span>
+          </div>${open ? detail(e, live) : ''}</div>`;
+      });
+      h += `<button type="button" class="padd" data-add="${k}">+ ${k} 에피소드</button>`;
+    });
+    $('#pl').innerHTML = h;
+    $('#pl').querySelectorAll('textarea').forEach(grow);
+    box.scrollTop = y;
   }
-  $('#bPlot').onclick = () => { $('#plot').hidden = plotOn(); lsS('plot', plotOn()); plotSync(); };
+  $('#bPlot').onclick = () => { $('#plot').hidden = plotOn(); lsS('plot', plotOn()); renderPlot(); };
   $('#plot').hidden = !lsG('plot');
+  const epOf = el => { const w = el.closest('.ep'); return w && P().eps.find(e => e.id === w.dataset.e); };
+  $('#pl').addEventListener('input', ev => {
+    const t = ev.target, p = P();
+    if (t.dataset.syn) { p.syn[t.dataset.syn] = t.value.replace(/\r?\n/g, ' '); if (t.value !== p.syn[t.dataset.syn]) t.value = p.syn[t.dataset.syn]; grow(t); touch(doc); return; }
+    if (t.dataset.lf) { const l = p.lines.find(x => x.id === t.closest('.dlr').dataset.l); l.name = t.value; touch(doc); return; }
+    const f = t.dataset.f, e = f && epOf(t); if (!e) return;
+    e[f] = t.value; if (t.tagName === 'TEXTAREA') grow(t); touch(doc);
+    if (f === 'title') t.closest('.ep').querySelector('.tt').firstChild.textContent = t.value || '(제목 없음)';
+  });
+  $('#pl').addEventListener('change', ev => { if (ev.target.dataset.f === 'stage' || ev.target.dataset.lf) renderPlot(); });
+  $('#pl').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing && (ev.target.dataset.syn || ev.target.classList.contains('pin'))) { ev.preventDefault(); ev.target.blur(); } });
+  $('#pl').addEventListener('click', ev => {
+    const t = ev.target, p = P(), b = t.closest('button');
+    if (b && b.dataset.add !== undefined && b.dataset.add) {   // 에피소드 추가: 그 단계 끝에, 인물 단계는 바로 앞 에피소드에서 이어받기
+      const k = b.dataset.add, E = ordered(), before = E.filter(e => PARTS.indexOf(e.part) <= PARTS.indexOf(k)).pop();
+      const e = {id: uuid(), part: k, title: '', roles: [], event: '', detail: '', prog: null, sense: '', dens: null, stage: before ? before.stage || '' : '', crack: '', broke: []};
+      p.eps.push(e); openEp = e.id; touch(doc); renderPlot();
+      const ti = $(`#pl .ep[data-e="${e.id}"] .ti`); ti && (ti.scrollIntoView({block:'nearest'}), ti.focus()); return;
+    }
+    if (b && b.hasAttribute('data-ladd')) { const l = {id: uuid(), name: ''}; p.lines.push(l); touch(doc); renderPlot(); const el = $(`#pl .dlr[data-l="${l.id}"] input`); el && el.focus(); return; }
+    if (b && b.hasAttribute('data-ldel')) { const id = b.closest('.dlr').dataset.l, l = p.lines.find(x => x.id === id);
+      if ((l.name || '').trim() && !confirm(`방어선 '${l.name}'을 지울까요?`)) return;
+      p.lines = p.lines.filter(x => x !== l); p.eps.forEach(e => e.broke = (e.broke || []).filter(x => x !== id)); touch(doc); renderPlot(); return; }
+    if (t.closest('[data-tog]')) { const e = epOf(t); openEp = openEp === e.id ? null : e.id; renderPlot(); return; }
+    const e = b && epOf(b); if (!e) return;
+    if (b.dataset.role) { const r = b.dataset.role; e.roles = (e.roles || []).includes(r) ? e.roles.filter(x => x !== r) : ROLE.filter(x => x === r || (e.roles || []).includes(x)); }
+    else if (b.dataset.sc) { const f = b.dataset.sc, v = +b.dataset.v; e[f] = e[f] === v ? null : v; }   // 같은 숫자 다시 누르면 비움
+    else if (b.dataset.brk) { const id = b.dataset.brk, on = (e.broke || []).includes(id);
+      p.eps.forEach(x => x.broke = (x.broke || []).filter(y => y !== id)); if (!on) e.broke.push(id); }   // 방어선은 한 번만 무너짐
+    else if (b.dataset.mv) {   // 위아래: 단계 끝에 닿으면 옆 단계로 넘어감
+      const d = +b.dataset.mv, pi = PARTS.indexOf(e.part), same = p.eps.filter(x => x.part === e.part), si = same.indexOf(e), nb = same[si + d];
+      if (nb) { const a = p.eps.indexOf(e), c = p.eps.indexOf(nb); [p.eps[a], p.eps[c]] = [p.eps[c], p.eps[a]]; }
+      else if (PARTS[pi + d]) { p.eps.splice(p.eps.indexOf(e), 1); e.part = PARTS[pi + d]; if (d < 0) p.eps.push(e); else p.eps.unshift(e); }
+      else return;
+    }
+    else if (b.hasAttribute('data-del')) { if (!confirm(`EP${String(ordered().indexOf(e) + 1).padStart(2, '0')} '${e.title || '제목 없음'}'을 지울까요?`)) return; p.eps = p.eps.filter(x => x !== e); openEp = null; }
+    else return;
+    touch(doc); renderPlot();
+  });
   /* ── 작품연결: wkwk 작품을 고르거나 새로 만들기. 한 작품에 기획서 여러 개 ── */
   const wm = $('#workModal'), wl = $('#wlist');
   let works = null, wScroll = 0;
@@ -483,10 +626,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     const old = doc.work_id;
     closeWorks();
     if (old === id) return;
-    try {   // 이 기획서의 플롯 설계도 새 작품으로 옮김
-      if (old && id) await Promise.all(['plpl_stage','plpl_group','plpl_ep','plpl_line'].map(t => Core.rest(`${t}?doc_id=eq.${doc.id}`, {method:'PATCH', body: JSON.stringify({work_id: id})})));
-    } catch (e) { alert('플롯 설계를 옮기지 못했어요.\n' + e.message); return; }
-    doc.work_id = id; doc.work_name = name; showName(); touch(doc); plotSync();
+    doc.work_id = id; doc.work_name = name; showName(); touch(doc);
     note(id ? '작품 연결: ' + name : '작품 연결을 풀었어요');
   }
   $('#bWork').onclick = openWorks;
@@ -510,25 +650,17 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   });
   $('#wkGo').onclick = async () => {
     $('#wkMsg').textContent = '';
-    try { await Core.login($('#wkEm').value.trim(), $('#wkPw').value); works = null; await openWorks(); const f = $('#plotf'); if (f.src) f.src = f.src; }
+    try { await Core.login($('#wkEm').value.trim(), $('#wkPw').value); works = null; await openWorks(); }
     catch (e) { $('#wkMsg').textContent = e.message; }
   };
   $('#wkPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#wkGo').click(); });
 
-  addEventListener('message', e => {
-    if (e.origin !== location.origin || !e.data || !e.data.prps || !doc) return;
-    if (e.data.t === 'work') {   // 플롯 설계에서 작품을 고르면 이 기획서 파일에도 적어 둠
-      doc.work_id = e.data.id || ''; doc.work_name = e.data.name || '';
-      $('#plotf').dataset.src = `plot.html?doc=${encodeURIComponent(doc.id)}&work=${encodeURIComponent(doc.work_id)}`;
-      showName(); touch(doc);
-    }
-  });
   function loadDoc(d, keepScroll){
     doc = d;
     document.title = fname(d.created_at);   // 탭 이름·PDF 파일명 = 기획서를 만든 날짜_시각
     KEYS.forEach(k => ed[k].value = d[k] || '');
     renderSyn();
-    showName(); growAll(); refreshStatus(); lsS('cur', d.id); plotSync();
+    showName(); growAll(); refreshStatus(); lsS('cur', d.id); openEp = null; renderPlot();
     if (!keepScroll) $('#scroll').scrollTop = 0;
   }
   function openStart(){
@@ -708,7 +840,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     SKINS.forEach(x => document.body.classList.toggle('sk-' + x[0], x[0] === k));
     lsS('skin', k);
     document.querySelector('meta[name=theme-color]').content = k === 'poster' ? '#e9e6cf' : '#f6f8fa';
-    try { const f = document.getElementById('plotf'); f && f.contentWindow && f.contentWindow.postMessage({prps:1, t:'skin', k}, location.origin); } catch {}
+    if (typeof renderPlot === 'function' && doc) renderPlot();
     return k;
   }
   setSkin(lsG('skin') || 'basic');
