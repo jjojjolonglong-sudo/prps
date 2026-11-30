@@ -83,6 +83,14 @@ button{font:inherit;color:inherit;border-radius:0}
 .fld::placeholder{color:var(--ph);font-style:italic;opacity:1}
 
 
+/* 오른쪽 플롯 설계(plot.html) */
+#plot{width:clamp(460px,48vw,960px);flex:none;border-left:1px solid var(--edge);background:#fff}
+#plot iframe{display:block;width:100%;height:100%;border:0}
+.sb.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sk-poster .sb.on{background:var(--line);color:var(--card)}
+#workname{margin-top:4px;font-size:11.5px;line-height:16px;color:var(--accent);word-break:keep-all;overflow-wrap:anywhere}
+#workname:empty{display:none}
+
 /* 목록 팝업 */
 .modal{position:fixed;inset:0;background:rgba(20,28,36,.35);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
 .mbox{width:420px;max-width:100%;max-height:80vh;max-height:80dvh;background:#fff;border:1px solid #c3ccd5;display:flex;flex-direction:column}
@@ -145,6 +153,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   .spacer{display:none}
   .sb{width:auto;flex:none;padding:5px 9px;font-size:12px}
   #scroll{padding:10px 8px 48px}
+  #plot{position:fixed;left:0;right:0;bottom:0;top:96px;width:auto;border-left:0;border-top:1px solid var(--edge);z-index:5}
   .paper{width:auto;min-height:0;padding:12px}
   /* 칸 이름을 내용 위로 쌓기: 표를 세로 블록으로 */
   .sheet.live{display:block;width:auto;border:1px solid var(--line)}
@@ -174,7 +183,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   @page{size:A4;margin:var(--pm)}
   html,body{height:auto;overflow:visible;background:#fff}
   #app{display:block;height:auto}
-  #side,#gate,.modal,.addrow,.xrow{display:none!important}
+  #side,#gate,.modal,.addrow,.xrow,#plot{display:none!important}
   #scroll{display:block;overflow:visible;padding:0}
   .paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
   textarea.fld{display:none!important}
@@ -200,9 +209,11 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     <div class="info">
       <div class="brand"><span class="logo">PRPS</span><svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s-7.6-4.6-10-9.4C.3 8.4 2.3 3.8 6.3 3.8c2.3 0 4 1.3 5.7 3.5 1.7-2.2 3.4-3.5 5.7-3.5 4 0 6 4.6 4.3 8C19.6 16.6 12 21.2 12 21.2z" fill="#ef7f86" stroke="#2a60c6" stroke-width="1.1"/></svg></div>
       <div id="docname"></div>
+      <div id="workname" title="연결된 작품 (플롯 설계에서 바꿔요)"></div>
       <div id="status"></div>
     </div>
     <div class="menu">
+      <button class="sb" id="bPlot">플롯 설계</button>
       <button class="sb" id="bNew">새로 열기</button>
       <button class="sb" id="bOpen">불러오기</button>
       <button class="sb" id="bCopy">복제하기</button>
@@ -220,12 +231,13 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     </div>
   </aside>
   <div id="scroll"><div class="paper" id="paper"></div></div>
+  <aside id="plot" hidden><iframe id="plotf" title="플롯 설계"></iframe></aside>
 </div>
 
 <div class="modal" id="listModal" hidden>
   <div class="mbox" role="dialog" aria-label="기획서 목록">
     <div class="mhead">불러오기 <span id="listCount"></span></div>
-    <input id="q" type="search" placeholder="제목·장르·키워드 검색" autocomplete="off">
+    <input id="q" type="search" placeholder="제목·장르·키워드·작품 검색" autocomplete="off">
     <ul id="list"></ul>
     <button class="mclose" id="bClose">닫기</button>
   </div>
@@ -334,20 +346,21 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   const T = s => Date.parse(s) || 0;
   const iso = v => typeof v === 'number' ? new Date(v).toISOString() : (T(v) ? new Date(T(v)).toISOString() : now());
   const isId = s => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
-  function blank(){ const d = {id: uuid(), created_at: now(), updated_at: now(), syn: [{t:'', v:''}]}; KEYS.forEach(k => d[k] = ''); return d; }
+  function blank(){ const d = {id: uuid(), created_at: now(), updated_at: now(), work_id: '', work_name: '', syn: [{t:'', v:''}]}; KEYS.forEach(k => d[k] = ''); return d; }
   const OLD = {c1_name:'c1n', c2_name:'c2n', c3_name:'c3n'};   // 처음 판(c1n …) 파일도 읽기
   function norm(x){
     const d = blank();
     KEYS.forEach(k => { const v = x[k] ?? x[OLD[k]]; d[k] = typeof v === 'string' ? v : ''; });
     d.id = isId(String(x.id || '')) ? String(x.id) : uuid();
     d.created_at = iso(x.created_at ?? x.created); d.updated_at = iso(x.updated_at ?? x.updated);
+    d.work_id = isId(String(x.work_id || '')) ? String(x.work_id) : ''; d.work_name = typeof x.work_name === 'string' ? x.work_name : '';
     // 시놉시스 칸들(개수 자유) — {t:제목, v:내용}. 잠깐 쓰인 글자만 있던 판도 읽기
     d.syn = Array.isArray(x.syn) && x.syn.length ? x.syn.map(v => typeof v === 'string' ? {t:'', v} : {t: typeof v?.t === 'string' ? v.t : '', v: typeof v?.v === 'string' ? v.v : ''}) : [{t:'', v:''}];
     return d;
   }
   const isEmpty = d => KEYS.every(k => !(d[k] || '').trim()) && (d.syn || []).every(x => !(x.t || '').trim() && !(x.v || '').trim());
   const recent = () => docs.slice().sort((a, b) => T(b.updated_at) - T(a.updated_at));
-  const row = d => { const o = {id: d.id, created_at: d.created_at, updated_at: d.updated_at}; KEYS.forEach(k => o[k] = d[k] || ''); o.syn = (d.syn && d.syn.length ? d.syn : [{t:'', v:''}]).map(x => ({t: x.t || '', v: x.v || ''})); return o; };
+  const row = d => { const o = {id: d.id, created_at: d.created_at, updated_at: d.updated_at, work_id: d.work_id || '', work_name: d.work_name || ''}; KEYS.forEach(k => o[k] = d[k] || ''); o.syn = (d.syn && d.syn.length ? d.syn : [{t:'', v:''}]).map(x => ({t: x.t || '', v: x.v || ''})); return o; };
 
   /* 폴더(특히 구글 드라이브)가 응답하지 않을 때 끝없이 기다리지 않게: 정해진 시간이 지나면 포기 */
   const limit = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('timeout'), {name:'TimeoutError'})), ms))]);
@@ -419,13 +432,32 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   }
 
   /* ── 문서 열기 ── */
-  function showName(){ const n = $('#docname'), t = (doc.title || '').trim(); n.textContent = t || '(제목 없음)'; n.classList.toggle('none', !t); }
+  function showName(){ const n = $('#docname'), t = (doc.title || '').trim(); n.textContent = t || '(제목 없음)'; n.classList.toggle('none', !t); $('#workname').textContent = doc.work_name ? '작품 · ' + doc.work_name : ''; }
+
+  /* ── 플롯 설계: 버튼으로 오른쪽에 열고 닫기. 기획서마다 따로(기획서 id로 연결) ── */
+  const plotOn = () => !$('#plot').hidden;
+  function plotSync(){
+    $('#bPlot').classList.toggle('on', plotOn());
+    if (!plotOn() || !doc) return;
+    const src = `plot.html?doc=${encodeURIComponent(doc.id)}&work=${encodeURIComponent(doc.work_id || '')}`, f = $('#plotf');
+    if (f.dataset.src !== src) { f.dataset.src = src; f.src = src; }
+  }
+  $('#bPlot').onclick = () => { $('#plot').hidden = plotOn(); lsS('plot', plotOn()); plotSync(); };
+  $('#plot').hidden = !lsG('plot');
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || !e.data.prps || !doc) return;
+    if (e.data.t === 'work') {   // 플롯 설계에서 작품을 고르면 이 기획서 파일에도 적어 둠
+      doc.work_id = e.data.id || ''; doc.work_name = e.data.name || '';
+      $('#plotf').dataset.src = `plot.html?doc=${encodeURIComponent(doc.id)}&work=${encodeURIComponent(doc.work_id)}`;
+      showName(); touch(doc);
+    }
+  });
   function loadDoc(d, keepScroll){
     doc = d;
     document.title = fname(d.created_at);   // 탭 이름·PDF 파일명 = 기획서를 만든 날짜_시각
     KEYS.forEach(k => ed[k].value = d[k] || '');
     renderSyn();
-    showName(); growAll(); refreshStatus(); lsS('cur', d.id);
+    showName(); growAll(); refreshStatus(); lsS('cur', d.id); plotSync();
     if (!keepScroll) $('#scroll').scrollTop = 0;
   }
   function openStart(){
@@ -518,10 +550,10 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   let listScroll = 0;
   function renderList(){
     const q = $('#q').value.trim().toLowerCase(), all = recent().filter(d => d._file || d === doc);
-    const rows = all.filter(d => !q || ['title','genre','keywords','logline'].some(k => (d[k] || '').toLowerCase().includes(q)));
+    const rows = all.filter(d => !q || ['title','genre','keywords','logline','work_name'].some(k => (d[k] || '').toLowerCase().includes(q)));
     $('#listCount').textContent = q ? `${rows.length} / ${all.length}개` : `${all.length}개`;
     list.innerHTML = rows.length ? rows.map(d => `<li data-id="${esc(d.id)}" class="${d.id === doc.id ? 'cur' : ''}">
-        <div class="t">${esc((d.title || '').trim() || '(제목 없음)')}</div>
+        <div class="t">${esc((d.title || '').trim() || '(제목 없음)')}${d.work_name ? ` <span style="font-weight:400;color:var(--accent)">· ${esc(d.work_name)}</span>` : ''}</div>
         <div class="m">${esc(d._file ? d._file.replace(/\.json$/i, '') : fname(d.created_at))}${d.genre ? ' · ' + esc(d.genre) : ''} · 수정 ${fmt(d.updated_at)}</div></li>`).join('')
       : `<li class="empty">${q ? '검색 결과가 없어요' : '기획서가 없어요'}</li>`;
   }

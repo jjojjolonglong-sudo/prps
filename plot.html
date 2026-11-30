@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>플롯 설계</title>
+<script src="https://jjojjolonglong-sudo.github.io/mnmn/fonts.v1.js" data-app="plpl"></script>
+
+<script src="https://jjojjolonglong-sudo.github.io/mnmn/config.js"></script>
+<script src="https://jjojjolonglong-sudo.github.io/mnmn/core.v1.js" data-app="plpl"></script>
+<script src="https://jjojjolonglong-sudo.github.io/mnmn/pick.v1.js"></script>
+<style>
+/* 콘셉트: 각진 모서리, 1px 가는 선, 연한 종이색 바탕, 검붉은 와인색 포인트 하나 */
+:root{--bg:#f7f5f4;--sf:#fff;--ink:#221c1d;--mut:#857b7c;--ln:#e2dcdb;--ac:#7a1f2b;--ac2:#b9a5a7;--col:136px;--top:48px}
+@media (prefers-color-scheme:dark){:root{--bg:#161213;--sf:#1e191a;--ink:#ece4e5;--mut:#968a8c;--ln:#302829;--ac:#d0697a;--ac2:#6d5a5d}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;border-radius:0}
+html,body{overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln);padding:6px 9px;min-width:0}
+button{cursor:pointer;white-space:nowrap;line-height:1.3}button:disabled{cursor:default;opacity:.3}
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--ink)}}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+button.lk{border:0;background:none;padding:4px 2px;color:var(--ac)}
+button.del{color:var(--ac)}
+input,select,textarea{width:100%}
+textarea{resize:vertical;min-height:58px;line-height:1.55;display:block}
+:focus-visible{outline:2px solid var(--ac);outline-offset:-1px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 3px}
+.mut{color:var(--mut);font-size:12.5px}
+
+/* 위 줄 */
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.top{flex:none;background:var(--bg);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top,0px)}
+.top>div{height:var(--top);padding:0 10px 0 16px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:18px;color:var(--ac);letter-spacing:.04em}
+.pt{font-size:14px;white-space:nowrap}
+#claim{margin:14px 0 0 102px}
+.wk{width:220px}.wk .pk-in,.wk select{height:32px;padding:4px 8px}
+.tabs{display:flex;align-self:stretch}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:0 12px;color:var(--mut);height:100%}
+.tabs button.cur{color:var(--ink);font-weight:700;border-bottom-color:var(--ac)}
+.sp{flex:1}
+.tb{display:flex;gap:6px;align-items:center}
+.tb button{height:32px;padding:0 10px;font-size:13px}
+.tb .ic{width:32px;padding:0;font-size:16px;line-height:1}
+#sv{font-size:12px;color:var(--mut);min-width:44px;text-align:right}
+@media(max-width:760px){
+ .top>div{height:auto;flex-wrap:wrap;padding:8px 10px 0 14px;row-gap:6px}
+ .wk{order:3;flex:1 1 100%;width:auto}.tabs{order:4;flex:1 1 100%;height:38px}.tabs button{flex:1}
+ #sv{display:none}
+}
+
+/* 좌우 영역: 왼쪽 흐름·사다리, 오른쪽 상세 (각자 스크롤) */
+#grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,36vw,600px)}
+.pane{min-height:0;overflow:auto;overscroll-behavior:none}
+main{padding:16px 0 60px;container-type:inline-size}
+@media(max-width:760px){#grid{grid-template-columns:1fr}#grid.R main{display:none}#grid:not(.R) #pn{display:none}}
+.emp{color:var(--mut);padding:40px 16px;text-align:center}
+
+/* 흐름 */
+.fw{overflow-x:auto;padding:0 16px 8px 0;scrollbar-width:thin}
+.fl{display:grid;grid-template-columns:96px auto;width:max-content}
+.lb{font-size:11px;color:var(--mut);white-space:nowrap;display:flex;align-items:center;padding:0 10px 0 16px;position:sticky;left:0;background:var(--bg);z-index:3;border-right:1px solid var(--ln);margin-right:6px}
+.rw{position:relative;display:flex}
+.cl{width:var(--col);flex:none}
+/* 단계 띠 */
+.bandr{height:30px}
+.band{position:absolute;top:0;height:26px;display:flex;align-items:center;padding:0 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(0,0,0,.06);cursor:pointer;color:#2a1d1f}
+.band small{color:rgba(42,29,31,.6);margin-right:6px}
+/* 묶음 괄호 */
+.gr{height:28px}
+.gb{position:absolute;top:4px;height:22px;border:1px solid var(--ink);border-bottom:0;font-size:11.5px;padding:0 6px;display:flex;align-items:flex-start;gap:5px;cursor:pointer;background:none;white-space:nowrap;overflow:hidden;line-height:20px}
+.gb b{font-weight:700;color:var(--ac)}
+.gb:hover{background:var(--sf)}
+/* 카드 */
+.cr{padding:0}
+.card{width:calc(var(--col) - 8px);margin:0 4px;height:112px;background:var(--sf);border:1px solid var(--ln);padding:7px 8px;cursor:pointer;display:flex;flex-direction:column;text-align:left;position:relative}
+.card.cur{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.card .no{font-size:11px;color:var(--mut);display:flex;gap:6px}
+.card .no b{color:var(--ac);font-weight:700}
+.card .ti{font-weight:700;font-size:13.5px;line-height:1.35;margin:3px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .ck{font-size:11.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:auto}
+.card.add{align-items:center;justify-content:center;color:var(--mut);border-style:dashed;background:none;font-size:13px}
+/* 그래프 */
+.gw{height:104px;margin-top:8px}
+.gw svg{display:block}
+.g-n{fill:none;stroke:var(--ac);stroke-width:2}.g-nd{fill:var(--ac)}
+.g-d{fill:var(--ac2);opacity:.38}.g-dl{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.g-gr{stroke:var(--ln);stroke-width:1}
+.lgd{display:flex;gap:14px;font-size:11.5px;color:var(--mut);padding:6px 0 0 102px;position:sticky;left:0;width:max-content}
+.lgd i{display:inline-block;width:14px;height:0;border-top:2px solid var(--ac);vertical-align:middle;margin-right:5px}
+.lgd i.d{border-top:8px solid var(--ac2);opacity:.6}
+/* 무너진 선 */
+.xr{min-height:24px;margin-top:6px;align-items:flex-start}
+.xr .cl{padding:0 4px;display:flex;flex-direction:column;gap:3px}
+.xm{font-size:11px;line-height:1.3;color:var(--ac);border-left:2px solid var(--ac);padding:1px 0 1px 5px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){.fl{grid-template-columns:62px auto}.lb{padding:0 6px 0 10px;margin-right:4px}.lgd{padding-left:68px}.hint{padding-left:68px!important}}
+.hint{padding:14px 16px 0 102px;font-size:12px;color:var(--mut)}
+/* 작품 구성 띠 */
+.band.kb{background:none;border:0;border-bottom:2px solid var(--ac);color:var(--ink);font-size:12px;text-align:left}
+/* 넘지 않는 선 블록: 아래부터 쌓임 */
+.sk{margin:4px 0}.sk .cl{display:flex;flex-direction:column-reverse;justify-content:flex-start;gap:2px;padding:0 4px}
+.blk{font-size:11px;line-height:1.3;padding:2px 6px;background:var(--sf);border:1px solid var(--ln);border-left:3px solid var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.blk.gone{opacity:.45;text-decoration:line-through;border-style:dashed}
+.band.kb b{color:var(--ac);font-weight:800;margin-right:6px}
+/* 사용법 */
+.hp{line-height:1.65}.hp p{margin:8px 0}.hp .t1{font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:4px;margin-top:16px}.hp dt{font-weight:700;color:var(--ac);margin-top:12px}.hp dd{margin:2px 0 0}.hp ol{padding-left:18px;margin:8px 0}
+
+/* 사다리 */
+.ld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;padding:0 16px;max-width:1240px}
+@container (max-width:860px){.ld{grid-template-columns:1fr}}
+.sh{display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--ink);margin-top:6px}
+.sh h2{flex:1;font-size:14px;margin:0}
+.st{display:grid;grid-template-columns:28px 1fr;gap:0 10px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.st .n{font-size:20px;font-weight:800;color:var(--ac);line-height:1.2;text-align:center}
+.st .sw{width:28px;height:6px;margin:6px 0 0}
+.st input.nm{font-weight:700;font-size:15px;border-color:transparent;border-bottom-color:var(--ln);padding:4px 2px;background:none}
+.st .two{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+@media(max-width:520px){.st .two{grid-template-columns:1fr}}
+.st label{margin:8px 0 2px}
+.st textarea{min-height:44px}
+.ops{display:flex;gap:4px;margin-top:8px;justify-content:flex-end}
+.ops button{padding:2px 8px;font-size:12px}
+.st .cnt{font-size:12px;color:var(--mut);margin-top:6px}
+.ln{padding:10px 0;border-bottom:1px solid var(--ln)}
+.ln .r1{display:grid;grid-template-columns:22px 1fr 170px auto;gap:6px;align-items:center}
+@media(max-width:520px){.ln .r1{grid-template-columns:22px 1fr auto}.ln .r1>.nm{grid-column:2/4}.ln .r1>.ep{grid-column:2}}
+.ln .k{font-size:12px;color:var(--mut);text-align:center}
+.ln input.nm{border-color:transparent;border-bottom-color:var(--ln);padding:4px 2px;background:none}
+.ln .ops{margin:0}.ln .ops button{height:32px;padding:0 9px}
+.trk{position:relative;height:16px;margin:8px 0 0 28px;border-bottom:1px solid var(--ln)}
+.trk i{position:absolute;bottom:-1px;width:1px;height:5px;background:var(--ln)}
+.trk b{position:absolute;bottom:-5px;width:9px;height:9px;background:var(--ac);transform:translateX(-4px)}
+.trk em{position:absolute;bottom:3px;font-size:10.5px;color:var(--ac);font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.srt{display:flex;gap:0}.srt button{padding:2px 8px;font-size:12px}.srt button+button{margin-left:-1px}
+.srt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.addb{margin-top:10px;width:100%;border-style:dashed;color:var(--mut);background:none}
+
+/* 상세(오른쪽 패널 / 휴대폰은 전체) */
+#pn{background:var(--bg);border-left:1px solid var(--ln);display:flex;flex-direction:column;overflow:hidden}
+#pn .pe{margin:auto;color:var(--mut);font-size:13px;text-align:center;line-height:1.7;padding:20px}
+@media(max-width:760px){#pn{border-left:0}#pn .pf{padding-left:48px}}
+#pn .ph{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--ln)}
+#pn .ph b{color:var(--ac);font-size:13px}
+#pn .ph .sp{flex:1}
+#pn .ph button{padding:3px 9px;font-size:12px}
+#pn .pb{flex:1;overflow:auto;padding:4px 16px 20px}
+#pn .pf{border-top:1px solid var(--ln);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px}
+#pn .pf button{flex:1;height:38px}
+#pn input.ti{font-size:17px;font-weight:700;border-color:transparent;border-bottom-color:var(--ink);padding:6px 2px;background:none;margin-top:10px}
+.seg{display:flex}.seg button{flex:1;padding:6px 0;font-size:13px}.seg button+button{margin-left:-1px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg.ac button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.kg{display:grid;grid-template-columns:22px 1fr;gap:4px 6px;align-items:start}
+.kg span{font-size:12px;font-weight:700;color:var(--ac);padding-top:7px;text-align:center}
+.kg textarea{min-height:38px}
+.sec{margin-top:18px;padding-top:2px;border-top:1px solid var(--ink)}
+.sec>.t{font-size:12px;font-weight:700;margin:8px 0 0;display:flex;gap:6px}
+.sec>.t .mut{font-weight:400}
+.chk{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--ln);font-size:13px;cursor:pointer}
+.chk input{width:auto;margin:0;accent-color:var(--ac)}
+.chk small{color:var(--mut);margin-left:auto;font-size:11.5px}
+
+#login{max-width:320px;margin:20vh auto 0;padding:0 16px}#login .logo{font-size:30px;display:block;text-align:center}
+#lmsg{color:var(--ac);font-size:13px;min-height:18px;margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;font-size:13px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+</style></head><body>
+<div id="login" hidden><span class="logo">plpl</span><p class="mut" style="text-align:center;margin-bottom:18px">플롯 설계</p><label>이메일</label><input id="lem" type="email" autocomplete="username"><label>비밀번호</label><input id="lpw" type="password" autocomplete="current-password"><button class="pri" id="go" style="margin-top:14px;width:100%">로그인</button><p id="lmsg"></p></div>
+<div id="app" hidden>
+<header class="top"><div>
+ <b class="pt">플롯 설계</b>
+ <div class="wk"><select id="wsel"><option value="">작품 고르기</option></select></div>
+  <span class="sp"></span>
+ <div class="tb"><span id="sv"></span><button id="ovb">단계·선</button><button class="ic" id="hlp" title="사용법" aria-label="사용법">?</button><button class="ic" id="rld" title="새로고침" aria-label="새로고침">↻</button></div>
+</div></header>
+<div id="grid"><main id="v" class="pane"></main><aside id="pn"></aside></div>
+</div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ROLES=['기','승','전','결'];
+/* prps 안에 붙는 화면: ?doc=기획서 id&work=wkwk 작품 id */
+const QP=new URLSearchParams(location.search);
+const S={doc:QP.get('doc')||'',orphan:0,works:[],wid:QP.get('work')||'',stages:[],groups:[],eps:[],lines:[],sel:null,pane:null,lsort:'sort'};
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+const uid=()=>Core.ses()?.user?.id;
+const q=(p,o)=>Core.rest(p,o);
+const ins=(t,row)=>q(t,{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(Object.assign({user_id:uid()},t.startsWith('plpl_')?{doc_id:S.doc,work_id:S.wid}:{},row))}).then(r=>r[0]);
+const TBL=['plpl_stage','plpl_group','plpl_ep','plpl_line'];
+const tell=m=>{try{parent!==window&&parent.postMessage(Object.assign({prps:1},m),location.origin)}catch(e){}};
+const del=(t,id)=>q(t+'?id=eq.'+id,{method:'DELETE'});
+
+/* ---------- 자동 저장: 칸을 고치면 0.6초 뒤 그 줄만 서버로 ---------- */
+const PEND={};let pt=null;
+function setSv(t){$('#sv').textContent=t}
+function patch(t,row,f){row[f[0]]=f[1];const k=t+'|'+row.id;(PEND[k]=PEND[k]||{t,id:row.id,f:{}}).f[f[0]]=f[1];setSv('저장 중…');clearTimeout(pt);pt=setTimeout(flush,600)}
+async function flush(){clearTimeout(pt);const L=Object.values(PEND);for(const k in PEND)delete PEND[k];if(!L.length)return;
+ try{await Promise.all(L.map(x=>q(x.t+'?id=eq.'+x.id,{method:'PATCH',body:JSON.stringify(Object.assign(x.f,{updated_at:new Date().toISOString()}))})));setSv('저장됨')}
+ catch(e){setSv('저장 실패');toast('저장하지 못했어요: '+e.message);L.forEach(x=>{const k=x.t+'|'+x.id;PEND[k]=x})}}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+
+/* ---------- 불러오기 ---------- */
+async function loadWorks(){S.works=await q('wkwk_work?select=id,name&order=created_at.desc');const s=$('#wsel'),v=S.wid;
+ s.innerHTML='<option value="">작품 고르기</option>'+S.works.map(w=>`<option value="${w.id}">${E(w.name||'(제목 없음)')}</option>`).join('');s.value=v}
+async function loadWork(){if(!S.wid||!S.doc){R();return}const f='?doc_id=eq.'+S.doc;
+ $('#v').innerHTML='<p class="emp">불러오는 중…</p>';
+ const [a,b,c,d]=await Promise.all([q('plpl_stage'+f+'&order=sort,created_at'),q('plpl_group'+f+'&order=created_at'),q('plpl_ep'+f+'&order=sort,created_at'),q('plpl_line'+f+'&order=sort,created_at')]);
+ S.stages=a;S.groups=b;S.eps=c;S.lines=d;S.orphan=0;
+ /* 이 기획서에 아직 아무것도 없으면: 같은 작품의 옛 플롯(기획서에 안 붙은 것)이 있는지 */
+ if(!a.length&&!b.length&&!c.length&&!d.length){const o=await q('plpl_ep?select=id&doc_id=is.null&work_id=eq.'+S.wid);S.orphan=o.length}
+ R()}
+
+/* ---------- 계산 도우미 ---------- */
+const epIdx=id=>S.eps.findIndex(e=>e.id===id);
+const stIdx=id=>S.stages.findIndex(s=>s.id===id);
+const gById=id=>S.groups.find(g=>g.id===id);
+/* 단계 색: 아래 단계로 갈수록 짙어지는 와인색 (타락의 깊이) */
+function stColor(i){const n=Math.max(S.stages.length,2),t=i/(n-1);return `hsl(350,${30+t*25}%,${93-t*30}%)`}
+function gDepth(g,seen=new Set()){if(!g.parent_id||seen.has(g.id))return 0;seen.add(g.id);const p=gById(g.parent_id);return p?1+gDepth(p,seen):0}
+function gKids(g){return S.groups.filter(x=>x.parent_id===g.id)}
+function gRange(g,seen=new Set()){if(seen.has(g.id))return null;seen.add(g.id);let lo=1e9,hi=-1;
+ S.eps.forEach((e,i)=>{if(e.group_id===g.id){lo=Math.min(lo,i);hi=Math.max(hi,i)}});
+ gKids(g).forEach(k=>{const r=gRange(k,seen);if(r){lo=Math.min(lo,r[0]);hi=Math.max(hi,r[1])}});return hi<0?null:[lo,hi]}
+function isAnc(a,b){/* a가 b의 위(조상) 묶음인가 */let g=gById(b),n=0;while(g&&g.parent_id&&n++<50){if(g.parent_id===a)return true;g=gById(g.parent_id)}return false}
+function linesOf(eid){return S.lines.filter(l=>l.ep_id===eid)}
+
+/* ---------- 화면: 한 화면에 위에서부터 구성 → 사건 묶음 → 인물 변화 → 에피소드 → 누적 그래프 → 넘은 선 ---------- */
+const KN={'기':'시작','승':'전개','전':'위기·전환','결':'결말'};
+function R(){const v=$('#v');
+ if(!S.wid){v.innerHTML=S.doc?'<p class="emp">먼저 위쪽 칸에서 이 기획서의 작품을 골라 주세요.<br>없는 이름을 치고 엔터를 누르면 wkwk에 새 작품이 생겨요.</p>':'<p class="emp">기획서를 먼저 열어 주세요.</p>';RPane();return}
+ RMain();RPane()}
+
+function RMain(){const v=$('#v'),old=v.querySelector('.fw'),sl=old?old.scrollLeft:0;
+ const N=S.eps.length,C=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--col'))||136,W=(N+1)*C;
+ /* 같은 값이 이어지는 에피소드는 띠 하나로 */
+ const runs=(k,fn)=>{let h='';for(let i=0;i<N;){const s=S.eps[i][k];let j=i;while(j+1<N&&S.eps[j+1][k]===s)j++;if(s)h+=fn(s,i,j);i=j+1}return h};
+ const at=(i,j)=>`left:${i*C+4}px;width:${(j-i+1)*C-8}px`;
+ const kb=runs('group_id',(gid,i,j)=>{const g=gById(gid);return g?`<button class="band kb" data-g="${gid}" style="${at(i,j)}">${g.role?`<b>${g.role}</b>`:''}${E(g.name||'(이름 없음)')}</button>`:''});
+ const bands=runs('stage_id',(s,i,j)=>{const k=stIdx(s),st=S.stages[k];return st?`<div class="band" data-st="${s}" style="${at(i,j)};background:${stColor(k)}" title="${E(st.name)}"><small>${k+1}</small>${E(st.name||'(이름 없음)')}</div>`:''});
+ /* 넘지 않는 선: 아직 안 넘은 선이 블록으로 쌓이고, 넘은 에피소드에서 흐려진 뒤 사라짐 */
+ const LS=S.lines.slice().sort((x,y)=>(+x.sort||0)-(+y.sort||0)),lk=l=>l.ep_id?epIdx(l.ep_id):1e9;
+ const stk=S.eps.map((e,i)=>`<div class="cl">${LS.filter(l=>lk(l)>=i).map(l=>`<span class="blk${lk(l)===i?' gone':''}" title="${E(l.name)}${lk(l)===i?' — 이 에피소드에서 넘음':''}">${E(l.name||'(이름 없음)')}</span>`).join('')}</div>`).join('');
+ const cards=S.eps.map((e,i)=>`<div class="cl"><button class="card${S.pane&&S.pane.t==='ep'&&S.pane.id===e.id?' cur':''}" data-e="${e.id}"><span class="no">EP ${i+1}${e.role?`<b>${e.role}</b>`:''}</span><span class="ti">${E(e.title||'(제목 없음)')}</span><span class="ck">${E(e.crack||e.sense||'')}</span></button></div>`).join('')+`<div class="cl"><button class="card add" id="addEp">+ 에피소드</button></div>`;
+ /* 누적 그래프: 에피소드마다 매긴 점수를 차곡차곡 더함 */
+ let a=0,b=0;const cn=S.eps.map(e=>a+=(+e.narr||0)),cd=S.eps.map(e=>b+=(+e.depth||0)),M=Math.max(a,b,5);
+ const H=96,yv=n=>8+(M-n)*(H-16)/M,xs=i=>i*C+C/2;
+ let svg=`<svg width="${W}" height="${H}">`;for(let n=0;n<=4;n++)svg+=`<line class="g-gr" x1="0" x2="${N*C}" y1="${yv(M*n/4)}" y2="${yv(M*n/4)}" opacity="${n%4?0.5:1}"/>`;
+ if(N){const dp=cd.map((y,i)=>`${xs(i)},${yv(y)}`).join(' ');
+  svg+=`<polygon class="g-d" points="${xs(0)},${yv(0)} ${dp} ${xs(N-1)},${yv(0)}"/><polyline class="g-dl" points="${dp}"/>`;
+  svg+=`<polyline class="g-n" points="${cn.map((y,i)=>`${xs(i)},${yv(y)}`).join(' ')}"/>`+cn.map((y,i)=>`<rect class="g-nd" x="${xs(i)-3}" y="${yv(y)-3}" width="6" height="6"/>`).join('')}
+ svg+='</svg>';
+ v.innerHTML=`<div class="fw"><div class="fl">
+  ${(()=>{const rt=S.groups.find(g=>!g.parent_id&&!g.role&&gKids(g).length);return rt?`<div class="lb" data-g="${rt.id}" style="cursor:pointer" title="작품 전체 메모">작품 구성 ✎</div>`:'<div class="lb">작품 구성</div>'})()}<div class="rw bandr" style="width:${W}px">${kb}</div>
+  <div class="lb">인물 변화</div><div class="rw bandr" style="width:${W}px">${bands}</div>
+  <div class="lb">넘지 않는 선</div><div class="rw sk">${stk}</div>
+  <div class="lb">에피소드</div><div class="rw cr">${cards}</div>
+  <div class="lb">누적</div><div class="rw gw">${svg}</div>
+ </div><div class="lgd"><span><i></i>사건 진행 ${a}</span><span><i class="d"></i>감정 밀도 ${b}</span><span>선이 평평한 구간 = 늘어지는 곳</span></div></div>
+ ${N?'':'<p class="hint">「+ 에피소드」로 시작해요. 처음이면 오른쪽 위 <b>?</b>를 눌러 사용법을 보세요.</p>'}
+ ${!N&&S.orphan?`<button id="claim">이 작품에 예전에 만든 플롯 설계(에피소드 ${S.orphan}개)를 이 기획서로 가져오기</button>`:''}`;
+ v.querySelector('.fw').scrollLeft=sl}
+
+/* ---------- 사용법 ---------- */
+const HELP=`<div class="pb hp">
+<p class="t1">한눈에 보기</p>
+<p>왼쪽 화면은 <b>에피소드 순서</b>대로 왼쪽에서 오른쪽으로 흘러요. 위아래 줄은 같은 에피소드를 다른 눈으로 본 거예요.</p>
+<dl>
+<dt>작품 구성 (기·승·전·결)</dt><dd>작품 전체를 네 단계로 나눈 것. 단계마다 이름을 붙여요(예: 기 — 팔려 온 노예).</dd>
+<dt>에피소드</dt><dd>각 에피소드는 네 단계 중 하나에 들어가고, 그 단계 <b>안에서</b> 다시 기·승·전·결 중 한 부분을 맡아요. 카드의 작은 글자가 그거예요.</dd>
+<dt>인물 변화 단계</dt><dd>주인공이 "나는 어떤 사람인가"를 바꿔 가는 단계. 바로 위 작품 구성(바깥 사건)과 짝이에요 — 사건이 인물을 한 칸씩 밀어야 해요.</dd>
+<dt>누적 그래프</dt><dd>에피소드마다 0~5로 매긴 <b>사건 진행</b>(이야기가 얼마나 나아갔나)과 <b>감정 밀도</b>(독자가 얼마나 깊이 겪나)를 더해 간 선. 선이 평평한 구간이 늘어지는 곳이에요.</dd>
+<dt>넘지 않는 선</dt><dd>주인공이 처음에 절대 안 하는 것. 아직 안 넘은 선이 블록으로 쌓여 있다가, 넘은 에피소드에서 흐려지고 그 뒤로 사라져요. 뒤로 갈수록 탑이 낮아지죠.</dd>
+</dl>
+<p class="t1">쓰는 순서</p>
+<ol><li>「단계·선」에서 넘지 않는 선과 인물 변화 단계를 적어요.</li><li>「+ 에피소드」로 만들고 작품 구성 단계와 그 안의 역할, 인물 변화 단계를 골라요.</li><li>사건 진행·감정 밀도를 매기고 그래프에서 평평한 곳을 찾아요.</li><li>선을 넘은 에피소드에 체크해요.</li></ol></div>`;
+
+/* ---------- 오른쪽 패널 (아무것도 안 골랐으면 PC에서는 「단계·선」) ---------- */
+/* 휴대폰은 한 영역씩: 패널을 열면 오른쪽 영역으로, 닫으면 왼쪽(보던 스크롤 위치 그대로) */
+const narrow=()=>matchMedia('(max-width:760px)').matches;let leftY=0;
+function openPane(p){if(narrow()&&!$('#grid').classList.contains('R'))leftY=$('#v').scrollTop;const f=p.focus;delete p.focus;S.pane=p;$('#grid').classList.add('R');R();
+ const b=$('#pn .pb');if(f){const el=$(`#pn .st[data-st="${f}"]`);el&&el.scrollIntoView({block:'start'})}else b&&(b.scrollTop=0)}
+function closePane(){flush();S.pane=null;$('#grid').classList.remove('R');R();if(narrow())$('#v').scrollTop=leftY}
+function RPane(){const pn=$('#pn'),pb=pn.querySelector('.pb'),sc0=pb?pb.scrollTop:0;
+ if(!S.wid){pn.innerHTML='';return}
+ const p=S.pane||{t:'ov'},X=(narrow()||p.t!=='ov')?'<div class="pf"><button data-a="x">닫기</button></div>':'';
+ if(p.t==='help'){pn.innerHTML=`<div class="ph"><b>사용법</b></div>${HELP}${X}`;return}
+ if(p.t==='ov'){
+  const cnt=s=>S.eps.filter(e=>e.stage_id===s.id).length;
+  const stH=S.stages.map((s,i)=>`<div class="st" data-st="${s.id}"><div><div class="n">${i+1}</div><div class="sw" style="background:${stColor(i)}"></div></div><div>
+   <input class="nm" data-f="name" value="${E(s.name)}" placeholder="이 단계의 주인공: 나는 ○○이다">
+   <div class="two"><div><label>아직 지키는 것</label><textarea data-f="keep">${E(s.keep)}</textarea></div><div><label>잃어버린 것</label><textarea data-f="lost">${E(s.lost)}</textarea></div></div>
+   <label>메모</label><textarea data-f="memo">${E(s.memo)}</textarea>
+   <div class="ops"><span class="cnt" style="margin:0 auto 0 0">에피소드 ${cnt(s)}개</span><button data-a="up" ${i?'':'disabled'}>↑</button><button data-a="dn" ${i<S.stages.length-1?'':'disabled'}>↓</button><button class="del" data-a="rm">삭제</button></div>
+  </div></div>`).join('');
+  const N=S.eps.length;let L=S.lines.slice();
+  if(S.lsort==='ep')L.sort((a,b)=>{const x=a.ep_id?epIdx(a.ep_id):1e9,y=b.ep_id?epIdx(b.ep_id):1e9;return x-y});
+  const epOpts=`<option value="">아직 안 넘음</option>`+S.eps.map((e,i)=>`<option value="${e.id}">EP ${i+1} ${E(e.title)}</option>`).join('');
+  const lnH=L.map((l,i)=>{const k=l.ep_id?epIdx(l.ep_id):-1,ps=N>1?k/(N-1)*100:50;
+   const ticks=N?S.eps.map((_,j)=>`<i style="left:${N>1?j/(N-1)*100:50}%"></i>`).join(''):'';
+   return `<div class="ln" data-l="${l.id}"><div class="r1"><span class="k">${i+1}</span><input class="nm" data-f="name" value="${E(l.name)}" placeholder="주인공이 절대 안 하는 것"><div class="ep"><select data-f="ep_id">${epOpts}</select></div>
+   <div class="ops">${S.lsort==='sort'?`<button data-a="up" ${i?'':'disabled'}>↑</button><button data-a="dn" ${i<L.length-1?'':'disabled'}>↓</button>`:''}<button class="del" data-a="rm">삭제</button></div></div>
+   <div class="trk">${ticks}${k>=0?`<b style="left:${ps}%"></b><em style="left:${Math.min(Math.max(ps,4),96)}%">EP ${k+1}</em>`:''}</div></div>`}).join('');
+  pn.innerHTML=`<div class="ph"><b>단계·선</b><span class="mut">작품 전체</span></div><div class="pb">
+   <div class="sh"><h2>넘지 않는 선</h2><div class="srt"><button data-s="sort" class="${S.lsort==='sort'?'on':''}">정한 순</button><button data-s="ep" class="${S.lsort==='ep'?'on':''}">넘은 순</button></div></div>${lnH||'<p class="mut" style="padding:10px 0">아직 없어요. 주인공이 처음에 절대 안 하는 것을 적어요.</p>'}<button class="addb" data-a="addLn">+ 선</button>
+   <div class="sh" style="margin-top:26px"><h2>인물 변화 단계</h2><span class="mut">1번에서 끝 번호로 변해요</span></div>${stH||'<p class="mut" style="padding:10px 0">아직 없어요. 처음 모습부터 끝 모습까지 3~5칸이면 충분해요.</p>'}<button class="addb" data-a="addSt">+ 단계</button>
+  </div>${X}`;
+  pn.querySelectorAll('.ln select').forEach(s=>{const l=S.lines.find(x=>x.id===s.closest('.ln').dataset.l);s.value=l.ep_id||'';Pick.enhance(s,{placeholder:'넘은 에피소드'})});
+ }else if(p.t==='ep'){const e=S.eps.find(x=>x.id===p.id);if(!e){closePane();return}const i=epIdx(e.id);
+  const sOpt='<option value="">없음</option>'+S.stages.map((s,k)=>`<option value="${s.id}">${k+1}. ${E(s.name||'(이름 없음)')}</option>`).join('');
+  const gOpt='<option value="">없음</option>'+S.groups.filter(g=>g.role||S.eps.some(x=>x.group_id===g.id)).sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role)).map(g=>`<option value="${g.id}">${g.role?g.role+' — ':''}${E(g.name||'(이름 없음)')}</option>`).join('');
+  const sc=(f,v)=>`<div class="seg ac" data-f="${f}">${[0,1,2,3,4,5].map(n=>`<button data-n="${n}" class="${v===n?'on':''}">${n}</button>`).join('')}</div>`;
+  pn.innerHTML=`<div class="ph"><b>EP ${i+1}</b><span class="sp"></span><button data-a="l" ${i?'':'disabled'}>← 앞으로</button><button data-a="r" ${i<S.eps.length-1?'':'disabled'}>뒤로 →</button></div>
+  <div class="pb">
+   <input class="ti" data-f="title" value="${E(e.title)}" placeholder="에피소드 제목">
+   <div class="g2"><div><label>작품 구성 단계</label><select id="pG">${gOpt}</select></div><div><label>인물 변화 단계</label><select id="pS">${sOpt}</select></div></div>
+   <label>그 단계 안에서의 역할</label><div class="seg" data-f="role"><button data-r="" class="${e.role?'':'on'}">없음</button>${ROLES.map(r=>`<button data-r="${r}" class="${e.role===r?'on':''}">${r}</button>`).join('')}</div>
+   <div class="g2"><div><label>사건 진행 <span class="mut">얼마나 나아갔나</span></label>${sc('narr',e.narr)}</div><div><label>감정 밀도 <span class="mut">얼마나 깊이 겪나</span></label>${sc('depth',e.depth)}</div></div>
+   <div class="sec"><p class="t">장면의 결</p>
+    <label>감각 <span class="mut">— 보이고 들리는 것</span></label><textarea data-f="sense">${E(e.sense)}</textarea>
+    <label>감정</label><textarea data-f="emotion">${E(e.emotion)}</textarea>
+    <label>작은 변화 <span class="mut">— 사건은 없어도 인물 안에서 달라진 것</span></label><textarea data-f="crack">${E(e.crack)}</textarea></div>
+   <div class="sec"><p class="t">이 에피소드에서 넘은 선 <span class="mut">체크하면 여기서부터 블록이 빠져요</span></p>
+    ${S.lines.map(l=>{const k=l.ep_id?epIdx(l.ep_id):-1;return `<label class="chk"><input type="checkbox" data-ln="${l.id}" ${l.ep_id===e.id?'checked':''}>${E(l.name||'(이름 없음)')}${k>=0&&l.ep_id!==e.id?`<small>EP ${k+1}에서 넘음</small>`:''}</label>`}).join('')||'<p class="mut">선은 「단계·선」에서 만들어요.</p>'}</div>
+   <div class="sec"><p class="t">에피소드 안의 기승전결</p><div class="kg"><span>기</span><textarea data-f="ki">${E(e.ki)}</textarea><span>승</span><textarea data-f="seung">${E(e.seung)}</textarea><span>전</span><textarea data-f="jeon">${E(e.jeon)}</textarea><span>결</span><textarea data-f="gyeol">${E(e.gyeol)}</textarea></div></div>
+   <div class="sec"><p class="t">본문 메모</p><textarea data-f="body" style="min-height:160px;margin-top:6px">${E(e.body)}</textarea></div>
+  </div>
+  <div class="pf"><button class="del" data-a="rm" style="flex:0 0 auto;padding:0 14px">삭제</button><button data-a="x">닫기</button></div>`;
+  const s1=pn.querySelector('#pS'),s2=pn.querySelector('#pG');s1.value=e.stage_id||'';s2.value=e.group_id||'';
+  Pick.enhance(s1,{placeholder:'없음',create:async n=>{const r=await ins('plpl_stage',{work_id:S.wid,name:n,sort:S.stages.length?(+S.stages[S.stages.length-1].sort+1):0});S.stages.push(r);return r.id}});
+  Pick.enhance(s2,{placeholder:'없음',create:async n=>{const r=await ins('plpl_group',{work_id:S.wid,name:n});S.groups.push(r);return r.id}});
+  s1.addEventListener('change',()=>{patch('plpl_ep',e,['stage_id',s1.value||null]);R()});
+  s2.addEventListener('change',()=>{patch('plpl_ep',e,['group_id',s2.value||null]);R()});
+ }else{const g=gById(p.id);if(!g){closePane();return}const r=gRange(g);
+  const pOpt='<option value="">없음 (맨 바깥)</option>'+S.groups.filter(x=>x.id!==g.id&&!isAnc(g.id,x.id)).map(x=>`<option value="${x.id}">${E(x.name||'(이름 없음)')}</option>`).join('');
+  const kids=gKids(g),eps=S.eps.filter(e=>e.group_id===g.id);
+  pn.innerHTML=`<div class="ph"><b>작품 구성 단계</b><span class="mut">${r?`EP ${r[0]+1}${r[1]>r[0]?'–'+(r[1]+1):''}`:'에피소드 없음'}</span><span class="sp"></span></div>
+  <div class="pb">
+   <input class="ti" data-f="name" value="${E(g.name)}" placeholder="단계 이름 (예: 팔려 온 노예)">
+   <select id="pP" hidden>${pOpt}</select>
+   <label>작품 기승전결 중</label><div class="seg" data-f="role"><button data-r="" class="${g.role?'':'on'}">없음</button>${ROLES.map(x=>`<button data-r="${x}" class="${g.role===x?'on':''}">${x} ${KN[x]}</button>`).join('')}</div>
+   <label>메모</label><textarea data-f="memo" style="min-height:120px">${E(g.memo)}</textarea>
+   <div class="sec"><p class="t">안에 든 것</p>${kids.map(k=>`<div class="chk" data-go="${k.id}">${k.role?`<b style="color:var(--ac)">${k.role}</b>`:''}<span>▣ ${E(k.name||'(이름 없음)')}</span></div>`).join('')}${eps.map(e=>`<div class="chk" data-goe="${e.id}"><span>EP ${epIdx(e.id)+1} ${E(e.title)}</span></div>`).join('')||(kids.length?'':'<p class="mut">에피소드 상세에서 이 단계를 고르면 들어와요.</p>')}</div>
+  </div>
+  <div class="pf"><button class="del" data-a="rm" style="flex:0 0 auto;padding:0 14px">삭제</button><button data-a="x">닫기</button></div>`;
+  pn.querySelector('#pP').value=g.parent_id||'';
+ }
+ const b=pn.querySelector('.pb');if(b)b.scrollTop=sc0}
+
+/* 패널 안 입력 */
+let rfT;function RMainSoft(){clearTimeout(rfT);rfT=setTimeout(RMain,250)}
+$('#pn').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||f==='ep_id')return;
+ const sEl=e.target.closest('.st'),lEl=e.target.closest('.ln');
+ if(sEl){patch('plpl_stage',S.stages.find(x=>x.id===sEl.dataset.st),[f,e.target.value]);if(f==='name')RMainSoft();return}
+ if(lEl){patch('plpl_line',S.lines.find(x=>x.id===lEl.dataset.l),[f,e.target.value]);if(f==='name')RMainSoft();return}
+ const p=S.pane;if(!p)return;
+ if(p.t==='ep'){const x=S.eps.find(y=>y.id===p.id);patch('plpl_ep',x,[f,e.target.value]);if(f==='title'||f==='crack'||f==='sense')RMainSoft()}
+ else if(p.t==='g'){const x=gById(p.id);patch('plpl_group',x,[f,e.target.value]);if(f==='name')RMainSoft()}});
+$('#pn').addEventListener('change',e=>{if(e.target.dataset.f!=='ep_id')return;const l=S.lines.find(x=>x.id===e.target.closest('.ln').dataset.l);patch('plpl_line',l,['ep_id',e.target.value||null]);R()});
+$('#pn').addEventListener('click',async e=>{const p=S.pane||{t:'ov'},t=e.target;
+ const srt=t.closest('[data-s]');if(srt){S.lsort=srt.dataset.s;RPane();return}
+ const a=t.closest('[data-a]')?.dataset.a;
+ if(a==='addSt'){const r=await ins('plpl_stage',{work_id:S.wid,sort:S.stages.length?(+S.stages[S.stages.length-1].sort+1):0});S.stages.push(r);R();const el=$(`#pn .st[data-st="${r.id}"] input`);el&&(el.scrollIntoView({block:'center'}),el.focus());return}
+ if(a==='addLn'){const r=await ins('plpl_line',{work_id:S.wid,sort:S.lines.length?(+S.lines[S.lines.length-1].sort+1):0});S.lines.push(r);R();const el=$(`#pn .ln[data-l="${r.id}"] input.nm`);el&&(el.scrollIntoView({block:'center'}),el.focus());return}
+ const sEl=t.closest('.st'),lEl=t.closest('.ln');
+ if(a&&sEl){const arr=S.stages,i=arr.findIndex(x=>x.id===sEl.dataset.st),x=arr[i];
+  if(a==='rm'){if(!confirm(`단계 「${x.name||'이름 없음'}」을 지울까요? 이 단계에 든 에피소드는 '단계 없음'이 돼요.`))return;await flush();await del('plpl_stage',x.id);S.stages.splice(i,1);S.eps.forEach(e=>{if(e.stage_id===x.id)e.stage_id=null});R();return}
+  const j=a==='up'?i-1:i+1;[arr[i],arr[j]]=[arr[j],arr[i]];arr.forEach((y,k)=>{if(+y.sort!==k)patch('plpl_stage',y,['sort',k])});R();return}
+ if(a&&lEl){const arr=S.lines,i=arr.findIndex(x=>x.id===lEl.dataset.l),x=arr[i];
+  if(a==='rm'){if(!confirm(`선 「${x.name||'이름 없음'}」을 지울까요?`))return;await flush();await del('plpl_line',x.id);arr.splice(i,1);R();return}
+  const j=a==='up'?i-1:i+1;[arr[i],arr[j]]=[arr[j],arr[i]];arr.forEach((y,k)=>{if(+y.sort!==k)patch('plpl_line',y,['sort',k])});R();return}
+ const seg=t.closest('.seg button');if(seg){const f=seg.parentNode.dataset.f,row=p.t==='ep'?S.eps.find(y=>y.id===p.id):gById(p.id),tb=p.t==='ep'?'plpl_ep':'plpl_group';
+  const val=f==='role'?(seg.dataset.r||null):+seg.dataset.n;patch(tb,row,[f,val]);R();return}
+ const cb=t.closest('input[data-ln]');if(cb){const l=S.lines.find(x=>x.id===cb.dataset.ln);patch('plpl_line',l,['ep_id',cb.checked?p.id:null]);R();return}
+ const go=t.closest('[data-go]');if(go){openPane({t:'g',id:go.dataset.go});return}
+ const ge=t.closest('[data-goe]');if(ge){openPane({t:'ep',id:ge.dataset.goe});return}
+ if(!a)return;
+ if(a==='x')closePane();
+ if((a==='l'||a==='r')&&p.t==='ep'){const i=epIdx(p.id),j=a==='l'?i-1:i+1;if(j<0||j>=S.eps.length)return;
+  [S.eps[i],S.eps[j]]=[S.eps[j],S.eps[i]];S.eps.forEach((x,k)=>{if(+x.sort!==k)patch('plpl_ep',x,['sort',k])});R()}
+ if(a==='rm'){if(p.t==='ep'){const x=S.eps.find(y=>y.id===p.id);if(!confirm(`EP ${epIdx(x.id)+1} 「${x.title||'제목 없음'}」을 지울까요? 되돌릴 수 없어요.`))return;
+   await flush();await del('plpl_ep',x.id);S.eps=S.eps.filter(y=>y.id!==x.id);S.lines.forEach(l=>{if(l.ep_id===x.id)l.ep_id=null});closePane()}
+  else if(p.t==='g'){const g=gById(p.id);if(!confirm(`작품 구성 단계 「${g.name||'이름 없음'}」을 지울까요? 안의 에피소드는 그대로 남아요.`))return;
+   await flush();await del('plpl_group',g.id);S.groups=S.groups.filter(y=>y.id!==g.id);S.groups.forEach(y=>{if(y.parent_id===g.id)y.parent_id=null});S.eps.forEach(y=>{if(y.group_id===g.id)y.group_id=null});closePane()}}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pane&&!document.querySelector('.pk-ls'))closePane()});
+
+/* 왼쪽 화면 누르기 */
+$('#v').addEventListener('click',async e=>{const t=e.target;
+ const c=t.closest('[data-e]');if(c){openPane({t:'ep',id:c.dataset.e});return}
+ const g=t.closest('[data-g]');if(g){openPane({t:'g',id:g.dataset.g});return}
+ const sb=t.closest('[data-st]');if(sb){openPane({t:'ov',focus:sb.dataset.st});return}
+ if(t.closest('.blk')){openPane({t:'ov'});return}
+ if(t.id==='claim'){if(!confirm('예전 플롯 설계를 이 기획서로 옮길까요? 옮긴 뒤에는 이 기획서에서만 보여요.'))return;
+  try{await Promise.all(TBL.map(tb=>q(tb+'?doc_id=is.null&work_id=eq.'+S.wid,{method:'PATCH',body:JSON.stringify({doc_id:S.doc})})));await loadWork()}catch(er){toast(er.message)}return}
+ if(t.id==='addEp'){const r=await ins('plpl_ep',{work_id:S.wid,sort:S.eps.length,stage_id:S.eps.length?S.eps[S.eps.length-1].stage_id:null,group_id:S.eps.length?S.eps[S.eps.length-1].group_id:null});S.eps.push(r);openPane({t:'ep',id:r.id});
+  const fw=$('.fw');fw&&(fw.scrollLeft=fw.scrollWidth);setTimeout(()=>{const i=$('#pn .ti');i&&i.focus()},30)}
+});
+$('#ovb').onclick=()=>openPane({t:'ov'});
+$('#hlp').onclick=()=>openPane({t:'help'});
+
+/* 작품 고르기: wkwk 작품을 같이 씀. 없는 이름은 엔터로 wkwk에 새 작품 */
+const ws=$('#wsel');
+Pick.enhance(ws,{placeholder:'작품 고르기',create:async n=>{const r=await ins('wkwk_work',{name:n});S.works.unshift(r);return r.id}});
+ws.addEventListener('change',async()=>{await flush();const old=S.wid;S.wid=ws.value;S.pane=null;$('#grid').classList.remove('R');
+ const w=S.works.find(x=>x.id===S.wid);tell({t:'work',id:S.wid,name:w?w.name:''});
+ try{if(old&&S.wid&&S.doc)await Promise.all(TBL.map(tb=>q(tb+'?doc_id=eq.'+S.doc,{method:'PATCH',body:JSON.stringify({work_id:S.wid})})));await loadWork()}catch(e){toast(e.message)}});
+
+/* ---------- 로그인 ---------- */
+async function show(){const on=!!Core.ses();$('#login').hidden=on;$('#app').hidden=!on;if(!on)return;
+ try{await loadWorks();if(S.wid&&!S.works.some(w=>w.id===S.wid))S.wid='';ws.value=S.wid;await loadWork()}catch(e){toast(e.message);if(/로그인/.test(e.message)){await Core.logout();show()}}}
+$('#go').onclick=async()=>{$('#lmsg').textContent='';try{await Core.login($('#lem').value.trim(),$('#lpw').value);show()}catch(e){$('#lmsg').textContent=e.message}};
+$('#lpw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+$('#rld').onclick=async()=>{await flush();location.reload()};
+
+show();
+</script></body></html>
