@@ -17,7 +17,7 @@
   --fs:13px; --lh:20px; --tbl:680px; --lab:76px; --cola:264px; --pageh:1122px; --pm:57px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overscroll-behavior:none}
+html,body{margin:0;height:100vh;height:100dvh;overscroll-behavior:none}
 body{font-family:"돋움",Dotum,AppleGothic,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;border-radius:0}
 [hidden]{display:none!important}
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;border-radius:0}
 #gate .gb.sub{margin-top:8px;background:#fff;color:var(--ink);border:1px solid #cfd6dd}
 #gate .gb.sub:hover{border-color:var(--accent);color:var(--accent)}
 /* ── 앱 ── */
-#app{display:flex;height:100vh;height:100dvh}
+#app{display:flex;flex:1;min-height:0}
 
 /* 좌측: 정보 + 메뉴 */
 #side{width:184px;flex:none;background:var(--side);border-right:1px solid var(--edge);display:flex;flex-direction:column;padding:16px 12px 8px}
@@ -258,6 +258,13 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
 }
 #wkLogin{display:flex;flex-direction:column;gap:6px;padding:0 16px 12px}#wkLogin input{margin:0}#wkLogin button{padding:8px;border:0;background:var(--ink);color:#fff;cursor:pointer}.sk-poster #wkLogin button{background:var(--line)}#wkMsg{margin:0;font-size:12px;color:var(--warn);min-height:16px}
 :is(#wlist,#vlist) li.none .t{font-weight:400;color:var(--muted)}
+/* ── 최신본이 아닐 때: 위 노란 띠 + 편집 잠금(tdtd와 같은 방식) ── */
+body{display:flex;flex-direction:column}
+#stale{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:8px 16px;background:#fef3c7;border-bottom:1px solid #fcd34d;color:#78350f;font-size:13px;line-height:20px}
+#stale span{flex:1 1 280px;word-break:keep-all}
+#stale button{height:26px;padding:0 10px;background:#fff;border:1px solid #f59e0b;color:#92400e;font-size:13px;font-weight:600;cursor:pointer}#stale #sRe{background:#f59e0b;color:#fff}
+[inert]{opacity:.55}
+@media print{#stale{display:none!important}body{display:block}}
 /* ── 인물설계·세계연보 ── */
 #wp{padding:18px 20px 72px;font-size:13px;line-height:20px}
 #wp button{font:inherit;cursor:pointer}
@@ -338,6 +345,8 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     <button class="gb sub" id="gSub" hidden></button>
   </div>
 </div>
+
+<div id="stale" role="alert" hidden><span id="sMsg"></span><button type="button" id="sRe">새로 받아오기</button><button type="button" id="sGo">그래도 이걸로 쓰기</button></div>
 
 <div id="app" hidden>
   <aside id="side">
@@ -609,13 +618,13 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
         alert('다른 기기에서 고친 내용이 있어서, 그 기획서를 사본으로 따로 남겼어요.\n불러오기 목록의 "' + c.title + '"에서 볼 수 있어요.');
       }
     }
-    const o = row(d); await writeFile(d._file, Object.assign({app:'prps', version:4}, o)); d._base = o.updated_at;
+    const o = row(d); await writeFile(d._file, Object.assign({app:'prps', version:4}, o)); d._base = o.updated_at; stampPut(d.id, o.updated_at);
   }
   async function writeWorld(w){   // 파일명 = 세계관_날짜_시각. 다른 기기에서 바뀐 게 있으면 인물·사건마다 합쳐서 저장
     let mixed = false, copied = 0;
     if (!w._file) w._file = await freeName('세계관_' + fname(w.created_at));
-    else { const x = await onDisk(w._file); if (x && x.app === 'prps-world' && x.id === w.id && x.updated_at !== w._base) { copied = mergeW(w, normWorld(x), w._seen); mixed = true; } }
-    const o = normWorld(w); await writeFile(w._file, Object.assign({app:'prps-world', version:1}, o)); w._base = o.updated_at; w._seen = seenOf(o);
+    else { const x = await onDisk(w._file); if (x && x.app === 'prps-world' && x.id === w.id && x.updated_at !== w._base) { copied = mergeW(w, normWorld(x), w._seen); w._base = iso(x.updated_at); w.updated_at = nextT(w); mixed = true; } }
+    const o = normWorld(w); await writeFile(w._file, Object.assign({app:'prps-world', version:1}, o)); w._base = o.updated_at; stampPut(w.id, o.updated_at); w._seen = seenOf(o);
     if (copied) alert('같은 인물을 다른 기기에서도 고쳤어요. 최근 것을 남기고, 다른 쪽은 "(다른 기기 사본)" 인물로 따로 남겼어요.');
     if (mixed && !$('#wp').contains(document.activeElement)) renderPanel();
   }
@@ -623,14 +632,83 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   function setStatus(msg, warn){ const s = $('#status'); s.textContent = msg; s.classList.toggle('warn', !!warn); }
   function refreshStatus(){
     if (!doc) return;
-    if (failed) setStatus('저장 실패 · 폴더 확인', true);
+    if (staleNow().length) setStatus('저장 멈춤 · 최신본 아님', true);
+    else if (failed) setStatus('저장 실패 · 폴더 확인', true);
     else if (dirty.size || saving) setStatus('저장 중…');
     else if (!doc._file) setStatus('새 기획서');
     else setStatus(`저장됨 · ${hm(doc.updated_at)}`);
   }
   function note(msg){ setStatus(msg); clearTimeout(note.t); note.t = setTimeout(refreshStatus, 2200); }
 
-  function touch(d){ d.updated_at = now(); dirty.add(d.id); schedule(); }
+  /* ── 최신본 확인 (tdtd와 같은 방식, 2026-12-15) ──
+     저장할 때마다 '마지막 저장 판'의 시각·기기를 Supabase tdtd_stamp에 남겨요(파일 이름 칸 = 'prps:' + id, hash 칸 = 그 판의 updated_at). 내용은 안 올라가요.
+     폴더에서 읽은 판이 기록보다 예전 것이면 = 다른 기기에서 저장한 판이 아직 이 기기에 안 옴 → 편집을 막고 알려 줘요.
+     열 때·창으로 돌아올 때·30초마다·저장 직전에 확인. 로그인이 없거나 오프라인이면 막지 않아요. */
+  const DEV = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? '휴대폰' : 'PC';
+  const stale = new Map(), skip = new Map(), chkAt = new Map();   // 최신본이 아닌 것 id→기록, '그래도 쓰기'로 넘긴 기록, 마지막 확인 때
+  const itemOf = id => docs.find(x => x.id === id) || worlds.find(x => x.id === id);
+  const nextT = d => new Date(Math.max(Date.now(), T(d._base) + 1, (skip.get(d.id) || 0) + 1)).toISOString();   // 기기 시계가 달라도 늘 앞 판보다 뒤
+  const stampURL = id => 'tdtd_stamp?file=eq.' + encodeURIComponent('prps:' + id);
+  let stampQ = Promise.resolve();
+  function stampPut(id, ver){
+    if (!sesOK()) return;
+    stampQ = stampQ.then(() => limit(Core.rest('tdtd_stamp?on_conflict=user_id,file', {method:'POST', keepalive:true, headers:{Prefer:'resolution=merge-duplicates,return=minimal'}, body: JSON.stringify({file:'prps:' + id, hash: ver, saved_at: now(), device: DEV})}), 8000)).catch(e => console.warn(e));
+  }
+  function stampDel(id){ stale.delete(id); if (sesOK()) Core.rest(stampURL(id), {method:'DELETE'}).catch(() => {}); }
+  async function check(d, gap = 0){   // 최신이면 true
+    if (!d || !d._file || !sesOK()) return true;
+    if (Date.now() - (chkAt.get(d.id) || 0) < gap) return !stale.has(d.id);
+    chkAt.set(d.id, Date.now());
+    let v; try { v = (await limit(Core.rest(stampURL(d.id) + '&select=hash,saved_at,device'), 5000))[0]; } catch { return !stale.has(d.id); }
+    const t = v ? T(v.hash) : 0, cur = itemOf(d.id); if (!cur) return true;
+    if (t > T(cur._base) && t > (skip.get(d.id) || 0)) stale.set(d.id, v); else stale.delete(d.id);
+    showStale(); return !stale.has(d.id);
+  }
+  const checkNow = () => doc ? Promise.all([check(doc), check(worldOf(doc))]) : null;
+  const staleNow = () => doc ? [doc, worldOf(doc)].filter(x => x && stale.has(x.id)) : [];
+  function showStale(){
+    const L = staleNow(), d = !!doc && stale.has(doc.id), w = L.some(x => x !== doc);
+    $('#stale').hidden = !L.length;
+    $('#paper').inert = d; $('#pl').inert = d; $('#wp').inert = d || w;   // 세계관만 예전 판이면 기획서·플롯은 계속 쓸 수 있음
+    if (L.length) {
+      closeCb(); const v = stale.get(L[0].id), k = kp(v.saved_at);
+      $('#sMsg').textContent = `⚠ 최신본이 아니에요 — ${v.device || '다른 기기'}에서 ${+k.M}/${+k.D} ${k.h}:${k.m}에 저장한 ${L.map(x => x === doc ? '기획서' : '세계관').join('와 ')}${L[L.length - 1] === doc ? '가' : '이'} 아직 이 기기에 안 왔어요. 드라이브 동기화를 기다린 뒤 새로 받아오세요.${L.some(x => dirty.has(x.id)) ? ' 방금 쓴 내용은 새로 받을 때 함께 남겨요.' : ''}`;
+    }
+    refreshStatus();
+  }
+  /* 새로 받아오기: 폴더에 최신 판이 왔으면 그걸로 바꾸기. 저장 못 한 글은 잃지 않게 — 기획서는 사본으로, 세계관은 합치기 */
+  let recovering = false;
+  async function recover(){
+    if (recovering || saving || !dir) return false; recovering = true; let ok = true;
+    try {
+      for (const [id, v] of [...stale]) {
+        const o = itemOf(id); if (!o) { stale.delete(id); continue; }
+        const x = await onDisk(o._file);
+        if (!x || x.id !== id || T(x.updated_at) < T(v.hash)) { ok = false; continue; }
+        const isW = !!o.chars, n = isW ? normWorld(x) : norm(x); n._file = o._file; n._base = n.updated_at; n._dups = o._dups; if (isW) n._seen = seenOf(n);
+        stale.delete(id);
+        if (dirty.has(id)) {
+          if (isW) { mergeW(n, normWorld(o), o._seen); n.updated_at = nextT(n); }
+          else { dirty.delete(id); const c = norm(row(o)); c.id = uuid(); c.created_at = c.updated_at = now(); c.title = ((c.title || '').trim() || '제목 없음') + ' (저장 못 한 사본)'; docs.push(c); dirty.add(c.id); alert(`저장하지 못한 글은 "${c.title}"으로 따로 남겼어요. 불러오기 목록에 있어요.`); }
+        }
+        if (isW) { worlds[worlds.indexOf(o)] = n; showName(); renderPanel(); }
+        else { docs[docs.indexOf(o)] = n; if (doc === o) loadDoc(n, true); }
+      }
+    } finally { recovering = false; }
+    showStale(); if ([...dirty].some(id => !stale.has(id))) schedule(100);
+    return ok;
+  }
+  $('#sRe').onclick = async () => { $('#sRe').disabled = true; const ok = await recover(); if (ok) await checkNow(); $('#sRe').disabled = false; note(ok && !staleNow().length ? '최신본을 받아왔어요' : '아직 안 왔어요 · 조금 뒤 다시'); };
+  $('#sGo').onclick = () => {
+    if (!confirm('이 판으로 계속 쓰면 다른 기기에서 저장한 내용과 갈라질 수 있어요.\n그래도 이걸로 쓸까요?')) return;
+    staleNow().forEach(x => { skip.set(x.id, T(stale.get(x.id).hash)); stale.delete(x.id); if (dirty.has(x.id)) x.updated_at = nextT(x); });
+    showStale(); if (dirty.size) schedule(100);
+  };
+  const tick = async () => { if (!dir || document.hidden) return; if (stale.size) await recover(); await checkNow(); };
+  setInterval(tick, 30000);
+  addEventListener('beforeunload', e => { if ([...dirty].some(id => stale.has(id))) e.preventDefault(); });
+
+  function touch(d){ d.updated_at = nextT(d); dirty.add(d.id); schedule(); }
   function schedule(ms = 600){ clearTimeout(saveTimer); saveTimer = setTimeout(push, ms); refreshStatus(); }
   async function push(){
     clearTimeout(saveTimer);
@@ -639,16 +717,17 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     for (const id of [...dirty]) {
       const d = docs.find(x => x.id === id) || worlds.find(x => x.id === id);
       if (!d) { dirty.delete(id); continue; }
+      if (stale.has(id) || !(await check(d, 8000))) continue;   // 최신본이 아니면 저장하지 않고 기다림
       const stamp = d.updated_at;
       try { await (d.chars ? writeWorld(d) : writeDoc(d)); failed = false; if (d.updated_at === stamp) dirty.delete(id); }
       catch (e) { failed = true; console.warn(e); if (e.name === 'NotAllowedError' || e.name === 'SecurityError') { saving = false; return lost(); } }
     }
     saving = false; refreshStatus();
-    if (dirty.size) schedule(failed ? 5000 : 300);
+    if ([...dirty].some(id => !stale.has(id))) schedule(failed ? 5000 : 300);
   }
   /* 다른 PC에서 바뀐 파일 다시 읽기 (이 창으로 돌아올 때) */
   async function reread(){
-    if (!dir || dirty.size || saving) return;
+    if (!dir || dirty.size || saving || recovering) return;
     try {
       const all = await readAll(), got = all.docs, w0 = worldOf(doc);
       if (dirty.size || saving) return;                        // 읽는 사이에 글을 썼으면 그대로 두기
@@ -811,7 +890,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   const docName = d => (d.title || '').trim() || d.work_name || '(제목 없음)';
   const nm = c => (c && (c.name || '').trim()) || '(이름 없음)';
   const same = (a, b) => (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
-  function touchW(w, item){ const t = now(); if (item) item.u = t; w.updated_at = t; dirty.add(w.id); schedule(); }
+  function touchW(w, item){ const t = now(); if (item) item.u = t; w.updated_at = nextT(w); dirty.add(w.id); schedule(); }
   function addChar(w, name){ const c = normChar({id: uuid(), name: name.trim(), secs: w.tpl || tplBase()}); w.chars.push(c); touchW(w, c); return c; }
   const ageOf = (c, y) => c && c.birth != null && y != null ? y - c.birth : null;
   const ageTxt = n => n == null ? '' : n < 0 ? '태어나기 전' : n + '세';
@@ -1077,7 +1156,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     miss.forEach(k => { const c = normChar(Object.assign({secs: tplBase()}, find(k), {id: k.cid})); w.chars.push(c); touchW(w, c); });
     doc.world_id = w ? w.id : ''; doc.world_name = w ? w.name : ''; selC = ''; openE.clear(); evFilter = '';
     if (doc._file || !isEmpty(doc)) touch(doc);   // 빈 새 기획서는 첫 글자를 쓸 때 함께 저장
-    showName(); renderPanel(); note(w ? '세계관 연결: ' + w.name : '세계관 연결을 풀었어요');
+    showStale(); check(w); showName(); renderPanel(); note(w ? '세계관 연결: ' + w.name : '세계관 연결을 풀었어요');
   }
   function newWorld(){
     const name = $('#vq').value.trim(); if (!name) return;
@@ -1092,7 +1171,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     while (saving) await new Promise(r => setTimeout(r, 50));
     for (const f of new Set([w._file, ...(w._dups || [])].filter(Boolean))) { try { await dir.removeEntry(f); } catch (e) { if (e.name !== 'NotFoundError') return alert('파일을 지우지 못했어요.\n' + e.message); } }
     doc.cast = [];
-    worlds = worlds.filter(x => x !== w); dirty.delete(w.id); doc.world_id = ''; doc.world_name = ''; selC = ''; openE.clear();
+    worlds = worlds.filter(x => x !== w); dirty.delete(w.id); stampDel(w.id); doc.world_id = ''; doc.world_name = ''; selC = ''; openE.clear();
     if (doc._file || !isEmpty(doc)) touch(doc);
     showName(); renderPanel();
   }
@@ -1152,7 +1231,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   });
   $('#wkGo').onclick = async () => {
     $('#wkMsg').textContent = '';
-    try { await Core.login($('#wkEm').value.trim(), $('#wkPw').value); works = null; await openWorks(); }
+    try { await Core.login($('#wkEm').value.trim(), $('#wkPw').value); works = null; checkNow(); await openWorks(); }
     catch (e) { $('#wkMsg').textContent = e.message; }
   };
   $('#wkPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#wkGo').click(); });
@@ -1162,7 +1241,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     document.title = fname(d.created_at);   // 탭 이름·PDF 파일명 = 기획서를 만든 날짜_시각
     KEYS.forEach(k => ed[k].value = d[k] || '');
     renderSyn();
-    showName(); growAll(); refreshStatus(); lsS('cur', d.id); openEps.clear(); if (!keepScroll) { selC = ''; openE.clear(); evFilter = ''; } renderPanel();
+    showName(); growAll(); refreshStatus(); lsS('cur', d.id); openEps.clear(); if (!keepScroll) { selC = ''; openE.clear(); evFilter = ''; } renderPanel(); showStale(); check(d); check(worldOf(d));
     if (!keepScroll) $('#scroll').scrollTop = 0;
   }
   function openStart(){
@@ -1190,6 +1269,8 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     });
   });
 
+  ['#bDel','#bWork','#bWorld','#workname','#worldname'].forEach(id => $(id).addEventListener('click', e => { if (doc && stale.has(doc.id)) { e.stopImmediatePropagation(); note('최신본을 받아온 뒤에 할 수 있어요'); } }, true));
+
   /* ── 메뉴 ── (불러오기 전에 눌러도 오류 안 나게) */
   ['#bNew','#bCopy','#bDel','#bPrint','#bExport','#bImport','#bOpen','#bWork','#bWorld','#bPlot','#bChar','#bTime'].forEach(id => $(id).addEventListener('click', e => { if (!doc) { e.stopImmediatePropagation(); note('아직 불러오는 중이에요'); } }, true));
   $('#bNew').onclick = () => {
@@ -1207,7 +1288,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     if (!confirm(`'${name}' 기획서를 삭제할까요?\n폴더의 파일(${doc._file || '아직 없음'})도 지워지고 되돌릴 수 없습니다.`)) return;
     const d = doc;
     if (d._file) { try { await dir.removeEntry(d._file); } catch (e) { if (e.name !== 'NotFoundError') { alert('파일을 지우지 못했어요.\n' + e.message); return; } } }
-    docs = docs.filter(x => x !== d); dirty.delete(d.id);
+    docs = docs.filter(x => x !== d); dirty.delete(d.id); stampDel(d.id);
     doc = null; openStart();
   };
   $('#bPrint').onclick = () => window.print();
@@ -1319,6 +1400,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
       return lost();
     }
     doc = null; openStart();
+    if (!sesOK()) note('최신본 확인 꺼짐 · 작품연결에서 로그인');
     if (dirty.size) schedule(100);
   }
   async function start(){
@@ -1367,12 +1449,14 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   };
 
   /* 휴대폰: 패널을 위 메뉴 바로 아래부터 */
-  new ResizeObserver(() => document.documentElement.style.setProperty('--sideh', $('#side').offsetHeight + 'px')).observe($('#side'));
+  const topRO = new ResizeObserver(() => document.documentElement.style.setProperty('--sideh', $('#side').getBoundingClientRect().bottom + 'px'));
+  ['#side','#stale'].forEach(x => topRO.observe($(x)));
 
   /* ── 시작 ── */
   window.addEventListener('pagehide', () => { if (dirty.size) push(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (dirty.size) push(); } else reread(); });
-  window.addEventListener('focus', reread);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (dirty.size) push(); } else back(); });
+  const back = () => reread().then(tick);
+  window.addEventListener('focus', back);
   let rw = innerWidth;
   window.addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; growAll(); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => doc && growAll());
