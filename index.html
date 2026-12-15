@@ -152,24 +152,24 @@ button{font:inherit;color:inherit;border-radius:0}
 .padd.sadd{margin:0;width:auto;align-self:flex-start;padding:0 8px;font-size:11.5px}
 .sb.on{border-color:var(--accent);color:var(--accent);font-weight:600}
 .sk-poster .sb.on{background:var(--line);color:var(--card)}
-#workname{margin-top:4px;font-size:11.5px;line-height:16px;color:var(--accent);word-break:keep-all;overflow-wrap:anywhere}
-#workname:empty{display:none}
+:is(#workname,#worldname){margin-top:4px;font-size:11.5px;line-height:16px;color:var(--accent);word-break:keep-all;overflow-wrap:anywhere}
+:is(#workname,#worldname):empty{display:none}
 
 /* 목록 팝업 */
 .modal{position:fixed;inset:0;background:rgba(20,28,36,.35);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
 .mbox{width:420px;max-width:100%;max-height:80vh;max-height:80dvh;background:#fff;border:1px solid #c3ccd5;display:flex;flex-direction:column}
 .mhead{display:flex;align-items:baseline;gap:8px;padding:14px 16px 10px;font-weight:600;font-size:14px}
 .mhead span{font-weight:400;font-size:12px;color:var(--muted)}
-#q,#wq,#wkLogin input{margin:0 16px 10px;padding:7px 9px;border:1px solid #cfd6dd;font:inherit;font-size:13px;outline:0;border-radius:0}
-#q:focus,#wq:focus,#wkLogin input:focus{border-color:var(--accent)}
-#list,#wlist{list-style:none;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;flex:1;border-top:1px solid var(--edge)}
-#list li,#wlist li{padding:9px 16px 9px 13px;border-bottom:1px solid #edf0f3;border-left:3px solid transparent;cursor:pointer}
-#list li:hover,#wlist li:hover{background:#f3f6f9}
-#list li.cur,#wlist li.cur{border-left-color:var(--accent);background:#eef3f8}
-#list .t,#wlist .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#list .m,#wlist .m{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#list .empty,#wlist .empty{color:var(--muted);font-size:13px;cursor:default;text-align:center;padding:24px;border-left:0}
-#list .empty:hover,#wlist .empty:hover{background:none}
+#q,:is(#wq,#vq),#wkLogin input{margin:0 16px 10px;padding:7px 9px;border:1px solid #cfd6dd;font:inherit;font-size:13px;outline:0;border-radius:0}
+#q:focus,:is(#wq,#vq):focus,#wkLogin input:focus{border-color:var(--accent)}
+#list,:is(#wlist,#vlist){list-style:none;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;flex:1;border-top:1px solid var(--edge)}
+#list li,:is(#wlist,#vlist) li{padding:9px 16px 9px 13px;border-bottom:1px solid #edf0f3;border-left:3px solid transparent;cursor:pointer}
+#list li:hover,:is(#wlist,#vlist) li:hover{background:#f3f6f9}
+#list li.cur,:is(#wlist,#vlist) li.cur{border-left-color:var(--accent);background:#eef3f8}
+#list .t,:is(#wlist,#vlist) .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .m,:is(#wlist,#vlist) .m{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .empty,:is(#wlist,#vlist) .empty{color:var(--muted);font-size:13px;cursor:default;text-align:center;padding:24px;border-left:0}
+#list .empty:hover,:is(#wlist,#vlist) .empty:hover{background:none}
 .mclose{flex:none;border:0;border-top:1px solid var(--edge);background:var(--side);padding:12px;font-size:13px;cursor:pointer}
 .mclose:hover{color:var(--accent)}
 
@@ -196,12 +196,12 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
 .sk-poster #gate .box,.sk-poster .mbox{background:var(--card) var(--grain);border:2px solid var(--line);box-shadow:6px 6px 0 var(--coral)}
 .sk-poster #gate .gb{background:var(--line);color:var(--card);border:1.5px solid var(--line);font-weight:800;box-shadow:3px 3px 0 var(--coral)}
 .sk-poster #gate .gb.sub{background:transparent;color:var(--line);box-shadow:none}
-.sk-poster #q,.sk-poster #wq,.sk-poster #wkLogin input{background:var(--card);border-color:rgba(42,96,198,.45)}
-.sk-poster #list,.sk-poster #wlist{border-top:1.5px solid var(--line)}
-.sk-poster #list li,.sk-poster #wlist li{border-bottom-color:rgba(42,96,198,.26)}
-.sk-poster #list li:hover,.sk-poster #wlist li:hover{background:rgba(255,255,255,.42)}
-.sk-poster #list li.cur,.sk-poster #wlist li.cur{border-left-color:var(--coral);background:#f8dcd8}
-.sk-poster #list .m,.sk-poster #wlist .m{color:var(--muted)}
+.sk-poster #q,.sk-poster :is(#wq,#vq),.sk-poster #wkLogin input{background:var(--card);border-color:rgba(42,96,198,.45)}
+.sk-poster #list,.sk-poster :is(#wlist,#vlist){border-top:1.5px solid var(--line)}
+.sk-poster #list li,.sk-poster :is(#wlist,#vlist) li{border-bottom-color:rgba(42,96,198,.26)}
+.sk-poster #list li:hover,.sk-poster :is(#wlist,#vlist) li:hover{background:rgba(255,255,255,.42)}
+.sk-poster #list li.cur,.sk-poster :is(#wlist,#vlist) li.cur{border-left-color:var(--coral);background:#f8dcd8}
+.sk-poster #list .m,.sk-poster :is(#wlist,#vlist) .m{color:var(--muted)}
 .sk-poster .mclose{background:transparent;border-top:1.5px solid var(--line);color:var(--line);font-weight:600}
 
 /* 모바일: 위에 정보 한 줄 + 메뉴 버튼 */
@@ -257,7 +257,76 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   .fld::placeholder{color:transparent}
 }
 #wkLogin{display:flex;flex-direction:column;gap:6px;padding:0 16px 12px}#wkLogin input{margin:0}#wkLogin button{padding:8px;border:0;background:var(--ink);color:#fff;cursor:pointer}.sk-poster #wkLogin button{background:var(--line)}#wkMsg{margin:0;font-size:12px;color:var(--warn);min-height:16px}
-#wlist li.none .t{font-weight:400;color:var(--muted)}
+:is(#wlist,#vlist) li.none .t{font-weight:400;color:var(--muted)}
+/* ── 인물설계·세계연보 ── */
+#wp{padding:18px 20px 72px;font-size:13px;line-height:20px}
+#wp button{font:inherit;cursor:pointer}
+#wp ::placeholder{color:var(--ph);font-style:italic;opacity:1}
+#wp section{margin-top:24px}
+#wp input,#wp textarea{font:inherit;color:inherit;border-radius:0;outline:0}
+.nw{padding:24px 0}.nw p{margin:0 0 8px}
+.wh2{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:36px}
+.wh2 label{flex:none;font-size:11px;color:var(--muted)}
+.wh2 .pin{min-width:0;border:0;background:transparent;padding:4px 0}
+#wp .wh2 .wn{flex:1;font-size:15px;font-weight:700}
+.wh2.sub{border-bottom-color:var(--soft);min-height:32px}.wh2 .yr{width:44px;text-align:right}
+.wh2 span{font-size:11.5px;color:var(--muted)}
+#wp .tb{padding:0 8px;line-height:22px;border:1px solid var(--soft2);background:none;color:var(--muted);font-size:12px}
+#wp .tb:hover,#wp .tb.on{border-color:var(--accent);color:var(--accent)}
+.ev .tr:hover,.ev.open>.tr{background:var(--hov)}
+.cd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px 28px;padding:10px 8px 16px;background:var(--hov);border-bottom:1px solid var(--line)}
+.cd.one{grid-template-columns:minmax(0,1fr);padding-left:52px}
+.fs{min-width:0}.fs h4{margin:0 0 4px;font-size:12px;line-height:20px;font-weight:700;color:var(--accent)}.fs h4 small{font-weight:400;font-size:11px;color:var(--muted);margin-left:6px}
+.fl{display:grid;grid-template-columns:68px minmax(0,1fr);column-gap:8px;align-items:start}
+.fl>span{font-size:11.5px;line-height:20px;padding:4px 0;color:var(--muted);white-space:nowrap}
+.fl>input,.fl>textarea{display:block;width:100%;height:29px;min-height:29px;margin:0;padding:4px 0;border:0;border-bottom:1px solid var(--soft);background:transparent;line-height:20px;resize:none;overflow:hidden}
+.fl>input:focus,.fl>textarea:focus,.qa input:focus{border-bottom-color:var(--accent)}
+.ops2{display:flex;gap:6px;margin-top:10px}.use{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:4px;padding:3px 0}.chips .cbi{flex:1;min-width:130px;border:0;background:transparent;padding:0 4px;line-height:22px;height:24px}
+.chips.fil{padding:8px 0 4px}
+.qa{display:flex;align-items:center;gap:12px;padding:4px 0 6px;border-bottom:1px solid var(--line)}
+.qa input{min-width:0;height:29px;border:0;border-bottom:1px solid var(--soft);background:transparent;padding:4px 0}.qa [data-q=year]{width:40px;text-align:right}.qa [data-q=title]{flex:1}
+.tr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:6px 8px 6px 0;border-top:1px solid transparent}
+.tr.first{border-top-color:var(--soft)}.ev .tr{cursor:pointer}
+.tr .y{text-align:right;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.tr .tx{overflow-wrap:anywhere}.tr .tx b{font-weight:600}.tr .tx small{font-size:11.5px;color:var(--muted);margin-right:6px}.tr .tx i{font-style:normal;font-size:12px;color:var(--muted);margin-left:10px}
+.tr.auto .tx{color:var(--muted);font-size:12px}.tr.auto .tx.st{color:var(--accent);font-weight:600}
+.tr .wk{font-size:11.5px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbl{position:fixed;z-index:20;max-height:220px;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);font-size:13px;line-height:20px}
+.cbl div{padding:5px 8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbl small{margin-left:8px;font-size:11px;color:var(--muted)}
+.cbl div:hover,.cbl .on{background:#eef3f8}.cbl .nw1{color:var(--accent)}
+.sk-poster .cbl{background:var(--card)}.sk-poster .cbl div:hover,.sk-poster .cbl .on{background:#f8dcd8}
+/* 인물 고르기 + 설계서(기획서와 같은 표. 왼쪽 바깥 ⠿ 옮기기, 오른쪽 바깥 × 지우기) */
+.pk{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start}.pk>span{font-size:11.5px;line-height:24px;padding:3px 0;color:var(--muted)}
+#wp .pks{margin-top:10px;padding-bottom:8px;border-bottom:1px solid var(--soft)}.pk .tb small{margin-left:5px;font-size:11px;opacity:.8}.pk .chips .cbi{flex:0 1 110px;min-width:80px}.pk .chips .cbi:first-child{padding-left:0}
+.bar{display:flex;align-items:center;gap:4px;margin:12px 20px 0}.bar span{font-size:11.5px;color:var(--muted);margin-right:4px}.bar i{flex:1}.bar .ic{height:24px}
+.sheet.card{width:calc(100% - 40px);margin:10px 20px 0}#wp .addrow{margin-right:20px;background:none;border:1px dashed var(--line);font-size:12px;line-height:16px}
+.card .head,.card td.vl{position:relative}
+.card .head input{display:block;width:100%;height:20px;line-height:20px;padding:0 56px;border:0;background:transparent;text-align:center}
+.sk-poster .card .head input{color:var(--line);font-weight:800;letter-spacing:.06em}
+.card div.fld{height:auto}
+.grip,.xr{position:absolute;width:18px;height:20px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--muted);opacity:0}
+.grip{left:-20px;top:5px;font-size:12px;line-height:1;cursor:grab;touch-action:none;user-select:none}
+#wp .xr{right:-20px;top:5px;cursor:pointer}#wp .xr:hover{color:var(--warn)}
+.card tr:hover .grip,.card tr:hover .xr,.card tr:focus-within .xr,.card tr:focus-within .grip{opacity:1}
+#wp .plus{position:absolute;right:8px;top:5px;border:0;background:none;padding:0;font-size:11.5px;line-height:20px;color:var(--muted);font-weight:400;letter-spacing:0}#wp .plus:hover{color:var(--accent)}
+.card .drag{opacity:.4}.card tr.dt-a>td,.card tbody.dt-a>tr:first-child>td{box-shadow:inset 0 3px 0 var(--accent)}.card tr.dt-b>td,.card tbody.dt-b>tr:last-child>td{box-shadow:inset 0 -3px 0 var(--accent)}
+@media (hover:none){.grip,.xr{opacity:.7}}
+.pp{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr);grid-template-columns:88px minmax(0,1fr);column-gap:12px;padding:7px 0;border-bottom:1px solid var(--soft)}
+#wp .pp button{justify-self:start;align-self:start;line-height:20px;border:0;background:none;padding:0;font-weight:600;text-align:left;overflow-wrap:anywhere}#wp .pp button:hover{color:var(--accent);text-decoration:underline}
+.pp div{white-space:pre-wrap;overflow-wrap:anywhere}.pp .na{color:var(--ph);font-style:italic}.use{margin-top:12px;color:var(--muted)}
+@media screen and (max-width:760px){
+  #app.pl-on #plot{min-width:0;top:var(--sideh,96px)}
+  #app.pl-on #scroll{flex:1;width:auto}
+  #wp{padding:12px 12px 72px}
+  .sheet.live.card{margin:10px 0 0;width:auto}.sk-poster .sheet.live.card{margin:10px 6px 6px 0;width:auto}
+  .card .grip{left:auto;right:28px}#wp .card .xr{right:6px}.card td.sn{padding-right:52px!important}.card td.vl{position:static}.card tr{position:relative}#wp .card .plus{right:56px}
+  .sheet.live.card tbody tr:last-child td:last-child{border-bottom:1px solid var(--line)}.sheet.live.card tbody:last-of-type tr:last-child td:last-child{border-bottom:0}
+  .sheet.live.card td.head input{text-align:left;padding:0}
+  .bar{flex-wrap:wrap;margin:12px 0 0}
+  #wp .addrow{margin-right:0}
+  .cd.one{padding-left:8px}.tr .wk{display:none}
+}
 </style>
 </head>
 <body>
@@ -276,11 +345,15 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
       <div class="brand"><span class="logo">PRPS</span><svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s-7.6-4.6-10-9.4C.3 8.4 2.3 3.8 6.3 3.8c2.3 0 4 1.3 5.7 3.5 1.7-2.2 3.4-3.5 5.7-3.5 4 0 6 4.6 4.3 8C19.6 16.6 12 21.2 12 21.2z" fill="#ef7f86" stroke="#2a60c6" stroke-width="1.1"/></svg></div>
       <div id="docname"></div>
       <div id="workname" title="연결된 작품 (눌러서 바꾸기)" style="cursor:pointer"></div>
+      <div id="worldname" title="연결된 세계관 (눌러서 바꾸기)" style="cursor:pointer"></div>
       <div id="status"></div>
     </div>
     <div class="menu">
       <button class="sb" id="bWork">작품연결</button>
+      <button class="sb" id="bWorld">세계연결</button>
       <button class="sb" id="bPlot">플롯설계</button>
+      <button class="sb" id="bChar">인물설계</button>
+      <button class="sb" id="bTime">세계연보</button>
       <button class="sb" id="bNew">새로열기</button>
       <button class="sb" id="bOpen">불러오기</button>
       <button class="sb" id="bCopy">복제하기</button>
@@ -298,7 +371,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     </div>
   </aside>
   <div id="scroll"><div class="paper" id="paper"></div></div>
-  <aside id="plot" hidden><div id="pl"></div></aside>
+  <aside id="plot" hidden><div id="pl"></div><div id="wp" hidden></div></aside>
 </div>
 
 <div class="modal" id="listModal" hidden>
@@ -317,6 +390,15 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     <input id="wq" type="search" placeholder="작품 이름 검색 · 없으면 엔터로 새로 만들기" autocomplete="off">
     <ul id="wlist"></ul>
     <button class="mclose" id="wClose">닫기</button>
+  </div>
+</div>
+
+<div class="modal" id="worldModal" hidden>
+  <div class="mbox" role="dialog" aria-label="세계관 연결">
+    <div class="mhead">세계연결 <span id="vCount"></span></div>
+    <input id="vq" type="search" placeholder="세계관 이름 검색 · 없으면 엔터로 새로 만들기" autocomplete="off">
+    <ul id="vlist"></ul>
+    <button class="mclose" id="vClose">닫기</button>
   </div>
 </div>
 
@@ -416,14 +498,56 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   let dir = null;
 
   /* ── 기획서 = 폴더 안의 .json 파일 하나 ── */
-  let docs = [], doc = null, dirty = new Set(), saveTimer = null, saving = false, failed = false;
+  let docs = [], worlds = [], doc = null, dirty = new Set(), saveTimer = null, saving = false, failed = false;
   const uuid = () => crypto.randomUUID ? crypto.randomUUID()
     : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c === 'x' ? r : (r&3|8)).toString(16); });
   const now = () => new Date().toISOString();
   const T = s => Date.parse(s) || 0;
   const iso = v => typeof v === 'number' ? new Date(v).toISOString() : (T(v) ? new Date(T(v)).toISOString() : now());
   const isId = s => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
-  function blank(){ const d = {id: uuid(), created_at: now(), updated_at: now(), work_id: '', work_name: '', syn: [{t:'', v:''}]}; KEYS.forEach(k => d[k] = ''); return d; }
+  /* ── 세계관·인물·사건 모양 맞추기 ── */
+  const STR = v => typeof v === 'string' ? v : '', NUM = v => Number.isFinite(v) ? v : null, ARR = v => Array.isArray(v) ? v : [];
+  /* 인물 설계서 = 큰 단위(secs) > 세부 항목(rows: l 이름, v 내용). k가 있는 칸은 앱이 쓰는 칸: name·birth(연보 나이 계산)·brief(연보용 간략 프로필) */
+  const TPL = [
+    ['인물 설계서', ['*name','*birth','나이','성별','종족','신분','직업','출신','가족']],
+    ['연보용 간략 프로필', '*brief'],
+    ['겉모습', ['외모','체격','옷차림','목소리','말투']],
+    ['속마음', ['성격','강점','약점','가치관','욕망','두려움','비밀']],
+    ['취향과 습관', ['선호','불호','취미','특기','습관','버릇']],
+    ['과거와 관계', ['성장 과정','중요한 사건','상처','가까운 사람','불편한 사람']]];
+  const KL = {name:'이름', birth:'태어난 해'};
+  const tplBase = () => TPL.map(([t, rows]) => rows === '*brief' ? {t, k:'brief', rows: []} : {t, rows: rows.map(l => l[0] === '*' ? {k: l.slice(1)} : {l})});
+  const normSecs = a => {
+    const out = ARR(a).map(x => ({id: x.id || uuid(), t: STR(x.t), k: x.k === 'brief' ? 'brief' : '', rows: ARR(x.rows).map(y => ({id: y.id || uuid(), l: KL[y.k] || STR(y.l), v: KL[y.k] ? '' : STR(y.v), k: KL[y.k] ? y.k : ''}))}));
+    if (!out.some(x => !x.k)) out.unshift({id: uuid(), t: '인물 설계서', k: '', rows: []});
+    ['birth','name'].forEach(k => { if (!out.some(x => x.rows.some(y => y.k === k))) out.find(x => !x.k).rows.unshift({id: uuid(), l: KL[k], v: '', k}); });
+    if (!out.some(x => x.k)) out.push({id: uuid(), t: '연보용 간략 프로필', k: 'brief', rows: []});
+    return out; };
+  const normChar = c => ({id: c.id, u: STR(c.u), name: STR(c.name), birth: NUM(c.birth), brief: STR(c.brief), secs: normSecs(c.secs)});
+  const frame = secs => secs.map(x => ({t: x.t, k: x.k, rows: x.rows.map(y => ({l: y.l, k: y.k}))}));   // 내용 뺀 틀만
+  const normEvent = e => ({id: e.id, year: NUM(e.year), when: STR(e.when), title: STR(e.title), body: STR(e.body), chars: ARR(e.chars).map(String), works: ARR(e.works).map(String), u: STR(e.u)});
+  const snapOf = c => ({name: STR(c && c.name), birth: NUM(c && c.birth)});
+  const normCast = k => ({cid: k.cid, role: k.role === 'lead' ? 'lead' : 'sub', snap: snapOf(k.snap)});
+  const normWorld = x => ({id: x.id, created_at: iso(x.created_at), updated_at: iso(x.updated_at), name: STR(x.name), name_u: STR(x.name_u), chars: ARR(x.chars).filter(c => c && c.id).map(normChar), events: ARR(x.events).filter(e => e && e.id).map(normEvent), gone: Object.assign({}, x.gone), tpl: x.tpl ? frame(ARR(x.tpl).map(y => Object.assign({rows: []}, y))) : null, tpl_u: STR(x.tpl_u)});
+  const seenOf = w => Object.fromEntries(w.chars.map(c => [c.id, c.u]));
+  /* 같은 세계관이 두 곳(PC·휴대폰)에서 바뀌었을 때: 인물·사건마다 더 최근 것을 남기며 합치기. gone = 지운 것 기록 */
+  function mergeW(a, b, seen){
+    const both = [];
+    Object.entries(b.gone).forEach(([id, t]) => { if (T(t) > T(a.gone[id])) a.gone[id] = t; });
+    if (T(b.name_u) > T(a.name_u)) { a.name = b.name; a.name_u = b.name_u; }
+    if (T(b.tpl_u) > T(a.tpl_u)) { a.tpl = b.tpl; a.tpl_u = b.tpl_u; }
+    ['chars','events'].forEach(k => {
+      b[k].forEach(x => { const i = a[k].findIndex(y => y.id === x.id); if (i < 0) return a[k].push(x);
+        const y = a[k][i], s0 = k === 'chars' && seen && T(seen[x.id]);
+        if (s0 && T(x.u) > s0 && T(y.u) > s0 && T(x.u) !== T(y.u)) both.push(T(x.u) > T(y.u) ? y : x);   // 같은 인물을 양쪽에서 고침 → 밀린 쪽은 사본으로
+        if (T(x.u) > T(y.u)) a[k][i] = x; });
+      a[k] = a[k].filter(x => !(x.id in a.gone) || T(x.u) > T(a.gone[x.id]));
+    });
+    both.forEach(c => a.chars.push(Object.assign(normChar(c), {id: uuid(), u: now(), name: (c.name || '이름 없음') + ' (다른 기기 사본)'})));
+    if (T(b.updated_at) > T(a.updated_at)) a.updated_at = b.updated_at;
+    return both.length;
+  }
+  function blank(){ const d = {id: uuid(), created_at: now(), updated_at: now(), work_id: '', work_name: '', world_id: '', world_name: '', year: null, cast: [], syn: [{t:'', v:''}]}; KEYS.forEach(k => d[k] = ''); return d; }
   const OLD = {c1_name:'c1n', c2_name:'c2n', c3_name:'c3n'};   // 처음 판(c1n …) 파일도 읽기
   function norm(x){
     const d = blank();
@@ -431,42 +555,69 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     d.id = isId(String(x.id || '')) ? String(x.id) : uuid();
     d.created_at = iso(x.created_at ?? x.created); d.updated_at = iso(x.updated_at ?? x.updated);
     d.work_id = isId(String(x.work_id || '')) ? String(x.work_id) : ''; d.work_name = typeof x.work_name === 'string' ? x.work_name : '';
+    d.world_id = isId(String(x.world_id || '')) ? String(x.world_id) : ''; d.world_name = STR(x.world_name); d.year = NUM(x.year);
+    d.cast = ARR(x.cast).filter(k => k && k.cid).map(normCast);
     d.plot = x.plot && typeof x.plot === 'object' && !Array.isArray(x.plot) ? JSON.parse(JSON.stringify(x.plot)) : {syn:{}, lines:[], eps:[]};
     // 시놉시스 칸들(개수 자유) — {t:제목, v:내용}. 잠깐 쓰인 글자만 있던 판도 읽기
     d.syn = Array.isArray(x.syn) && x.syn.length ? x.syn.map(v => typeof v === 'string' ? {t:'', v} : {t: typeof v?.t === 'string' ? v.t : '', v: typeof v?.v === 'string' ? v.v : ''}) : [{t:'', v:''}];
     return d;
   }
-  const isEmpty = d => KEYS.every(k => !(d[k] || '').trim()) && (d.syn || []).every(x => !(x.t || '').trim() && !(x.v || '').trim()) && !((d.plot && d.plot.eps || []).length || (d.plot && d.plot.lines || []).length);
+  const isEmpty = d => KEYS.every(k => !(d[k] || '').trim()) && (d.syn || []).every(x => !(x.t || '').trim() && !(x.v || '').trim()) && !((d.plot && d.plot.eps || []).length || (d.plot && d.plot.lines || []).length) && !(d.cast || []).length;
   const recent = () => docs.slice().sort((a, b) => T(b.updated_at) - T(a.updated_at));
-  const row = d => { const o = {id: d.id, created_at: d.created_at, updated_at: d.updated_at, work_id: d.work_id || '', work_name: d.work_name || '', plot: JSON.parse(JSON.stringify(d.plot || {syn:{}, lines:[], eps:[]}))}; KEYS.forEach(k => o[k] = d[k] || ''); o.syn = (d.syn && d.syn.length ? d.syn : [{t:'', v:''}]).map(x => ({t: x.t || '', v: x.v || ''})); return o; };
+  const row = d => { const o = {id: d.id, created_at: d.created_at, updated_at: d.updated_at, work_id: d.work_id || '', work_name: d.work_name || '', world_id: d.world_id || '', world_name: (worldOf(d) || {}).name || d.world_name || '', year: d.year ?? null, cast: d.cast.map(k => Object.assign(normCast(k), {snap: snapOf(charOf(k.cid, d) || k.snap)})), plot: JSON.parse(JSON.stringify(d.plot || {syn:{}, lines:[], eps:[]}))}; KEYS.forEach(k => o[k] = d[k] || ''); o.syn = (d.syn && d.syn.length ? d.syn : [{t:'', v:''}]).map(x => ({t: x.t || '', v: x.v || ''})); return o; };
 
   /* 폴더(특히 구글 드라이브)가 응답하지 않을 때 끝없이 기다리지 않게: 정해진 시간이 지나면 포기 */
   const limit = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('timeout'), {name:'TimeoutError'})), ms))]);
   async function readAll(){
-    const byId = new Map();
+    const byId = new Map(), wById = new Map();
     const names = [];
     await limit((async () => { for await (const [name, fh] of dir.entries()) { if (fh.kind === 'file' && /\.json$/i.test(name)) names.push([name, fh]); } })(), 15000);
     for (const [name, fh] of names) {
       try {
         const j = JSON.parse(await limit(fh.getFile().then(f => f.text()), 6000));   // 한 파일이 6초 넘게 안 열리면 그 파일만 건너뜀
+        if (j && j.app === 'prps-world' && j.id) {   // 세계관 파일. 같은 세계관이 두 파일이면(동기화 충돌 사본) 합치기
+          const w = normWorld(j), o = wById.get(w.id); w._file = name; w._base = w.updated_at;
+          if (o) { mergeW(o, w); (o._dups = o._dups || []).push(name); } else wById.set(w.id, w);
+          continue;
+        }
         if (!j || j.app !== 'prps' || !j.id) continue;      // 내보내기 묶음 파일 등은 건너뜀
-        const d = norm(j); d._file = name;
+        const d = norm(j); d._file = name; d._base = d.updated_at;
         const o = byId.get(d.id);
         if (!o || T(d.updated_at) > T(o.updated_at)) byId.set(d.id, d);   // 같은 기획서가 두 파일이면(동기화 충돌 사본) 최신 것
       } catch {}
     }
-    return [...byId.values()];
+    wById.forEach(w => w._seen = seenOf(w));
+    return {docs: [...byId.values()], worlds: [...wById.values()]};
   }
   async function exists(name){ try { await dir.getFileHandle(name); return true; } catch { return false; } }
   async function freeName(base){
-    const used = new Set(docs.map(d => d._file).filter(Boolean));
+    const used = new Set(docs.concat(worlds).map(d => d._file).filter(Boolean));
     for (let i = 1; ; i++) { const n = base + (i > 1 ? '_' + i : '') + '.json'; if (!used.has(n) && !(await exists(n))) return n; }
+  }
+  async function onDisk(name){ try { const f = await limit((await dir.getFileHandle(name)).getFile(), 6000); return JSON.parse(await limit(f.text(), 6000)); } catch { return null; } }
+  async function writeFile(name, body){
+    const w = await (await dir.getFileHandle(name, {create:true})).createWritable();
+    await w.write(JSON.stringify(body, null, 2)); await w.close();
   }
   async function writeDoc(d){
     if (!d._file) d._file = await freeName(fname(d.created_at));
-    const w = await (await dir.getFileHandle(d._file, {create:true})).createWritable();
-    await w.write(JSON.stringify(Object.assign({app:'prps', version:3}, row(d)), null, 2));
-    await w.close();
+    else {   // 우리가 읽은 뒤 다른 기기에서 바뀌었으면, 그 판을 따로 남기고 저장(덮어써서 잃지 않게)
+      const x = await onDisk(d._file);
+      if (x && x.app === 'prps' && x.id === d.id && d._base && T(x.updated_at) > T(d._base)) {
+        const c = norm(x); c.id = uuid(); c.title = ((c.title || '').trim() || '제목 없음') + ' (다른 기기 사본)'; c._file = await freeName(fname(c.created_at) + '_사본');
+        await writeFile(c._file, Object.assign({app:'prps', version:4}, row(c))); c._base = c.updated_at; docs.push(c);
+        alert('다른 기기에서 고친 내용이 있어서, 그 기획서를 사본으로 따로 남겼어요.\n불러오기 목록의 "' + c.title + '"에서 볼 수 있어요.');
+      }
+    }
+    const o = row(d); await writeFile(d._file, Object.assign({app:'prps', version:4}, o)); d._base = o.updated_at;
+  }
+  async function writeWorld(w){   // 파일명 = 세계관_날짜_시각. 다른 기기에서 바뀐 게 있으면 인물·사건마다 합쳐서 저장
+    let mixed = false, copied = 0;
+    if (!w._file) w._file = await freeName('세계관_' + fname(w.created_at));
+    else { const x = await onDisk(w._file); if (x && x.app === 'prps-world' && x.id === w.id && x.updated_at !== w._base) { copied = mergeW(w, normWorld(x), w._seen); mixed = true; } }
+    const o = normWorld(w); await writeFile(w._file, Object.assign({app:'prps-world', version:1}, o)); w._base = o.updated_at; w._seen = seenOf(o);
+    if (copied) alert('같은 인물을 다른 기기에서도 고쳤어요. 최근 것을 남기고, 다른 쪽은 "(다른 기기 사본)" 인물로 따로 남겼어요.');
+    if (mixed && !$('#wp').contains(document.activeElement)) renderPanel();
   }
 
   function setStatus(msg, warn){ const s = $('#status'); s.textContent = msg; s.classList.toggle('warn', !!warn); }
@@ -486,10 +637,10 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     if (saving || !dirty.size || !dir) return;
     saving = true;
     for (const id of [...dirty]) {
-      const d = docs.find(x => x.id === id);
+      const d = docs.find(x => x.id === id) || worlds.find(x => x.id === id);
       if (!d) { dirty.delete(id); continue; }
       const stamp = d.updated_at;
-      try { await writeDoc(d); failed = false; if (d.updated_at === stamp) dirty.delete(id); }
+      try { await (d.chars ? writeWorld(d) : writeDoc(d)); failed = false; if (d.updated_at === stamp) dirty.delete(id); }
       catch (e) { failed = true; console.warn(e); if (e.name === 'NotAllowedError' || e.name === 'SecurityError') { saving = false; return lost(); } }
     }
     saving = false; refreshStatus();
@@ -499,24 +650,28 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   async function reread(){
     if (!dir || dirty.size || saving) return;
     try {
-      const got = await readAll();
+      const all = await readAll(), got = all.docs, w0 = worldOf(doc);
+      if (dirty.size || saving) return;                        // 읽는 사이에 글을 썼으면 그대로 두기
+      worlds = all.worlds;
       const unsaved = docs.filter(d => !d._file);              // 아직 한 글자도 안 쓴 새 기획서
       docs = got.concat(unsaved.filter(u => !got.some(g => g.id === u.id)));
       const cur = doc && docs.find(d => d.id === doc.id);
       if (!cur) openStart();
       else if (cur !== doc) { if (T(cur.updated_at) > T(doc.updated_at)) loadDoc(cur, true); else { cur._file = cur._file || doc._file; doc = cur; } }
+      const w1 = worldOf(doc); if ((w0 && JSON.stringify(normWorld(w0))) !== (w1 && JSON.stringify(normWorld(w1)))) { showName(); renderPanel(); }
       refreshStatus();
     } catch (e) { if (e.name === 'NotAllowedError') lost(); else console.warn(e); }
   }
 
   /* ── 문서 열기 ── */
-  function showName(){ const n = $('#docname'), t = (doc.title || '').trim(); n.textContent = t || '(제목 없음)'; n.classList.toggle('none', !t); $('#workname').textContent = doc.work_name ? '작품 · ' + doc.work_name : ''; }
+  function showName(){ const n = $('#docname'), t = (doc.title || '').trim(); n.textContent = t || '(제목 없음)'; n.classList.toggle('none', !t); $('#workname').textContent = doc.work_name ? '작품 · ' + doc.work_name : ''; const w = worldOf(doc); $('#worldname').textContent = doc.world_id ? '세계관 · ' + (w ? w.name || '(이름 없음)' : doc.world_name) : ''; }
 
   /* ── 플롯설계: 기획서 파일 안(doc.plot)에 저장. 오른쪽 패널, 버튼으로 열고 닫기 ──
      구조: 기·승·전·결(한줄 시놉시스) → 에피소드(번호 자동). 에피소드는 한 줄로 접혀 있다가 누르면 펼쳐짐 */
   const PARTS = ['기','승','전','결'], PN = {기:'시작', 승:'전개', 전:'위기·전환', 결:'결말'}, ROLE = ['설정','발견','심화','반전'];
   const LV = ['', '매우적음', '적음', '보통', '많음', '매우많음'];   // 사건 진척·체험 밀도: 고르기는 숫자, 표시는 글자
-  const plotOn = () => !$('#plot').hidden;
+  let panel = lsG('panel') ?? (lsG('plot') ? 'plot' : '');   // 오른쪽에 열린 것: plot·char·time·''(없음)
+  const plotOn = () => panel === 'plot';
   const openEps = new Set();   // 펼친 에피소드(여러 개 가능, 그 줄을 다시 눌러야 접힘)
   function P(){ const p = doc.plot || (doc.plot = {}); p.syn = p.syn || {}; p.lines = p.lines || []; p.eps = p.eps || [];
     p.eps.forEach(e => {
@@ -553,7 +708,6 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     </div>`;
   }
   function renderPlot(){
-    $('#bPlot').classList.toggle('on', plotOn()); $('#app').classList.toggle('pl-on', plotOn());
     if (!plotOn() || !doc) return;
     const box = $('#plot'), y = box.scrollTop, p = P(), E = ordered();
     const at = {}; E.forEach((e, i) => brokeOf(e).forEach(id => { if (!(id in at)) at[id] = i; }));   // 방어선이 무너진 에피소드 순번
@@ -583,8 +737,6 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     $('#pl').querySelectorAll('textarea').forEach(grow);
     box.scrollTop = y;
   }
-  $('#bPlot').onclick = () => { $('#plot').hidden = plotOn(); lsS('plot', plotOn()); renderPlot(); };
-  $('#plot').hidden = !lsG('plot');
   const epOf = el => { const w = el.closest('.ep'); return w && P().eps.find(e => e.id === w.dataset.e); };
   $('#pl').addEventListener('input', ev => {
     const t = ev.target, p = P();
@@ -647,6 +799,309 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     else return;
     touch(doc); renderPlot();
   });
+  /* ── 세계관: 폴더 안의 별도 파일(app:'prps-world'). 인물의 공통 프로필 + 연보. 여러 기획서가 함께 씀
+     인물은 한 명에 설계서 한 장(world.chars). 기획서에는 world_id 와 cast(누가 주연·조연으로 나오는지)만 저장 ── */
+  const wp = $('#wp'), vm = $('#worldModal'), vl = $('#vlist');
+  const openE = new Set();   // 펼친 사건
+  let selC = '', evFilter = '', evYear = '';
+  const worldOf = d => d && d.world_id ? worlds.find(w => w.id === d.world_id) : null;
+  const W = () => worldOf(doc);
+  const charOf = (cid, d = doc) => { const w = worldOf(d); return w && w.chars.find(x => x.id === cid) || null; };
+  const docsIn = w => docs.filter(d => d.world_id === w.id);
+  const docName = d => (d.title || '').trim() || d.work_name || '(제목 없음)';
+  const nm = c => (c && (c.name || '').trim()) || '(이름 없음)';
+  const same = (a, b) => (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
+  function touchW(w, item){ const t = now(); if (item) item.u = t; w.updated_at = t; dirty.add(w.id); schedule(); }
+  function addChar(w, name){ const c = normChar({id: uuid(), name: name.trim(), secs: w.tpl || tplBase()}); w.chars.push(c); touchW(w, c); return c; }
+  const ageOf = (c, y) => c && c.birth != null && y != null ? y - c.birth : null;
+  const ageTxt = n => n == null ? '' : n < 0 ? '태어나기 전' : n + '세';
+  /* 오른쪽 패널: 플롯설계 / 인물설계 / 세계연보 중 하나 */
+  const PBTN = {plot:'#bPlot', char:'#bChar', time:'#bTime'}, pScroll = {};
+  function renderPanel(){
+    const box = $('#plot');
+    box.hidden = !panel; $('#app').classList.toggle('pl-on', !!panel);
+    Object.entries(PBTN).forEach(([k, s]) => $(s).classList.toggle('on', panel === k));
+    $('#pl').hidden = panel !== 'plot'; wp.hidden = panel !== 'char' && panel !== 'time';
+    if (!doc || !panel) return;
+    if (panel === 'plot') return renderPlot();
+    const a = document.activeElement, key = wp.contains(a) && a.dataset.key, sel = key && a.selectionStart, y = box.scrollTop;
+    const keep = [...wp.querySelectorAll('[data-cb],[data-q=title]')].filter(x => x.value).map(x => [x.dataset.key, x.value]);
+    wp.innerHTML = W() ? worldHead() + (panel === 'char' ? charHTML() : timeHTML()) : noWorld();
+    wp.querySelectorAll('textarea').forEach(grow);
+    keep.forEach(([k, v]) => { const el = wp.querySelector(`[data-key="${k}"]`); if (el) el.value = v; });
+    box.scrollTop = y;
+    if (key) { const el = wp.querySelector(`[data-key="${key}"]`); if (el) { el.focus({preventScroll:true}); try { el.selectionStart = el.selectionEnd = sel; } catch {} } }
+  }
+  Object.entries(PBTN).forEach(([k, s]) => $(s).onclick = () => {
+    const box = $('#plot'); closeCb();
+    if (panel) pScroll[panel] = box.scrollTop;
+    panel = panel === k ? '' : k; lsS('panel', panel); renderPanel(); box.scrollTop = pScroll[panel] || 0;
+  });
+  /* 칸을 벗어날 때 다시 그리기: 누르던 버튼이 사라지지 않게, 마우스를 뗀 다음에 */
+  let pd = false, lazy = false;
+  const runLazy = () => { if (lazy) { lazy = false; renderPanel(); } };
+  addEventListener('pointerdown', () => { pd = true; }, true);
+  ['pointerup','pointercancel'].forEach(t => addEventListener(t, () => setTimeout(() => { pd = false; runLazy(); }, 0), true));
+  function lazyRender(){ lazy = true; if (!pd) setTimeout(() => { if (!pd) runLazy(); }, 0); }
+
+  function noWorld(){
+    const n = doc.cast.length;
+    return `<div class="nw"><p>${doc.world_id ? `연결된 세계관 '${esc(doc.world_name)}' 파일이 폴더에 없어요. 동기화가 끝났는지 확인해 주세요.` : '이 기획서에 연결된 세계관이 없어요.'}</p>${n ? `<p>이 작품에 넣어 둔 인물 ${n}명은 원래 세계관을 다시 연결하면 보여요.</p>` : ''}<button type="button" class="padd" data-act="world">세계관 고르기 · 새로 만들기</button></div>`;
+  }
+  const yv = y => y == null ? '' : y;
+  function worldHead(){
+    const w = W();
+    return `<div class="wh2"><label>세계관</label><input class="pin wn" data-wf="name" data-key="wname" value="${esc(w.name)}" placeholder="(세계관 이름)" spellcheck="false">
+      <button type="button" class="tb" data-act="world">바꾸기</button><button type="button" class="ic del" data-act="wdel" title="세계관 삭제">${ICON_DEL}</button></div>
+      <div class="wh2 sub"><label>이 작품의 시작</label><input class="pin yr" data-df="year" data-key="dyear" value="${yv(doc.year)}" placeholder="연도" inputmode="numeric" autocomplete="off"><span>년${doc.year == null ? ' · 적으면 인물 나이가 계산돼요' : ''}</span></div>`;
+  }
+  const fl = (label, inner) => `<div class="fl"><span>${label}</span>${inner}</div>`;
+  const ta = (attr, key, v, ph = '') => `<textarea ${attr} data-key="${key}" rows="1" placeholder="${ph ? `(${ph})` : ''}" spellcheck="false">${esc(v || '')}</textarea>`;
+
+  /* 인물설계: 위에 인물 고르기(주연·조연·그 밖), 아래에 고른 인물의 설계서(기획서와 같은 표, 큰 단위·항목을 자유롭게) */
+  const roleOf = cid => (doc.cast.find(k => k.cid === cid) || {}).role || '';
+  const adder = (t, ph) => `<input class="cbi" data-cb="${t}" data-key="cb${t}" placeholder="${ph}" autocomplete="off" spellcheck="false">`;
+  function charHTML(){
+    const w = W(), by = ro => doc.cast.filter(k => k.role === ro).map(k => charOf(k.cid) || Object.assign({id: k.cid, lost: 1}, k.snap)), L = by('lead'), S = by('sub'), R = w.chars.filter(c => !roleOf(c.id));
+    if (![...L, ...S, ...R].some(c => c.id === selC)) selC = ([...L, ...S, ...R][0] || {}).id || '';
+    const line = (t, l, a) => `<div class="pk"><span>${l}</span><div class="chips">${a.map(c => { const n = ageTxt(ageOf(c, doc.year)); return `<button type="button" class="tb${c.id === selC ? ' on' : ''}" data-act="sel" data-id="${c.id}">${esc(nm(c))}${n ? `<small>${n}</small>` : ''}</button>`; }).join('')}${adder(t, '+ 이름')}</div></div>`;
+    const all = [...L, ...S, ...R], c = all.find(x => x.id === selC);
+    return `<section class="pks">${line('lead', '주연', L)}${line('sub', '조연', S)}${line('all', '그 밖', R)}</section>` + (!c ? '<p class="use">이름을 쓰고 엔터를 누르면 인물 설계서가 만들어져요.</p>' : c.lost ? `<p class="use">이 인물이 세계관 파일에 아직 없어요. 동기화가 끝났는지 확인해 주세요.</p>` : cardHTML(c));
+  }
+  const XI = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function cardHTML(c){
+    const ro = roleOf(c.id), age = ageTxt(ageOf(c, doc.year));
+    const grip = t => `<span class="grip" title="끌어서 옮기기" aria-hidden="true">⠿</span>`, x = t => `<button class="xr" type="button" data-act="${t}" title="지우기" aria-label="지우기">${XI}</button>`;
+    const val = (y, fk) => y.k ? `<textarea class="fld" data-k="${y.k}" data-key="k${y.k}" rows="1" spellcheck="false"${y.k === 'birth' ? ' inputmode="numeric" placeholder="연도 (적으면 연보에 들어가요)"' : ''}>${esc(y.k === 'birth' ? yv(c.birth) : c[y.k])}</textarea>`
+      : `<textarea class="fld" data-rv data-key="v${y.id}" rows="1" placeholder="${y.l.trim() === '나이' && age ? `이 작품 시작 때 ${age}` : ''}" spellcheck="false">${esc(y.v)}</textarea>`;
+    return `<div class="bar"><span>이 작품에서</span>${[['lead','주연'],['sub','조연'],['','안 나옴']].map(([k, l]) => `<button type="button" class="tb${ro === k ? ' on' : ''}" data-act="role" data-id="${k}">${l}</button>`).join('')}<i></i><button type="button" class="tb" data-act="tpl" title="큰 단위와 항목 이름만 기억해요. 이미 만든 인물은 바뀌지 않아요">이 구성을 기본 틀로</button><button type="button" class="ic del" data-act="cdel" title="인물 삭제">${ICON_DEL}</button></div>
+      <table class="sheet live card"><colgroup><col class="c-lab"><col></colgroup>${c.secs.map(z => { const fix = z.k || z.rows.some(y => y.k); return `<tbody data-sec="${z.id}">
+        <tr class="hr"><td colspan="2" class="head">${grip()}<input data-st data-key="s${z.id}" value="${esc(z.t)}" placeholder="큰 단위 이름" spellcheck="false">${z.k ? '' : '<button type="button" class="plus" data-act="radd" title="이 단위에 항목 추가">+ 항목</button>'}${fix ? '' : x('sdel')}</td></tr>
+        ${z.k ? `<tr><td colspan="2"><textarea class="fld" data-k="brief" data-key="kbrief" rows="1" placeholder="세계연보에 그대로 보여요" spellcheck="false">${esc(c.brief)}</textarea></td></tr>`
+          : z.rows.map(y => `<tr data-row="${y.id}"><td class="name sn">${grip()}${y.k ? `<div class="fld center">${KL[y.k]}</div>` : `<textarea class="fld center" data-rl data-key="l${y.id}" rows="1" placeholder="항목" spellcheck="false">${esc(y.l)}</textarea>`}</td><td class="vl">${val(y)}${y.k ? '' : x('rdel')}</td></tr>`).join('')}</tbody>`; }).join('')}</table>
+      <button class="addrow" type="button" data-act="sadd">+ 큰 단위 추가</button>`;
+  }
+  const curC = () => W() && W().chars.find(c => c.id === selC);
+  const secEl = (t, c) => { const b = t.closest('[data-sec]'); return b && c.secs.find(z => z.id === b.dataset.sec); };
+  const rowEl = (t, z) => { const b = t.closest('[data-row]'); return b && z.rows.find(y => y.id === b.dataset.row); };
+  const focusKey = k => { const el = wp.querySelector(`[data-key="${k}"]`); if (el) { el.focus({preventScroll:true}); el.scrollIntoView({block:'nearest'}); } };
+  /* 끌어서 순서 바꾸기: 마우스·손가락 모두. 항목은 다른 큰 단위로도, 큰 단위는 통째로 */
+  let dg = null;
+  const dgClear = () => wp.querySelectorAll('.dt-a,.dt-b,.drag').forEach(x => x.classList.remove('dt-a','dt-b','drag'));
+  wp.addEventListener('pointerdown', ev => {
+    const g = ev.target.closest('.grip'); if (!g || ev.button) return; ev.preventDefault();
+    const row = g.closest('[data-row]'), el = row || g.closest('[data-sec]'); dg = {el, row: !!row, to: null}; el.classList.add('drag'); wp.setPointerCapture(ev.pointerId);
+  });
+  wp.addEventListener('pointermove', ev => {
+    if (!dg) return; const box = $('#plot'), b = box.getBoundingClientRect();
+    if (ev.clientY < b.top + 40) box.scrollTop -= 12; else if (ev.clientY > b.bottom - 40) box.scrollTop += 12;
+    dgClear(); dg.el.classList.add('drag'); dg.to = null;
+    const hit = document.elementFromPoint(ev.clientX, ev.clientY), sec = hit && hit.closest('#wp [data-sec]'); if (!sec) return;
+    if (dg.row) {
+      const tr = hit.closest('[data-row]'), head = hit.closest('.hr');
+      if (tr && tr !== dg.el) { const q = tr.getBoundingClientRect(), low = ev.clientY > q.top + q.height / 2; tr.classList.add(low ? 'dt-b' : 'dt-a'); dg.to = {sec: sec.dataset.sec, row: tr.dataset.row, low}; }
+      else if (head && head.querySelector('.plus')) { head.classList.add('dt-b'); dg.to = {sec: sec.dataset.sec, row: null}; }
+    } else if (sec !== dg.el) { const q = sec.getBoundingClientRect(), low = ev.clientY > q.top + q.height / 2; sec.classList.add(low ? 'dt-b' : 'dt-a'); dg.to = {sec: sec.dataset.sec, low}; }
+  });
+  const dgEnd = ok => { if (!dg) return; const {el, row, to} = dg, c = curC(); dgClear(); dg = null; if (!ok || !to || !c) return;
+    if (row) { const from = secEl(el, c), y = rowEl(el, from), z = c.secs.find(q => q.id === to.sec); from.rows.splice(from.rows.indexOf(y), 1); z.rows.splice(to.row ? z.rows.findIndex(q => q.id === to.row) + (to.low ? 1 : 0) : 0, 0, y); }
+    else { const z = c.secs.find(q => q.id === el.dataset.sec); c.secs.splice(c.secs.indexOf(z), 1); c.secs.splice(c.secs.findIndex(q => q.id === to.sec) + (to.low ? 1 : 0), 0, z); }
+    touchW(W(), c); renderPanel(); };
+  wp.addEventListener('pointerup', () => dgEnd(true)); wp.addEventListener('pointercancel', () => dgEnd(false));
+
+  /* 세계연보: 연도순. 인물의 태어난 해와 각 작품의 시작 연도는 자동으로 끼워 보여줌 */
+  function timeRows(){
+    const w = W(), ds = docsIn(w), fd = ds.find(d => d.id === evFilter), rows = [];
+    w.chars.forEach(c => { if (c.birth != null && (!fd || fd.cast.some(k => k.cid === c.id))) rows.push({y: c.birth, o: 0, t: `${nm(c)} 태어남`}); });
+    ds.forEach(d => { if (d.year != null && (!fd || fd === d)) rows.push({y: d.year, o: 1, t: `「${docName(d)}」 시작`, st: 1}); });
+    w.events.forEach(e => { if (!fd || e.works.includes(fd.id)) rows.push({y: e.year, o: 2, e}); });
+    return rows.map((r, i) => [r, i]).sort(([a, i], [b, j]) => (a.y == null) - (b.y == null) || (a.y ?? 0) - (b.y ?? 0) || a.o - b.o || i - j).map(x => x[0]);
+  }
+  function timeHTML(){
+    const w = W(), ds = docsIn(w); if (evFilter && !ds.some(d => d.id === evFilter)) evFilter = '';
+    let prev;
+    const rows = timeRows().map(r => {
+      const first = r.y !== prev; prev = r.y; const ys = `<span class="y">${first ? (r.y == null ? '미정' : r.y) : ''}</span>`, cls = first ? ' first' : '';
+      if (!r.e) return `<div class="tr auto${cls}">${ys}<span class="tx${r.st ? ' st' : ''}">${esc(r.t)}</span></div>`;
+      const e = r.e, open = openE.has(e.id), cs = e.chars.map(id => w.chars.find(c => c.id === id)).filter(Boolean);
+      const who = cs.map(c => { const a = ageTxt(ageOf(c, e.year)); return esc(nm(c)) + (a ? ' ' + a : ''); }).join(' · '), wk = ds.filter(d => e.works.includes(d.id)).map(d => esc(docName(d))).join(', ');
+      return `<div class="ev${open ? ' open' : ''}" data-ev="${e.id}"><div class="tr${cls}" data-etog>${ys}<span class="tx">${e.when ? `<small>${esc(e.when)}</small>` : ''}<b>${esc(e.title || '(사건 이름 없음)')}</b>${who ? `<i>${who}</i>` : ''}</span><span class="wk">${wk}</span></div>
+        ${open ? `<div class="cd one"><div class="fs">
+          ${fl('사건', `<input data-e="title" data-key="e${e.id}title" value="${esc(e.title)}" spellcheck="false">`)}
+          ${fl('연도', `<input data-e="year" data-key="e${e.id}year" value="${yv(e.year)}" inputmode="numeric" autocomplete="off">`)}
+          ${fl('때', `<input data-e="when" data-key="e${e.id}when" value="${esc(e.when)}" placeholder="(봄, 3월, 축제 밤)" spellcheck="false">`)}
+          ${fl('내용', ta('data-e="body"', 'e' + e.id + 'body', e.body))}
+          ${fl('인물', `<div class="chips">${cs.map(c => `<button type="button" class="tb on" data-act="evc" data-id="${c.id}" title="빼기">${esc(nm(c))} ✕</button>`).join('')}<input class="cbi" data-cb="ev" data-key="e${e.id}cb" placeholder="(이름을 쓰거나 고르기)" autocomplete="off" spellcheck="false"></div>`)}
+          ${fl('작품', `<div class="chips">${ds.map(d => `<button type="button" class="tb${e.works.includes(d.id) ? ' on' : ''}" data-act="evw" data-id="${d.id}">${esc(docName(d))}</button>`).join('')}</div>`)}
+          <div class="ops2"><button type="button" class="ic" data-act="evmv" data-v="-1" title="같은 해 안에서 위로">↑</button><button type="button" class="ic" data-act="evmv" data-v="1" title="같은 해 안에서 아래로">↓</button><button type="button" class="ic del" data-act="evdel" title="사건 삭제">${ICON_DEL}</button></div>
+        </div></div>` : ''}</div>`; }).join('');
+    const fd = ds.find(d => d.id === evFilter), ppl = w.chars.filter(c => !fd || fd.cast.some(k => k.cid === c.id));
+    const people = `<section><div class="sh2">인물<span>인물설계의 '연보용 간략 프로필'</span></div>${ppl.map(c => `<div class="pp"><button type="button" data-act="go" data-id="${c.id}" title="인물 설계서 열기">${esc(nm(c))}</button><div class="${c.brief.trim() ? '' : 'na'}">${esc(c.brief.trim() ? c.brief : '(간략 프로필이 비어 있어요)')}</div></div>`).join('') || '<p class="use">아직 인물이 없어요.</p>'}</section>`;
+    return `<section><div class="sh2">세계연보<span>태어난 해와 작품 시작은 자동으로 들어가요</span></div>
+      <div class="chips fil"><button type="button" class="tb${evFilter ? '' : ' on'}" data-act="fil" data-id="">전체</button>${ds.map(d => `<button type="button" class="tb${evFilter === d.id ? ' on' : ''}" data-act="fil" data-id="${d.id}">${esc(docName(d))}</button>`).join('')}</div>
+      <div class="qa"><input data-q="year" data-key="qy" value="${esc(evYear)}" placeholder="연도" inputmode="numeric" autocomplete="off"><input data-q="title" data-key="qt" placeholder="사건을 쓰고 엔터" autocomplete="off" spellcheck="false"><button type="button" class="tb" data-act="evadd">추가</button></div>
+      ${rows}</section>${people}`;
+  }
+  const yearIn = t => { const v = t.value.replace(/[^\d-]/g, '').replace(/(?!^)-/g, '').replace(/^(-?\d{4}).*$/, '$1'); if (v !== t.value) t.value = v; return /\d/.test(v) ? +v : null; };   // 연도는 4자리까지
+  const evEl = t => { const b = t.closest('.ev'); return b && W().events.find(e => e.id === b.dataset.ev); };
+  wp.addEventListener('input', ev => {
+    const t = ev.target, D = t.dataset, w = W();
+    if (D.cb) return showCb(t);
+    if (D.q) { if (D.q === 'year') { yearIn(t); evYear = t.value; } return; }
+    if (t.tagName === 'TEXTAREA') grow(t);
+    if (D.wf) { w.name = t.value; w.name_u = now(); return touchW(w); }
+    if (D.df) { doc.year = yearIn(t); return touch(doc); }
+    const c = curC(), z = c && secEl(t, c);
+    if (z) {
+      if (D.k === 'birth') c.birth = yearIn(t); else if (D.k) { if (D.k === 'name' && /\n/.test(t.value)) t.value = t.value.replace(/\r?\n/g, ' '); c[D.k] = t.value; }
+      else if (D.st !== undefined) z.t = t.value;
+      else { const y = rowEl(t, z); if (D.rl !== undefined) { if (/\n/.test(t.value)) t.value = t.value.replace(/\r?\n/g, ' '); y.l = t.value; } else y.v = t.value; }
+      return touchW(w, c);
+    }
+    if (D.e) { const e = evEl(t); e[D.e] = D.e === 'year' ? yearIn(t) : t.value; return touchW(w, e); }
+  });
+  wp.addEventListener('change', ev => {
+    const t = ev.target, D = t.dataset, w = W(); if (!w || D.cb || D.q) return;
+    if (D.st !== undefined || D.rv !== undefined || D.k === 'brief') return;
+    if (D.wf) showName();
+    lazyRender();
+  });
+  wp.addEventListener('keydown', ev => {
+    const t = ev.target; if (t.dataset.cb) return cbKey(ev);
+    if (ev.key === 'Enter' && !ev.isComposing && (t.dataset.rl !== undefined || t.dataset.k === 'name' || t.dataset.k === 'birth')) {   // 항목 이름에서 엔터 = 내용 칸, 이름·태어난 해에서 엔터 = 다음 항목
+      ev.preventDefault(); const tr = t.closest('tr'), nx = t.dataset.rl !== undefined ? tr.querySelector('.vl .fld') : tr.nextElementSibling && tr.nextElementSibling.querySelector('.vl .fld'); nx ? nx.focus() : t.blur(); return;
+    }
+    if (ev.key !== 'Enter' || ev.isComposing || t.tagName !== 'INPUT') return;
+    ev.preventDefault();
+    if (t.dataset.q === 'year') wp.querySelector('[data-q=title]').focus(); else if (t.dataset.q === 'title') addEvent(); else t.blur();
+  });
+  function addEvent(){
+    const t = wp.querySelector('[data-q=title]'), v = t.value.trim(), w = W(); if (!v) { t.focus(); return; }
+    const e = normEvent({id: uuid(), title: v, year: /\d/.test(evYear) ? +evYear : null, works: evFilter ? [evFilter] : []});
+    w.events.push(e); touchW(w, e); t.value = ''; t.focus(); renderPanel();
+  }
+  wp.addEventListener('click', ev => {
+    const t = ev.target, b = t.closest('button'), w = W(), act = b && b.dataset.act;
+    if (act === 'world') return openWorlds();
+    if (!w) return;
+    const tog = (set, key) => { set.has(key) ? set.delete(key) : set.add(key); renderPanel(); };
+    if (t.closest('[data-etog]')) return tog(openE, t.closest('.ev').dataset.ev);
+    if (!act) return;
+    if (act === 'fil') { evFilter = b.dataset.id; return renderPanel(); }
+    if (act === 'evadd') return addEvent();
+    if (act === 'wdel') return delWorld(w);
+    if (act === 'sel') { selC = b.dataset.id; return renderPanel(); }
+    if (act === 'go') { selC = b.dataset.id; pScroll.time = $('#plot').scrollTop; panel = 'char'; lsS('panel', panel); renderPanel(); $('#plot').scrollTop = 0; return; }
+    const c = curC(), z = c && secEl(b, c);
+    if (act === 'role') { const k = doc.cast.find(x => x.cid === selC), ro = b.dataset.id; if ((k ? k.role : '') === ro) return;
+      if (!ro) doc.cast = doc.cast.filter(x => x !== k); else if (k) k.role = ro; else doc.cast.push(normCast({cid: selC, role: ro}));
+      touch(doc); return renderPanel(); }
+    if (act === 'tpl') { w.tpl = frame(c.secs); w.tpl_u = now(); touchW(w); return note('새 인물은 이 구성으로 시작해요'); }
+    if (act === 'cdel') {
+      const use = docsIn(w).filter(d => d !== doc && d.cast.some(k => k.cid === c.id));
+      if (use.length) return alert(`'${nm(c)}'은(는) ${use.map(d => `「${docName(d)}」`).join(', ')}에도 나와요.\n먼저 그 기획서에서 '안 나옴'으로 바꿔 주세요.`);
+      if (!confirm(`'${nm(c)}'의 설계서를 지울까요? 되돌릴 수 없어요.`)) return;
+      if (roleOf(c.id)) { doc.cast = doc.cast.filter(k => k.cid !== c.id); touch(doc); }
+      w.gone[c.id] = now(); w.chars = w.chars.filter(x => x !== c); w.events.forEach(e => { if (e.chars.includes(c.id)) { e.chars = e.chars.filter(x => x !== c.id); e.u = now(); } });
+      selC = ''; touchW(w); return renderPanel();
+    }
+    if (act === 'radd') { const y = {id: uuid(), l: '', v: '', k: ''}; z.rows.push(y); touchW(w, c); renderPanel(); return focusKey('l' + y.id); }
+    if (act === 'rdel') { const y = rowEl(b, z); if (y.v.trim() && !confirm(`'${y.l || '이름 없는'}' 항목을 지울까요?`)) return; z.rows = z.rows.filter(x => x !== y); touchW(w, c); return renderPanel(); }
+    if (act === 'sadd') { const n = {id: uuid(), t: '', k: '', rows: [{id: uuid(), l: '', v: '', k: ''}]}; c.secs.push(n); touchW(w, c); renderPanel(); return focusKey('s' + n.id); }
+    if (act === 'sdel') { if (z.rows.some(y => y.v.trim()) && !confirm(`'${z.t || '이름 없는'}' 단위를 항목 ${z.rows.length}개와 함께 지울까요?`)) return; c.secs = c.secs.filter(x => x !== z); touchW(w, c); return renderPanel(); }
+    const e = evEl(b); if (!e) return;
+    const flip = (k, id) => { e[k] = e[k].includes(id) ? e[k].filter(x => x !== id) : e[k].concat(id); };
+    if (act === 'evc') flip('chars', b.dataset.id);
+    else if (act === 'evw') flip('works', b.dataset.id);
+    else if (act === 'evmv') { const s = w.events.filter(x => x.year === e.year && (!evFilter || x.works.includes(evFilter))), o = s[s.indexOf(e) + +b.dataset.v]; if (!o) return; const i = w.events.indexOf(e), j = w.events.indexOf(o); [w.events[i], w.events[j]] = [o, e]; }
+    else if (act === 'evdel') { if (!confirm(`'${e.title || '이름 없는 사건'}'을(를) 지울까요?`)) return; w.gone[e.id] = now(); w.events = w.events.filter(x => x !== e); openE.delete(e.id); }
+    touchW(w, e); renderPanel();
+  });
+
+  /* 이름을 쓰거나 고르는 칸: 걸러진 목록(↑↓), 엔터 = 고른 것 / 같은 이름 / 없으면 새 인물 */
+  let cbl = null, cbT = null, cbI = -1, cbRows = [];
+  function closeCb(){ if (cbl) cbl.remove(); cbl = cbT = null; cbI = -1; }
+  function cbList(t){
+    const w = W(), q = t.value.trim().toLowerCase(), ty = t.dataset.cb, e = ty === 'ev' && evEl(t);
+    const has = ty === 'all' ? () => false : ty === 'ev' ? id => e.chars.includes(id) : id => doc.cast.some(k => k.cid === id);
+    const rows = w.chars.filter(c => !has(c.id) && (c.name || '').toLowerCase().includes(q)).map(c => ({id: c.id, t: nm(c), m: ''}));
+    if (q && !w.chars.some(c => same(c.name, q)) && !rows.some(r => r.name && same(r.name, q))) rows.push({name: t.value.trim(), t: `+ '${t.value.trim()}' 새 인물`, nw: 1});
+    return rows;
+  }
+  function showCb(t){
+    if (cbT !== t) { closeCb(); cbT = t; }
+    cbI = -1; cbRows = cbList(t);
+    if (!cbl) { cbl = document.createElement('div'); cbl.className = 'cbl'; document.body.appendChild(cbl); cbl.addEventListener('mousedown', e => e.preventDefault()); cbl.addEventListener('click', e => { const r = e.target.closest('[data-i]'); if (r) pickCb(cbRows[+r.dataset.i]); }); }
+    cbl.hidden = !cbRows.length;
+    cbl.innerHTML = cbRows.map((r, i) => `<div data-i="${i}" class="${r.nw ? 'nw1' : ''}">${esc(r.t)}${r.m ? `<small>${esc(r.m)}</small>` : ''}</div>`).join('');
+    const b = t.getBoundingClientRect(), h = Math.min(cbl.offsetHeight, 220), up = b.bottom + h + 4 > innerHeight && b.top > h;
+    cbl.style.left = b.left + 'px'; cbl.style.width = Math.max(b.width, 200) + 'px'; cbl.style.top = (up ? b.top - h - 2 : b.bottom + 2) + 'px';
+  }
+  function cbKey(ev){
+    const t = ev.target; if (ev.isComposing) return;
+    if (ev.key === 'Escape') { ev.stopPropagation(); t.value = ''; return closeCb(); }
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { if (!cbl || !cbRows.length) return; ev.preventDefault(); cbI = (cbI + (ev.key === 'ArrowDown' ? 1 : -1) + cbRows.length) % cbRows.length; [...cbl.children].forEach((x, i) => { x.classList.toggle('on', i === cbI); if (i === cbI) x.scrollIntoView({block:'nearest'}); }); return; }
+    if (ev.key !== 'Enter') return;
+    ev.preventDefault(); const v = t.value.trim(); if (cbT !== t) showCb(t);
+    const r = cbRows[cbI] || (v && cbRows.find(x => !x.nw && same(x.t, v))) || (v && cbRows.find(x => x.nw));
+    if (r) pickCb(r); else if (v) note('이미 들어 있는 인물이에요');
+  }
+  function pickCb(r){
+    const t = cbT, ty = t.dataset.cb, w = W(), e = ty === 'ev' && evEl(t), id = r.id || addChar(w, r.name).id;
+    t.value = ''; closeCb();
+    if (ty === 'ev') { e.chars.push(id); touchW(w, e); return renderPanel(); }
+    if (ty !== 'all') { doc.cast.push(normCast({cid: id, role: ty})); touch(doc); }
+    selC = id; renderPanel(); focusKey('kbirth');
+  }
+  wp.addEventListener('focusin', ev => { if (ev.target.dataset.cb) showCb(ev.target); });
+  wp.addEventListener('focusout', ev => { if (ev.target.dataset.cb) closeCb(); });
+  $('#plot').addEventListener('scroll', closeCb);
+
+  /* 세계연결: 고르기·새로 만들기 */
+  let vScroll = 0;
+  function renderWorlds(){
+    const q = $('#vq').value.trim().toLowerCase(), all = worlds.slice().sort((a, b) => T(b.updated_at) - T(a.updated_at)), rows = all.filter(w => !q || w.name.toLowerCase().includes(q));
+    $('#vCount').textContent = q ? `${rows.length} / ${all.length}개` : `${all.length}개`;
+    vl.innerHTML = (q ? '' : `<li data-v="" class="none${doc.world_id ? '' : ' cur'}"><div class="t">연결 안 함</div></li>`)
+      + rows.map(w => `<li data-v="${w.id}" class="${w.id === doc.world_id ? 'cur' : ''}"><div class="t">${esc(w.name || '(이름 없음)')}</div><div class="m">인물 ${w.chars.length}명 · 사건 ${w.events.length}개${docsIn(w).length ? ' · ' + esc(docsIn(w).map(docName).join(', ')) : ''}</div></li>`).join('')
+      + (q && !rows.some(w => same(w.name, q)) ? `<li data-new="1"><div class="t">+ '${esc($('#vq').value.trim())}' 새 세계관 만들기</div><div class="m">엔터를 눌러도 돼요</div></li>` : '');
+  }
+  function openWorlds(){ if (!doc) return; $('#vq').value = ''; vm.hidden = false; renderWorlds(); vl.scrollTop = vScroll; $('#vq').focus(); }
+  function closeWorlds(){ vScroll = vl.scrollTop; vm.hidden = true; if (isEmpty(doc) && !doc._file) ed.title.focus(); }
+  function setWorld(w){
+    if (doc.world_id === (w ? w.id : '')) return closeWorlds();
+    const find = k => charOf(k.cid) || (worlds.flatMap(x => x.chars).find(c => c.id === k.cid)) || k.snap;
+    const miss = w ? doc.cast.filter(k => !w.chars.some(c => c.id === k.cid)) : [];
+    if (miss.length && !confirm(`이 작품의 인물 ${miss.length}명(${miss.map(k => nm(find(k))).join(', ')})도 '${w.name}' 인물 목록에 넣고 세계관을 바꿀까요?\n이전 세계관의 인물은 그대로 남아요.`)) return;
+    closeWorlds();
+    miss.forEach(k => { const c = normChar(Object.assign({secs: tplBase()}, find(k), {id: k.cid})); w.chars.push(c); touchW(w, c); });
+    doc.world_id = w ? w.id : ''; doc.world_name = w ? w.name : ''; selC = ''; openE.clear(); evFilter = '';
+    if (doc._file || !isEmpty(doc)) touch(doc);   // 빈 새 기획서는 첫 글자를 쓸 때 함께 저장
+    showName(); renderPanel(); note(w ? '세계관 연결: ' + w.name : '세계관 연결을 풀었어요');
+  }
+  function newWorld(){
+    const name = $('#vq').value.trim(); if (!name) return;
+    let w = worlds.find(x => same(x.name, name));
+    if (!w) { w = normWorld({id: uuid(), name, created_at: now(), updated_at: now(), tpl: (worlds.filter(x => x.tpl).sort((a, b) => T(b.tpl_u) - T(a.tpl_u))[0] || {}).tpl}); worlds.push(w); touchW(w); }
+    setWorld(w);
+  }
+  async function delWorld(w){
+    const others = docsIn(w).filter(d => d !== doc);
+    if (others.length) return alert(`이 세계관은 ${others.map(d => `「${docName(d)}」`).join(', ')}에도 연결돼 있어요.\n먼저 그 기획서의 세계관 연결을 바꿔 주세요.`);
+    if (!confirm(`세계관 '${w.name}'을(를) 삭제할까요?\n인물 설계서 ${w.chars.length}장과 사건 ${w.events.length}개가 지워지고 되돌릴 수 없어요.`)) return;
+    while (saving) await new Promise(r => setTimeout(r, 50));
+    for (const f of new Set([w._file, ...(w._dups || [])].filter(Boolean))) { try { await dir.removeEntry(f); } catch (e) { if (e.name !== 'NotFoundError') return alert('파일을 지우지 못했어요.\n' + e.message); } }
+    doc.cast = [];
+    worlds = worlds.filter(x => x !== w); dirty.delete(w.id); doc.world_id = ''; doc.world_name = ''; selC = ''; openE.clear();
+    if (doc._file || !isEmpty(doc)) touch(doc);
+    showName(); renderPanel();
+  }
+  $('#bWorld').onclick = openWorlds; $('#worldname').onclick = openWorlds; $('#vClose').onclick = closeWorlds;
+  vm.addEventListener('click', e => { if (e.target === vm) closeWorlds(); });
+  $('#vq').addEventListener('input', () => { renderWorlds(); vl.scrollTop = 0; });
+  $('#vq').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); newWorld(); } });
+  vl.addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; if (li.dataset.new) return newWorld(); setWorld(worlds.find(w => w.id === li.dataset.v) || null); });
+
   /* ── 작품연결: wkwk 작품을 고르거나 새로 만들기. 한 작품에 기획서 여러 개 ── */
   const wm = $('#workModal'), wl = $('#wlist');
   let works = null, wScroll = 0;
@@ -707,7 +1162,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     document.title = fname(d.created_at);   // 탭 이름·PDF 파일명 = 기획서를 만든 날짜_시각
     KEYS.forEach(k => ed[k].value = d[k] || '');
     renderSyn();
-    showName(); growAll(); refreshStatus(); lsS('cur', d.id); openEps.clear(); renderPlot();
+    showName(); growAll(); refreshStatus(); lsS('cur', d.id); openEps.clear(); if (!keepScroll) { selC = ''; openE.clear(); evFilter = ''; } renderPanel();
     if (!keepScroll) $('#scroll').scrollTop = 0;
   }
   function openStart(){
@@ -736,11 +1191,11 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   });
 
   /* ── 메뉴 ── (불러오기 전에 눌러도 오류 안 나게) */
-  ['#bNew','#bCopy','#bDel','#bPrint','#bExport','#bImport','#bOpen','#bWork'].forEach(id => $(id).addEventListener('click', e => { if (!doc) { e.stopImmediatePropagation(); note('아직 불러오는 중이에요'); } }, true));
+  ['#bNew','#bCopy','#bDel','#bPrint','#bExport','#bImport','#bOpen','#bWork','#bWorld','#bPlot','#bChar','#bTime'].forEach(id => $(id).addEventListener('click', e => { if (!doc) { e.stopImmediatePropagation(); note('아직 불러오는 중이에요'); } }, true));
   $('#bNew').onclick = () => {
-    if (isEmpty(doc)) { ed.title.focus(); note('빈 기획서가 이미 열려 있어요'); return; }
+    if (isEmpty(doc)) { ed.title.focus(); note('빈 기획서가 이미 열려 있어요'); if (!doc.world_id) openWorlds(); return; }
     if (!doc._file) docs = docs.filter(x => x !== doc);
-    const d = blank(); docs.push(d); loadDoc(d); ed.title.focus();
+    const d = blank(); docs.push(d); loadDoc(d); openWorlds();   // 새 기획서: 세계관부터 고르기(닫으면 연결 없이)
   };
   $('#bCopy').onclick = () => {   // 복제하기
     const d = Object.assign(blank(), row(doc), {id: uuid(), created_at: now(), updated_at: now()});
@@ -770,7 +1225,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
 
   /* 내보내기 · 가져오기 */
   $('#bExport').onclick = () => {
-    const body = JSON.stringify({app:'prps-export', version:3, exported: now(), docs: recent().filter(d => d._file).map(row)}, null, 2);
+    const body = JSON.stringify({app:'prps-export', version:4, exported: now(), worlds: worlds.map(normWorld), docs: recent().filter(d => d._file).map(row)}, null, 2);
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type:'application/json'}));
     a.download = `${fname(Date.now())}.json`;   // 파일명 = 내보낸 날짜_시각
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -779,10 +1234,11 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   $('#fileIn').onchange = async e => {
     const f = e.target.files[0]; e.target.value = '';
     if (!f) return;
-    let arr;
-    try { const j = JSON.parse(await f.text()); arr = Array.isArray(j) ? j : Array.isArray(j.docs) ? j.docs : (j && j.app === 'prps' && j.id ? [j] : null); if (!arr) throw 0; }
+    let arr, ws = [];
+    try { const j = JSON.parse(await f.text()); ws = j && j.app === 'prps-world' ? [j] : ARR(j && j.worlds); arr = Array.isArray(j) ? j : j && j.app === 'prps-world' ? [] : Array.isArray(j.docs) ? j.docs : (j && j.app === 'prps' && j.id ? [j] : null); if (!arr) throw 0; }
     catch { alert('PRPS 파일이 아니에요.'); return; }
     let add = 0, upd = 0, skip = 0;
+    ws.filter(x => x && isId(String(x.id || ''))).forEach(x => { const w = normWorld(x), o = worlds.find(y => y.id === w.id); if (o) mergeW(o, w); else worlds.push(w); dirty.add(w.id); });
     arr.forEach(x => {
       if (!x || typeof x !== 'object') { skip++; return; }
       const d = norm(x), i = docs.findIndex(y => y.id === d.id);
@@ -792,7 +1248,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     });
     if (add && !doc._file && isEmpty(doc)) docs = docs.filter(x => x !== doc);
     loadDoc(docs.find(d => d.id === doc.id) || recent()[0]); schedule(100);
-    alert(`가져오기 완료\n새로 추가 ${add}개 · 최신으로 교체 ${upd}개 · 건너뜀 ${skip}개`);
+    alert(`가져오기 완료\n새로 추가 ${add}개 · 최신으로 교체 ${upd}개 · 건너뜀 ${skip}개${ws.length ? `\n세계관 ${ws.length}개` : ''}`);
   };
 
   /* ── 불러오기 팝업 (다시 열면 보던 스크롤 그대로) ── */
@@ -822,6 +1278,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !modal.hidden) closeList();
     if (e.key === 'Escape' && !wm.hidden) closeWorks();
+    if (e.key === 'Escape' && !vm.hidden) closeWorlds();
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); push(); }
   });
 
@@ -855,7 +1312,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     $('#bDir').title = '저장 폴더: ' + h.name + ' (눌러서 바꾸기)';
     $('#gate').hidden = true; $('#app').hidden = false;
     setStatus('불러오는 중…');
-    try { docs = await readAll(); }
+    try { const all = await readAll(); docs = all.docs; worlds = all.worlds; }
     catch (e) {
       console.warn(e);
       if (e.name === 'TimeoutError') return stuck(h);
@@ -866,7 +1323,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   }
   async function start(){
     if (typeof window.showDirectoryPicker !== 'function') {
-      return gate('PRPS는 기획서를 PC 폴더에 파일로 저장해요.<small>PC의 크롬이나 엣지에서 열어 주세요.<br>휴대폰·이 브라우저에서는 폴더를 쓸 수 없어요.</small>');
+      return gate('PRPS는 기획서를 PC 폴더에 파일로 저장해요.<small>PC의 크롬·엣지나 안드로이드 크롬에서 열어 주세요.<br>이 브라우저에서는 폴더를 쓸 수 없어요.</small>');
     }
     const h = await limit(idb.get('dir'), 5000).catch(() => null);
     if (h && await limit(perm(h, false), 5000).catch(() => false)) return useDir(h);
@@ -887,7 +1344,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     SKINS.forEach(x => document.body.classList.toggle('sk-' + x[0], x[0] === k));
     lsS('skin', k);
     document.querySelector('meta[name=theme-color]').content = k === 'poster' ? '#e9e6cf' : '#f6f8fa';
-    if (typeof renderPlot === 'function' && doc) renderPlot();
+    if (doc) renderPanel();
     return k;
   }
   setSkin(lsG('skin') || 'basic');
@@ -908,6 +1365,9 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
     let had = false; try { had = navigator.getInstalledRelatedApps && (await navigator.getInstalledRelatedApps()).length > 0; } catch {}
     alert((had ? 'PRPS가 이미 이 기기에 설치돼 있어요.\n' : '') + '지금은 바로 설치할 수 없어요.\n이미 깔려 있다면 기존 PRPS를 지우고 이 페이지를 새로고침하면 설치 버튼이 동작해요.\n또는 크롬 메뉴(⋮) → "앱 설치"를 눌러도 돼요.');
   };
+
+  /* 휴대폰: 패널을 위 메뉴 바로 아래부터 */
+  new ResizeObserver(() => document.documentElement.style.setProperty('--sideh', $('#side').offsetHeight + 'px')).observe($('#side'));
 
   /* ── 시작 ── */
   window.addEventListener('pagehide', () => { if (dirty.size) push(); });
