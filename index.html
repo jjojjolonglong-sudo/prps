@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;border-radius:0}
 /* 오른쪽 플롯 설계(plot.html) */
 #plot{width:clamp(480px,50vw,980px);flex:none;border-left:1px solid var(--edge);background:#fff;overflow:auto;overscroll-behavior:none;
   --soft:#e3e8ed;--soft2:#cfd6dd;--hov:#f3f6f9;--lkc:#93abc5;--ecols:30px minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.75fr) 52px}
-.sk-poster #plot{background:var(--card) var(--grain);--soft:rgba(42,96,198,.2);--soft2:rgba(42,96,198,.45);--hov:rgba(255,255,255,.5);--lkc:var(--coral)}
+.sk-poster #plot{background:var(--card) var(--grain);--soft:var(--l20);--soft2:var(--l45);--hov:var(--wh50);--lkc:var(--coral)}
 #pl{padding:18px 20px 72px;font-size:13px;line-height:20px}
 #pl button{font:inherit;cursor:pointer}
 #pl .pin{display:block;width:100%;border:0;outline:0;background:transparent;font:inherit;color:inherit;padding:4px 0}
@@ -178,31 +178,50 @@ button{font:inherit;color:inherit;border-radius:0}
 .brand{display:flex;align-items:center;gap:6px}
 .hrt{display:none;width:17px;height:17px;flex:none}
 body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:#e9e6cf;--edge:#2a60c6;--accent:#2a60c6;--warn:#d9545c;--head:#f8dcd8;--ph:#aab4d4;--labbg:rgba(255,255,255,.45);--card:#f4f2e3;--coral:#ef7f86;--coral2:#e05d68;
+  --l45:rgba(42,96,198,.45);--l26:rgba(42,96,198,.26);--l20:rgba(42,96,198,.2);--wh50:rgba(255,255,255,.5);--wh42:rgba(255,255,255,.42);--hi:#f8dcd8;--sel:#f5c3bf;--onc:#1c3a80;
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .16 0 0 0 0 .38 0 0 0 0 .78 0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-.sk-poster .hrt{display:block}
+.sk-poster .hrt{display:block}.sk-poster .hrt path{fill:var(--coral);stroke:var(--line)}
 .sk-poster .logo{font:900 21px/1 'Arial Black','Helvetica Neue',system-ui,sans-serif;letter-spacing:.03em;color:transparent;-webkit-text-stroke:1.2px var(--line)}
 .sk-poster #side{background:var(--side) var(--grain);border-right:1.5px solid var(--line)}
 .sk-poster #docname{color:var(--ink)}
 .sk-poster .sb{background:transparent;border:1.5px solid var(--line);color:var(--line);font-weight:600}
 .sk-poster .sb:hover{background:var(--line);color:var(--card)}
-.sk-poster .sb.danger:hover{background:var(--coral);border-color:var(--line);color:var(--ink)}
+.sk-poster .sb.danger:hover{background:var(--coral);border-color:var(--line);color:var(--onc)}
 /* 종이는 바탕색만(기본 스킨과 같은 구조), 효과는 표 겉선에 */
 
 /* 겉선은 한 겹 + 파란 딱딱한 그림자(shsh 태그 블록처럼) — 표 크기·여백은 기본과 같음 */
 .sk-poster .sheet{color:var(--ink);border:2px solid var(--line);box-shadow:6px 6px 0 var(--coral2);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sk-poster .sheet td.lab{color:var(--line);font-weight:700}
 .sk-poster .sheet td.head{color:var(--line);font-weight:800;letter-spacing:.06em}
-.sk-poster .fld::selection{background:#f5c3bf}
+.sk-poster .fld::selection{background:var(--sel)}
 .sk-poster #gate .box,.sk-poster .mbox{background:var(--card) var(--grain);border:2px solid var(--line);box-shadow:6px 6px 0 var(--coral)}
 .sk-poster #gate .gb{background:var(--line);color:var(--card);border:1.5px solid var(--line);font-weight:800;box-shadow:3px 3px 0 var(--coral)}
 .sk-poster #gate .gb.sub{background:transparent;color:var(--line);box-shadow:none}
-.sk-poster #q,.sk-poster :is(#wq,#vq),.sk-poster #wkLogin input{background:var(--card);border-color:rgba(42,96,198,.45)}
+.sk-poster #q,.sk-poster :is(#wq,#vq),.sk-poster #wkLogin input{background:var(--card);border-color:var(--l45)}
 .sk-poster #list,.sk-poster :is(#wlist,#vlist){border-top:1.5px solid var(--line)}
-.sk-poster #list li,.sk-poster :is(#wlist,#vlist) li{border-bottom-color:rgba(42,96,198,.26)}
-.sk-poster #list li:hover,.sk-poster :is(#wlist,#vlist) li:hover{background:rgba(255,255,255,.42)}
-.sk-poster #list li.cur,.sk-poster :is(#wlist,#vlist) li.cur{border-left-color:var(--coral);background:#f8dcd8}
+.sk-poster #list li,.sk-poster :is(#wlist,#vlist) li{border-bottom-color:var(--l26)}
+.sk-poster #list li:hover,.sk-poster :is(#wlist,#vlist) li:hover{background:var(--wh42)}
+.sk-poster #list li.cur,.sk-poster :is(#wlist,#vlist) li.cur{border-left-color:var(--coral);background:var(--hi)}
 .sk-poster #list .m,.sk-poster :is(#wlist,#vlist) .m{color:var(--muted)}
 .sk-poster .mclose{background:transparent;border-top:1.5px solid var(--line);color:var(--line);font-weight:600}
+
+/* ── 포스터 색 바꾸기 (구조는 포스터 그대로, 색만) — tdtd와 같은 색 ── */
+/* 레몬: 라벤더 벽, 버터 미색 종이, 보라 잉크, 레몬 그림자 */
+body.sk-poster.sk-lemon{--ink:#2e2468;--line:#6b4fc6;--muted:#8a80b4;--bg:#d6cbea;--side:#efe8c9;--edge:#6b4fc6;--accent:#6b4fc6;--warn:#d9545c;--head:#e4dcf3;--ph:#b5acd6;--labbg:rgba(255,255,255,.45);--card:#f8f4de;--coral:#f3cf4b;--coral2:#d9a91c;
+  --l45:rgba(107,79,198,.45);--l26:rgba(107,79,198,.26);--l20:rgba(107,79,198,.2);--wh50:rgba(255,255,255,.5);--wh42:rgba(255,255,255,.42);--hi:#e4dcf3;--sel:#f7e49b;--onc:#2e2468;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .78 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+/* 피스타치오: 복숭아 벽, 연두 미색 종이, 숲색 잉크, 복숭아 그림자 */
+body.sk-poster.sk-pista{--ink:#1d4434;--line:#2f7a58;--muted:#7a9a89;--bg:#efc6b4;--side:#dfe9d6;--edge:#2f7a58;--accent:#2f7a58;--warn:#d0573f;--head:#fbdccd;--ph:#a8c0b2;--labbg:rgba(255,255,255,.45);--card:#eff4e6;--coral:#f59c7d;--coral2:#e0775a;
+  --l45:rgba(47,122,88,.45);--l26:rgba(47,122,88,.26);--l20:rgba(47,122,88,.2);--wh50:rgba(255,255,255,.5);--wh42:rgba(255,255,255,.42);--hi:#fbdccd;--sel:#fbd3c2;--onc:#1d4434;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .48 0 0 0 0 .35 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+/* 미드나잇(다크): 깊은 밤 벽, 남색 종이, 크림 글씨, 분홍 잉크, 버터 그림자 */
+body.sk-poster.sk-night{color-scheme:dark;--ink:#f3eedb;--line:#f3a9b6;--muted:#9aa2c8;--bg:#11142a;--side:#181d38;--edge:#f3a9b6;--accent:#f3a9b6;--warn:#ff8f8f;--head:#2b3263;--ph:#5f6894;--labbg:rgba(255,255,255,.03);--card:#1e2444;--coral:#f6d67a;--coral2:#e9bf4f;
+  --l45:rgba(243,169,182,.45);--l26:rgba(243,169,182,.22);--l20:rgba(243,169,182,.18);--wh50:rgba(255,255,255,.06);--wh42:rgba(255,255,255,.06);--hi:#2f3768;--sel:rgba(255,140,170,.38);--onc:#1e2444;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .85 0 0 0 .05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.sk-night .iconbtn{background:transparent;border-color:var(--l45);color:var(--ink)}.sk-night .iconbtn:hover{border-color:var(--line);color:var(--line)}
+.sk-night .foot .iconbtn{border-color:var(--ink);color:var(--ink)}
+/* 미드나잇도 인쇄·PDF는 밝은 포스터 색으로 */
+@media print{body.sk-poster.sk-night{color-scheme:light;--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--accent:#2a60c6;--head:#f8dcd8;--ph:#aab4d4;--labbg:rgba(255,255,255,.45);--card:#f4f2e3}}
 
 /* 모바일: 위에 정보 한 줄 + 메뉴 버튼 */
 @media screen and (max-width:760px){
@@ -256,7 +275,7 @@ body.sk-poster{--ink:#1c3a80;--line:#2a60c6;--muted:#7584ad;--bg:#d1b6ad;--side:
   .sk-poster .sheet{box-shadow:none}
   .fld::placeholder{color:transparent}
 }
-#wkLogin{display:flex;flex-direction:column;gap:6px;padding:0 16px 12px}#wkLogin input{margin:0}#wkLogin button{padding:8px;border:0;background:var(--ink);color:#fff;cursor:pointer}.sk-poster #wkLogin button{background:var(--line)}#wkMsg{margin:0;font-size:12px;color:var(--warn);min-height:16px}
+#wkLogin{display:flex;flex-direction:column;gap:6px;padding:0 16px 12px}#wkLogin input{margin:0}#wkLogin button{padding:8px;border:0;background:var(--ink);color:#fff;cursor:pointer}.sk-poster #wkLogin button{background:var(--line);color:var(--card)}#wkMsg{margin:0;font-size:12px;color:var(--warn);min-height:16px}
 :is(#wlist,#vlist) li.none .t{font-weight:400;color:var(--muted)}
 /* ── 최신본이 아닐 때: 위 노란 띠 + 편집 잠금(tdtd와 같은 방식) ── */
 body{display:flex;flex-direction:column}
@@ -302,7 +321,7 @@ body{display:flex;flex-direction:column}
 .cbl{position:fixed;z-index:20;max-height:220px;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);font-size:13px;line-height:20px}
 .cbl div{padding:5px 8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbl small{margin-left:8px;font-size:11px;color:var(--muted)}
 .cbl div:hover,.cbl .on{background:#eef3f8}.cbl .nw1{color:var(--accent)}
-.sk-poster .cbl{background:var(--card)}.sk-poster .cbl div:hover,.sk-poster .cbl .on{background:#f8dcd8}
+.sk-poster .cbl{background:var(--card)}.sk-poster .cbl div:hover,.sk-poster .cbl .on{background:var(--hi)}
 /* 인물 고르기 + 설계서(기획서와 같은 표. 왼쪽 바깥 ⠿ 옮기기, 오른쪽 바깥 × 지우기) */
 .pk{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start}.pk>span{font-size:11.5px;line-height:24px;padding:3px 0;color:var(--muted)}
 #wp .pks{margin-top:10px;padding-bottom:8px;border-bottom:1px solid var(--soft)}.pk .tb small{margin-left:5px;font-size:11px;opacity:.8}.pk .chips .cbi{flex:0 1 110px;min-width:80px}.pk .chips .cbi:first-child{padding-left:0}
@@ -1420,18 +1439,20 @@ body{display:flex;flex-direction:column}
   };
 
   /* ── 스킨 (이 기기에 기억) ── */
-  const SKINS = [['basic','기본'], ['poster','포스터']];
+  /* [키, 이름, 상단 색, 1 = 포스터 구조에 색만 바꾼 것] */
+  const SKINS = [['basic','기본','#f6f8fa'], ['poster','포스터','#e9e6cf'], ['lemon','레몬','#efe8c9',1], ['pista','피스타치오','#dfe9d6',1], ['night','미드나잇','#181d38',1]];
   function setSkin(k){
     if (!SKINS.some(x => x[0] === k)) k = 'basic';
-    SKINS.forEach(x => document.body.classList.toggle('sk-' + x[0], x[0] === k));
+    const cur = SKINS.find(x => x[0] === k);
+    SKINS.forEach(x => document.body.classList.toggle('sk-' + x[0], x[0] === k || (x[0] === 'poster' && !!cur[3])));
     lsS('skin', k);
-    document.querySelector('meta[name=theme-color]').content = k === 'poster' ? '#e9e6cf' : '#f6f8fa';
+    document.querySelector('meta[name=theme-color]').content = cur[2];
     if (doc) renderPanel();
     return k;
   }
   setSkin(lsG('skin') || 'basic');
   $('#bSkin').onclick = () => {
-    const i = SKINS.findIndex(x => document.body.classList.contains('sk-' + x[0]));
+    const i = SKINS.findLastIndex(x => document.body.classList.contains('sk-' + x[0]));
     const k = setSkin(SKINS[(i + 1) % SKINS.length][0]);
     if (doc) note('스킨: ' + SKINS.find(x => x[0] === k)[1]);
   };
