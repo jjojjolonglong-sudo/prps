@@ -218,6 +218,11 @@ body.sk-poster.sk-pista{--ink:#1d4434;--line:#2f7a58;--muted:#7a9a89;--bg:#efc6b
 body.sk-poster.sk-nana{--ink:#ae116d;--line:#eb068d;--muted:#b07a9c;--bg:#b5e4f8;--side:#e4f3fb;--edge:#eb068d;--accent:#eb068d;--warn:#d6336c;--head:#b5e4f8;--ph:#e3a6c8;--labbg:rgba(255,255,255,.45);--card:#f4f9fc;--coral:#b5e4f8;--coral2:#7fcbee;
   --l45:rgba(235,6,141,.45);--l26:rgba(235,6,141,.24);--l20:rgba(235,6,141,.18);--wh50:rgba(255,255,255,.55);--wh42:rgba(255,255,255,.5);--hi:#fde0ef;--sel:#fcd3e8;--onc:#ae116d;
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .72 0 0 0 0 .9 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+/* 장미: 장미 넝쿨 벽지 — 잎사귀 벽, 크림 종이, 짙은 잎색 글씨, 크림슨 선, 연분홍 표 머리, 잎사귀 그림자 */
+body.sk-poster.sk-rose{--ink:#2f4a2a;--line:#a8263a;--muted:#8f8a6a;--bg:#b9c495;--side:#efe6c6;--edge:#a8263a;--accent:#a8263a;--warn:#c0392b;--head:#f4cfc6;--ph:#c4b9a0;--labbg:rgba(255,255,255,.4);--card:#f8f1d9;--coral:#8fa566;--coral2:#6d8a4c;
+  --l45:rgba(168,38,58,.45);--l26:rgba(168,38,58,.24);--l20:rgba(168,38,58,.18);--wh50:rgba(255,255,255,.5);--wh42:rgba(255,255,255,.45);--hi:#f6dcd3;--sel:#f4cfc6;--onc:#1f3320;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .52 0 0 0 0 .55 0 0 0 0 .3 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.sk-rose .hrt path{fill:#e0857a}
 /* 미드나잇(다크): 깊은 밤 벽, 남색 종이, 크림 글씨, 분홍 잉크, 버터 그림자 */
 body.sk-poster.sk-night{color-scheme:dark;--ink:#f3eedb;--line:#f3a9b6;--muted:#9aa2c8;--bg:#11142a;--side:#181d38;--edge:#f3a9b6;--accent:#f3a9b6;--warn:#ff8f8f;--head:#2b3263;--ph:#5f6894;--labbg:rgba(255,255,255,.03);--card:#1e2444;--coral:#f6d67a;--coral2:#e9bf4f;
   --l45:rgba(243,169,182,.45);--l26:rgba(243,169,182,.22);--l20:rgba(243,169,182,.18);--wh50:rgba(255,255,255,.06);--wh42:rgba(255,255,255,.06);--hi:#2f3768;--sel:rgba(255,140,170,.38);--onc:#1e2444;
@@ -1444,7 +1449,7 @@ body{display:flex;flex-direction:column}
 
   /* ── 스킨 (이 기기에 기억) ── */
   /* [키, 이름, 상단 색, 1 = 포스터 구조에 색만 바꾼 것] */
-  const SKINS = [['basic','기본','#f6f8fa'], ['poster','포스터','#e9e6cf'], ['lemon','레몬','#efe8c9',1], ['pista','피스타치오','#dfe9d6',1], ['nana','나나','#e4f3fb',1], ['night','미드나잇','#181d38',1]];
+  const SKINS = [['basic','기본','#f6f8fa'], ['poster','포스터','#e9e6cf'], ['lemon','레몬','#efe8c9',1], ['pista','피스타치오','#dfe9d6',1], ['nana','나나','#e4f3fb',1], ['rose','장미','#efe6c6',1], ['night','미드나잇','#181d38',1]];
   function setSkin(k){
     if (!SKINS.some(x => x[0] === k)) k = 'basic';
     const cur = SKINS.find(x => x[0] === k);
